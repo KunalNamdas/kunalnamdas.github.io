@@ -3,11 +3,10 @@ import { Icon } from '@/components/ui/Icon'
 import { Magnetic } from '@/components/motion/Magnetic'
 import { RoleRotator } from '@/components/motion/RoleRotator'
 import { GridBackground, RedGlow } from '@/components/backgrounds/Backgrounds'
-import { GlobeSvg } from '@/components/three/GlobeSvg'
-import { HeroVisual } from '@/components/three/HeroVisual'
 import { heroRoles } from '@/data/home'
 import { site } from '@/config/site'
 import { TerminalCard } from './TerminalCard'
+import { AttackSurface } from './AttackSurface'
 
 const trust = ['AI & LLM security first', 'Manual-first testing', 'Free retest', 'NDA by default']
 
@@ -82,11 +81,8 @@ export function Hero() {
         </div>
 
         <div className="relative lg:col-span-5">
-          <HeroVisual
-            className="mx-auto aspect-square w-full max-w-[22rem] sm:max-w-md lg:max-w-none lg:scale-[1.15] xl:scale-125"
-            fallback={<GlobeSvg className="h-full w-full" />}
-          />
-          <TerminalCard className="relative z-10 -mt-14 sm:mx-auto sm:max-w-md lg:absolute lg:-bottom-6 lg:-left-16 lg:mt-0 lg:w-[23rem] xl:-left-24" />
+          <AttackSurface className="mx-auto block aspect-square w-full max-w-[22rem] sm:max-w-md lg:max-w-none lg:translate-x-8 lg:-translate-y-10 lg:scale-110" />
+          <TerminalCard className="relative z-10 -mt-14 sm:mx-auto sm:max-w-md lg:absolute lg:-bottom-16 lg:-left-20 lg:mt-0 lg:w-[21rem] xl:-left-28" />
         </div>
       </div>
     </section>

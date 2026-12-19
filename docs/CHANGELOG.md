@@ -2,6 +2,14 @@
 
 Phase plan: [KUNAL-WEB-PLAN.md](KUNAL-WEB-PLAN.md) · Facts to confirm: [FACTS.md](FACTS.md)
 
+## Homepage hero: AI attack surface instead of the globe (2026-12-20)
+
+The 3D globe looked cut off and out of place, so the hero now shows an animated SVG "attack surface" map: an LLM core with Prompts, RAG, Agents, MCP tools, APIs and Cloud around it, red attack packets moving in, a radar sweep and findings flashing up. No JavaScript or 3D, so it is lighter and the same on mobile; motion is hidden for reduced-motion visitors. `three` was removed.
+
+| What | Where (URL) | Files |
+| --- | --- | --- |
+| New hero visual; terminal card moved so the core stays visible | `/` | `src/components/sections/AttackSurface.tsx`, `src/components/sections/Hero.tsx` |
+
 ## Sample VAPT reports per service, lead forms, new email (2026-12-20)
 
 | What | Where (URL) | Files |
