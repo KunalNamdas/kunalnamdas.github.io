@@ -42,6 +42,7 @@ export function personSchema() {
         ...(c.verifyUrl && { url: c.verifyUrl }),
       })),
     }),
+    ...(has(site.achievements) && { award: site.achievements.map((a) => `${a.title} (${a.issuer})`) }),
     ...(sameAs.length && { sameAs }),
   }
 }

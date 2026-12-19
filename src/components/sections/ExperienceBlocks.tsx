@@ -6,7 +6,7 @@ import { cn } from '@/lib/utils'
 
 export type Milestone = {
   when: string
-  kind: 'education' | 'open-source' | 'role'
+  kind: 'education' | 'open-source' | 'role' | 'certification'
   title: string
   body: string
   links?: { label: string; href: string }[]
@@ -15,6 +15,7 @@ export type Milestone = {
 const kindStyle: Record<Milestone['kind'], { label: string; cls: string; icon: IconName }> = {
   education: { label: 'Education', cls: 'border-line-strong text-text-1', icon: 'book' },
   'open-source': { label: 'Open source', cls: 'border-red-500/50 text-red-400', icon: 'github' },
+  certification: { label: 'Certification', cls: 'border-red-500/50 text-red-400', icon: 'shield' },
   role: { label: 'Role', cls: 'border-emerald-500/50 text-emerald-400', icon: 'shield' },
 }
 
@@ -157,6 +158,32 @@ export function RoleList() {
 }
 
 /** Certifications with verify links (renders nothing while empty). */
+export function AchievementList() {
+  if (!has(site.achievements)) return null
+  return (
+    <ul className="mt-6 grid gap-3 md:grid-cols-2">
+      {site.achievements.map((a) => (
+        <li key={a.title} className="border-line bg-bg-0 rounded-xl border p-5">
+          <p className="font-mono text-[0.65rem] tracking-[0.2em] text-red-400 uppercase">Recognition</p>
+          <p className="text-text-0 mt-2 font-semibold">{a.title}</p>
+          <p className="text-text-2 mt-1 text-sm">{a.issuer}</p>
+          <p className="text-text-1 mt-3 text-sm leading-relaxed">{a.detail}</p>
+          {a.url && (
+            <a
+              href={a.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-3 inline-flex items-center gap-1.5 text-xs text-red-400 hover:underline"
+            >
+              Proof <Icon name="external" className="h-3 w-3" />
+            </a>
+          )}
+        </li>
+      ))}
+    </ul>
+  )
+}
+
 export function CertificationList() {
   if (!has(site.certifications)) return null
   return (

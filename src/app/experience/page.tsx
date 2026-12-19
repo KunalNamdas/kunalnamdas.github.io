@@ -4,6 +4,7 @@ import { pageMetadata } from '@/lib/seo'
 import { Band, H2, LinkCards, PageHero } from '@/components/landing/blocks'
 import { FlowVisual } from '@/components/company/visuals'
 import {
+  AchievementList,
   CertificationList,
   JourneyTimeline,
   RoleList,
@@ -47,6 +48,15 @@ const journey: Milestone[] = [
       { label: 'AI-APPLICATION-ATTACK-MAPS', href: gh('AI-APPLICATION-ATTACK-MAPS') },
       { label: 'ATTACK-MAPS-FOR-EVERY-INDUSTRY', href: gh('ATTACK-MAPS-FOR-EVERY-INDUSTRY') },
       { label: 'OWASP-TOP-10-MASTER-GUIDE', href: gh('OWASP-TOP-10-MASTER-GUIDE') },
+    ],
+  },
+  {
+    when: 'Dec 2025',
+    kind: 'certification',
+    title: 'Certified Red Team Operations Management (CRTOM)',
+    body: 'Passed the Red Team Leaders exam on advanced red team operations and governance: planning, running and managing adversary simulation engagements.',
+    links: [
+      { label: 'Verify CRTOM', href: 'https://courses.redteamleaders.com/exam-completion/60bd777531e99c2b' },
     ],
   },
   {
@@ -186,7 +196,7 @@ const faqs = [
 
 export default function Page() {
   const roles = has(site.experience)
-  const certs = has(site.certifications)
+  const certs = has(site.certifications) || has(site.achievements)
   return (
     <>
       <PageHero
@@ -197,7 +207,7 @@ export default function Page() {
         eyebrow="Experience & skills"
         title="From computer engineering to breaking AI systems"
         highlight="breaking AI systems"
-        intro="What I can do, and a record you can check. The skills below are the techniques I use on real engagements; the journey is built only from dates you can verify in my education records and public repositories."
+        intro="What I can do, and a record you can check. The skills below are the techniques I use on real engagements; the journey is built only from dates you can verify in my education records, public repositories and certification pages."
         facts={[
           { label: 'Primary', value: 'AI & LLM security' },
           { label: 'Also', value: 'Red teaming · AD' },
@@ -259,9 +269,10 @@ export default function Page() {
             eyebrow="Credentials"
             description="Each credential links to the issuer’s verification page where one exists."
           >
-            Certifications
+            Certifications and recognition
           </H2>
           <CertificationList />
+          <AchievementList />
         </Band>
       )}
 

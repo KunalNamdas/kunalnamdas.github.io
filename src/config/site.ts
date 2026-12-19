@@ -25,6 +25,15 @@ export type Certification = {
   badge?: string
 }
 
+export type Achievement = {
+  title: string
+  /** Who gave it, e.g. "NASA Vulnerability Disclosure Program" */
+  issuer: string
+  detail: string
+  /** Public proof, if any */
+  url?: string
+}
+
 export type Testimonial = {
   quote: string
   name: string
@@ -138,7 +147,22 @@ export const site = {
   handles: { x: '@kunaalnamdas', github: 'KunalNamdas' },
 
   /* Trust data: EMPTY until confirmed in docs/FACTS.md */
-  certifications: [] as Certification[],
+  certifications: [
+    {
+      name: 'Certified Red Team Operations Management (CRTOM)',
+      issuer: 'Red Team Leaders',
+      year: 2025,
+      verifyUrl: 'https://courses.redteamleaders.com/exam-completion/60bd777531e99c2b',
+    },
+  ] as Certification[],
+  achievements: [
+    {
+      title: 'Letter of appreciation from NASA',
+      issuer: 'NASA Vulnerability Disclosure Program',
+      detail:
+        'Recognised by NASA’s Office of the Chief Information Officer for finding a vulnerability and reporting it responsibly through NASA’s Vulnerability Disclosure Policy, as an independent security researcher.',
+    },
+  ] as Achievement[],
   testimonials: [] as Testimonial[],
   stats: [] as Stat[],
   experience: [] as ExperienceItem[],

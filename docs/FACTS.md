@@ -35,7 +35,11 @@ Exact roles + dates chahiye (company, title, month/year se month/year tak).
 - "7+ years"
 
 ## Certifications ⚠️ (exact naam + issuer + year + verify link)
-- CEH Master, CAPIE, Red Team Pro, NASA Cyber (profile README se)
+Source: Drive folder "TOP CERTIFICATE'S" (shared 2026-12-19), each file read.
+- ✅ CRTOM: Certified Red Team Operations Management, Red Team Leaders, 25 Dec 2025. Verify page checked: https://courses.redteamleaders.com/exam-completion/60bd777531e99c2b (on site)
+- ✅ NASA VDP letter of appreciation (undated letter, signed for NASA OCIO). On site as recognition, without the letter image and without a date.
+- ⚠️ CAPIE: "Certificate of Completion" for the online course "CAPIE - Certified API Hacking Expert", 22 May 2025, id aWBU1Ypp. Issuer name not printed on the PDF; need issuer + verify link. Not on site yet.
+- ⚠️ CEH and CEH Master (EC-Council), images dated 18 Oct 2025. Not on site until verified via EC-Council (Aspen verification or Credly badge): the CEH image's number format (EC + 11 digits) does not match the CEH Master one (ECC + 10 digits) and the layout differs from EC-Council's usual certificate.
 
 ## Education ✅ (purani site se)
 - B.E. Computer Engineering, Mauli Group of Institutions' College of Engineering & Technology, Shegaon (2020–2023)
