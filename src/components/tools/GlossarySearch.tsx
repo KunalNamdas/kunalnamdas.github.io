@@ -27,17 +27,20 @@ export function GlossarySearch({ total }: { total: number }) {
         Search the glossary
       </label>
       <div className="relative">
-        <Icon name="search" className="pointer-events-none absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 text-text-2" />
+        <Icon
+          name="search"
+          className="text-text-2 pointer-events-none absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2"
+        />
         <input
           id="glossary-q"
           type="search"
           value={q}
           onChange={(e) => onChange(e.target.value)}
           placeholder="Search terms, e.g. BOLA, SSRF, prompt injection"
-          className="h-12 w-full rounded-xl border border-line bg-bg-1 pr-4 pl-11 text-[0.95rem] text-text-0 placeholder:text-text-2 focus:border-red-400 focus:ring-2 focus:ring-red-500/25 focus:outline-none"
+          className="border-line bg-bg-1 text-text-0 placeholder:text-text-2 h-12 w-full rounded-xl border pr-4 pl-11 text-[0.95rem] focus:border-red-400 focus:ring-2 focus:ring-red-500/25 focus:outline-none"
         />
       </div>
-      <p role="status" className="mt-2 font-mono text-xs text-text-2">
+      <p role="status" className="text-text-2 mt-2 font-mono text-xs">
         {shown} of {total} terms
       </p>
     </div>

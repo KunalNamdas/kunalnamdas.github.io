@@ -27,27 +27,36 @@ export function OwaspLlmGrid() {
                 )}
               >
                 {/* front */}
-                <div className="absolute inset-0 flex flex-col justify-between rounded-2xl border border-line bg-bg-1 p-5 [backface-visibility:hidden]">
+                <div className="border-line bg-bg-1 absolute inset-0 flex flex-col justify-between rounded-2xl border p-5 [backface-visibility:hidden]">
                   <span className="font-mono text-xs text-red-400">{r.id}</span>
                   <div>
-                    <h3 className="font-display text-xl leading-tight font-semibold text-text-0">{r.title}</h3>
-                    <p className="mt-3 text-sm leading-relaxed text-text-2">{r.attack}</p>
+                    <h3 className="font-display text-text-0 text-xl leading-tight font-semibold">
+                      {r.title}
+                    </h3>
+                    <p className="text-text-2 mt-3 text-sm leading-relaxed">{r.attack}</p>
                   </div>
-                  <span aria-hidden className="font-mono text-[0.65rem] tracking-[0.2em] text-text-2 uppercase">
+                  <span
+                    aria-hidden
+                    className="text-text-2 font-mono text-[0.65rem] tracking-[0.2em] uppercase"
+                  >
                     Hover or tap ↻
                   </span>
                 </div>
                 {/* back */}
-                <div className="absolute inset-0 flex flex-col gap-3 overflow-hidden rounded-2xl border border-red-500/40 bg-gradient-to-b from-red-950/60 to-bg-1 p-5 [backface-visibility:hidden] [transform:rotateY(180deg)]">
+                <div className="to-bg-1 absolute inset-0 flex [transform:rotateY(180deg)] flex-col gap-3 overflow-hidden rounded-2xl border border-red-500/40 bg-gradient-to-b from-red-950/60 p-5 [backface-visibility:hidden]">
                   <span aria-hidden className="font-mono text-xs text-red-400">
                     {r.id} · {r.title}
                   </span>
                   <p className="text-xs leading-relaxed">
-                    <span className="block font-mono text-[0.62rem] tracking-[0.2em] text-text-2 uppercase">Impact</span>
+                    <span className="text-text-2 block font-mono text-[0.62rem] tracking-[0.2em] uppercase">
+                      Impact
+                    </span>
                     <span className="text-text-0">{r.impact}</span>
                   </p>
                   <p className="text-xs leading-relaxed">
-                    <span className="block font-mono text-[0.62rem] tracking-[0.2em] text-success uppercase">How I test</span>
+                    <span className="text-success block font-mono text-[0.62rem] tracking-[0.2em] uppercase">
+                      How I test
+                    </span>
                     <span className="text-text-1">{r.test}</span>
                   </p>
                 </div>
@@ -67,9 +76,14 @@ export function OwaspLlmGrid() {
           )
         })}
       </ul>
-      <p className="mt-5 text-xs text-text-2">
+      <p className="text-text-2 mt-5 text-xs">
         Titles from the{' '}
-        <a href={owaspLlmSource} className="text-text-1 underline underline-offset-2 hover:text-red-400" target="_blank" rel="noopener noreferrer">
+        <a
+          href={owaspLlmSource}
+          className="text-text-1 underline underline-offset-2 hover:text-red-400"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
           OWASP Top 10 for LLM Applications (2025)
         </a>
         . Attack, impact and test descriptions are my own.

@@ -47,10 +47,11 @@ Source: Drive folder "TOP CERTIFICATE'S" (shared 2026-12-19), each file read.
 - ✅ "350+ penetration tests and security assessments": Kunal's own claim on LinkedIn. Shown as a stat.
 - ✅ MCCIA Sampada, June 2026, pp. 36–38: "GCCs are India's Crown Jewels—and Attackers Know it". Linked to the public Drive PDF.
 - ✅ Police cybersecurity awareness sessions with NuageCX (incl. dark web session). Text only, no photos (Kunal's face is in them), no date.
-- ⚠️ Video testimonial (Alasdair Harris, LingoTeach.ai, NuageSEC-branded, 63 MB): NOT on site. Needs permission from Alasdair and NuageSEC, then a YouTube upload to embed.
+- ✅ Video testimonial (Alasdair Harris, LingoTeach.ai, NuageSEC-branded, 1080p, 2:17): on site since Kunal asked for it on 2026-12-19 ("vide bhi dal"). Self-hosted at /media/client-testimonial.mp4 (faststart), loads only on play.
 - ⚠️ NuageCX Consulting role ("Lead Penetration Tester & Offensive Security Specialist"): dates unknown, not in the experience list yet.
 - ⚠️ Red team toolkit (`src/data/red-team-tools.ts`): open-source tools listed as used; Cobalt Strike, Brute Ratel, AttackIQ, Cymulate, SCYTHE, PlexTrac listed only as "when the client provides the licence". Confirm.
-- 🚫 Never publish: photos with Kunal's face (Sampada promo, police workshop photos, Gmail avatar), client names/domains/emails, earnings.
+- ✅ Images on site (2026-12-19, Kunal: "dal do sab kuch images ke sath"): Sampada promo + article page, NASA letter (framed + scan), both police training photos (Kunal's face is now OK), review screenshots and the two emails cropped with sender, addresses and domains blurred.
+- 🚫 Never publish: client names/domains/emails, earnings (8.jpg "real pro" earnings email is left out), the Gmail avatar.
 
 ## Education ✅ (purani site se)
 - B.E. Computer Engineering, Mauli Group of Institutions' College of Engineering & Technology, Shegaon (2020–2023)

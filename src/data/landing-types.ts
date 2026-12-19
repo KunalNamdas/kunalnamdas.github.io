@@ -17,7 +17,8 @@ export type ComplianceContent = {
   path: string
   keyword: string
   shortName: string
-  category: 'Indian regulation' | 'International standard' | 'Assurance report' | 'Privacy law' | 'Advisory service'
+  category:
+    'Indian regulation' | 'International standard' | 'Assurance report' | 'Privacy law' | 'Advisory service'
   serviceType: string
   crumbs: Crumb[]
   meta: { title: string; description: string }
@@ -30,14 +31,31 @@ export type ComplianceContent = {
   overview: { title: string; body: string[]; glance: Fact[] }
   whoNeeds: { title: string; intro: string; items: Item[] }
   auditor: { title: string; intro: string; items: Item[] }
-  readiness: { title: string; intro: string; unit: 'Day' | 'Week'; total: number; phases: { start: number; end: number; title: string; body: string }[] }
-  vaptMap: { title: string; intro: string; refLabel?: string; rows: { ref: string; requirement: string; evidence: string }[]; note?: string }
+  readiness: {
+    title: string
+    intro: string
+    unit: 'Day' | 'Week'
+    total: number
+    phases: { start: number; end: number; title: string; body: string }[]
+  }
+  vaptMap: {
+    title: string
+    intro: string
+    refLabel?: string
+    rows: { ref: string; requirement: string; evidence: string }[]
+    note?: string
+  }
   deliverables: { title: string; intro: string; items: Item[] }
   failures: { title: string; intro: string; items: Item[] }
   /** Honest positioning sentence for this framework */
   honesty: string
   faqs: Faq[]
-  related: { services: { href: string; label: string }[]; compliance: string[]; industries: { name: string; href: string }[]; posts: Post[] }
+  related: {
+    services: { href: string; label: string }[]
+    compliance: string[]
+    industries: { name: string; href: string }[]
+    posts: Post[]
+  }
   caseStudy?: CaseTeaser
   references: Ref[]
   cta: Cta
@@ -51,7 +69,11 @@ export type IndustryContent = {
   contactService: ContactService
   hero: { eyebrow: string; title: string; highlight?: string; intro: string; facts: Fact[] }
   overview: { title: string; body: string[]; glance: Fact[] }
-  regulations: { title: string; intro: string; items: { name: string; href?: string; external?: string; note: string; tag?: string }[] }
+  regulations: {
+    title: string
+    intro: string
+    items: { name: string; href?: string; external?: string; note: string; tag?: string }[]
+  }
   attackPaths: { title: string; intro: string; paths: { title: string; steps: string[]; impact: string }[] }
   priorities: { title: string; intro: string; items: Item[] }
   services: { title: string; intro: string; items: { href: string; name: string; body: string }[] }
@@ -77,7 +99,11 @@ export type LocationContent = {
   zone?: { label: string; offsetMinutes: number }
   /** Unique narrative sections: local market, delivery, pricing, on-site model */
   sections: { id: string; eyebrow: string; title: string; body: string[]; glance?: Fact[] }[]
-  regulations?: { title: string; intro: string; items: { name: string; href?: string; external?: string; note: string; tag?: string }[] }
+  regulations?: {
+    title: string
+    intro: string
+    items: { name: string; href?: string; external?: string; note: string; tag?: string }[]
+  }
   industries?: { title: string; intro: string; items: Item[] }
   process?: { title: string; intro: string; items: Item[] }
   services: { title: string; intro: string; items: { href: string; name: string; body: string }[] }
@@ -102,7 +128,13 @@ export type SolutionContent = {
   visual: { today: string[]; after: string[]; span: string }
   situation: { title: string; body: string[]; glance: Fact[] }
   signs: { title: string; intro: string; items: Item[] }
-  plan: { title: string; intro: string; unit: 'Day' | 'Week'; total: number; phases: { start: number; end: number; title: string; body: string }[] }
+  plan: {
+    title: string
+    intro: string
+    unit: 'Day' | 'Week'
+    total: number
+    phases: { start: number; end: number; title: string; body: string }[]
+  }
   deliverables: { title: string; intro: string; items: Item[] }
   services: { title: string; intro: string; items: { href: string; name: string; body: string }[] }
   /** Honest limits of what we deliver for this challenge */

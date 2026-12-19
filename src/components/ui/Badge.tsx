@@ -11,7 +11,11 @@ const variants: Record<Variant, string> = {
   warning: 'border-warning/40 bg-warning/10 text-warning',
 }
 
-export function Badge({ className, variant = 'default', ...props }: ComponentProps<'span'> & { variant?: Variant }) {
+export function Badge({
+  className,
+  variant = 'default',
+  ...props
+}: ComponentProps<'span'> & { variant?: Variant }) {
   return (
     <span
       className={cn(
@@ -59,7 +63,7 @@ export function LiveBadge({ label = 'Live', className }: { label?: string; class
       )}
     >
       <span className="relative flex h-2 w-2" aria-hidden>
-        <span className="absolute inline-flex h-full w-full animate-pulse-dot rounded-full bg-red-400" />
+        <span className="animate-pulse-dot absolute inline-flex h-full w-full rounded-full bg-red-400" />
         <span className="relative inline-flex h-2 w-2 rounded-full bg-red-400" />
       </span>
       {label}

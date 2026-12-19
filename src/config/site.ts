@@ -36,6 +36,17 @@ export type Achievement = {
   /** Public proof, if any */
   url?: string
   urlLabel?: string
+  /** Photos or scans, pre-optimised in /public/media */
+  images?: MediaImage[]
+}
+
+export type MediaImage = {
+  src: string
+  alt: string
+  w: number
+  h: number
+  /** CSS object-position for cropped thumbnails, e.g. 'center 60%' */
+  pos?: string
 }
 
 export type Testimonial = {
@@ -170,6 +181,20 @@ export const site = {
       date: 'Jun 2026',
       url: 'https://drive.google.com/file/d/1G_x0BeqG4FX1L_fygAmXy6LiP5I4K-0v/view',
       urlLabel: 'Read the article (PDF)',
+      images: [
+        {
+          src: '/media/sampada-feature.webp',
+          alt: 'Kunal Namdas featured in MCCIA Sampada magazine, June 2026',
+          w: 1000,
+          h: 1000,
+        },
+        {
+          src: '/media/sampada-article.webp',
+          alt: 'First page of the Sampada article “GCCs are India’s Crown Jewels, and Attackers Know it” by Kunal Namdas',
+          w: 1185,
+          h: 802,
+        },
+      ],
     },
     {
       kind: 'recognition',
@@ -178,6 +203,21 @@ export const site = {
       detail:
         'Recognised by NASA’s Office of the Chief Information Officer for finding a vulnerability and reporting it responsibly through NASA’s Vulnerability Disclosure Policy, as an independent security researcher.',
       date: 'Jan 2025',
+      images: [
+        {
+          src: '/media/nasa-letter-framed.webp',
+          alt: 'Framed NASA letter of appreciation to Kunal Namdas, dated January 27, 2025',
+          w: 800,
+          h: 1173,
+          pos: 'center 55%',
+        },
+        {
+          src: '/media/nasa-letter.webp',
+          alt: 'NASA Vulnerability Disclosure Program letter of appreciation, signed by NASA OCIO',
+          w: 800,
+          h: 922,
+        },
+      ],
     },
     {
       kind: 'training',
@@ -185,6 +225,20 @@ export const site = {
       issuer: 'Police cybersecurity and awareness training sessions',
       detail:
         'Delivered interactive cybersecurity awareness sessions for police officers with NuageCX, including a session on the dark web.',
+      images: [
+        {
+          src: '/media/police-training-group.webp',
+          alt: 'Kunal Namdas with police officers after a dark web awareness session',
+          w: 1200,
+          h: 900,
+        },
+        {
+          src: '/media/police-training-session.webp',
+          alt: 'Kunal Namdas presenting the police cybersecurity and awareness training',
+          w: 800,
+          h: 1066,
+        },
+      ],
     },
   ] as Achievement[],
   testimonials: [] as Testimonial[],

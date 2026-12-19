@@ -9,7 +9,13 @@ import { site } from '@/config/site'
 
 export type LegalSection = { title: string; body: ReactNode }
 
-const fmt = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
+const fmt = (iso: string) =>
+  new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-IN', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  })
 
 /** Typography for long-form policy text (descendant selectors keep the JSX plain). */
 export const proseClass =
@@ -49,29 +55,44 @@ export function LegalPage({
         <GridBackground />
         <div className="container-site relative pt-8 pb-12 md:pt-12 md:pb-16">
           <Breadcrumbs items={crumbs ?? [{ name: title, path }]} />
-          <p className="mt-8 font-mono text-xs font-medium tracking-[0.18em] text-red-400 uppercase">{eyebrow}</p>
-          <h1 id="page-title" className="mt-4 max-w-4xl text-[2.3rem] leading-[1.05] font-bold tracking-[-0.025em] sm:text-5xl lg:text-6xl">
+          <p className="mt-8 font-mono text-xs font-medium tracking-[0.18em] text-red-400 uppercase">
+            {eyebrow}
+          </p>
+          <h1
+            id="page-title"
+            className="mt-4 max-w-4xl text-[2.3rem] leading-[1.05] font-bold tracking-[-0.025em] sm:text-5xl lg:text-6xl"
+          >
             {title}
           </h1>
-          <div className="mt-6 max-w-3xl text-base leading-relaxed text-text-1 md:text-lg">{intro}</div>
-          <p className="mt-6 font-mono text-xs text-text-2">
+          <div className="text-text-1 mt-6 max-w-3xl text-base leading-relaxed md:text-lg">{intro}</div>
+          <p className="text-text-2 mt-6 font-mono text-xs">
             Last updated: <time dateTime={updated}>{fmt(updated)}</time>
           </p>
-          {legalReview && <DevPlaceholder label="LEGAL REVIEW: have counsel check this page before launch" className="mt-6" />}
+          {legalReview && (
+            <DevPlaceholder
+              label="LEGAL REVIEW: have counsel check this page before launch"
+              className="mt-6"
+            />
+          )}
         </div>
       </section>
 
-      <section aria-label={title} className="border-t border-line py-14 md:py-20">
+      <section aria-label={title} className="border-line border-t py-14 md:py-20">
         <div className="container-site grid grid-cols-1 gap-12 lg:grid-cols-12">
           <aside className="hidden lg:col-span-3 lg:block">
-            <nav aria-label="Contents" className="sticky top-[calc(var(--header-h)+2rem)] max-h-[calc(100vh-var(--header-h)-4rem)] overflow-y-auto pr-2">
-              <p className="mb-4 font-mono text-[0.65rem] tracking-[0.2em] text-text-2 uppercase">Contents</p>
+            <nav
+              aria-label="Contents"
+              className="sticky top-[calc(var(--header-h)+2rem)] max-h-[calc(100vh-var(--header-h)-4rem)] overflow-y-auto pr-2"
+            >
+              <p className="text-text-2 mb-4 font-mono text-[0.65rem] tracking-[0.2em] uppercase">Contents</p>
               <Toc items={items} />
             </nav>
           </aside>
           <div className="min-w-0 lg:col-span-8 lg:col-start-5">
-            <details className="mb-10 rounded-xl border border-line bg-bg-1 lg:hidden">
-              <summary className="cursor-pointer px-5 py-4 font-mono text-xs tracking-[0.15em] text-text-1 uppercase">Contents ({items.length})</summary>
+            <details className="border-line bg-bg-1 mb-10 rounded-xl border lg:hidden">
+              <summary className="text-text-1 cursor-pointer px-5 py-4 font-mono text-xs tracking-[0.15em] uppercase">
+                Contents ({items.length})
+              </summary>
               <nav aria-label="Contents (mobile)" className="px-5 pb-5">
                 <Toc items={items} />
               </nav>
@@ -79,8 +100,10 @@ export function LegalPage({
             <div className="max-w-[46rem]">
               {sections.map((s, i) => (
                 <section key={s.title} aria-labelledby={items[i]!.id} className="mt-14 first:mt-0">
-                  <h2 id={items[i]!.id} className="scroll-mt-32 text-2xl font-bold text-text-0 md:text-3xl">
-                    <span className="mr-3 font-mono text-base text-red-400">{String(i + 1).padStart(2, '0')}</span>
+                  <h2 id={items[i]!.id} className="text-text-0 scroll-mt-32 text-2xl font-bold md:text-3xl">
+                    <span className="mr-3 font-mono text-base text-red-400">
+                      {String(i + 1).padStart(2, '0')}
+                    </span>
                     {s.title}
                   </h2>
                   <div className={proseClass}>{s.body}</div>

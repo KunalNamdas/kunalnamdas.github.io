@@ -31,7 +31,7 @@ export function Tabs({ items, className }: { items: TabItem[]; className?: strin
         role="tablist"
         aria-orientation="horizontal"
         onKeyDown={onKey}
-        className="relative inline-flex max-w-full gap-1 overflow-x-auto rounded-full border border-line bg-bg-1 p-1"
+        className="border-line bg-bg-1 relative inline-flex max-w-full gap-1 overflow-x-auto rounded-full border p-1"
       >
         {items.map((t, i) => (
           <button

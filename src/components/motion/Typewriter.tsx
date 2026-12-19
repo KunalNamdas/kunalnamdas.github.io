@@ -5,7 +5,12 @@ import { useInView } from 'motion/react'
 import { useReducedMotionSafe } from '@/lib/use-reduced-motion'
 import { cn } from '@/lib/utils'
 
-export type TypeLine = { text: string; className?: string; /** pause after line, ms */ pause?: number; /** type char-by-char (default) or print instantly */ instant?: boolean }
+export type TypeLine = {
+  text: string
+  className?: string
+  /** pause after line, ms */ pause?: number
+  /** type char-by-char (default) or print instantly */ instant?: boolean
+}
 
 type Props = { lines: TypeLine[]; speed?: number; className?: string; loop?: boolean; startDelay?: number }
 
@@ -53,13 +58,22 @@ export function Typewriter({ lines, speed = 28, className, loop = false, startDe
   const done = reduced || lineIdx >= lines.length
 
   return (
-    <div ref={ref} className={cn('font-mono text-[0.8rem] leading-6', className)} aria-label={lines.map((l) => l.text).join('\n')} role="log">
+    <div
+      ref={ref}
+      className={cn('font-mono text-[0.8rem] leading-6', className)}
+      aria-label={lines.map((l) => l.text).join('\n')}
+      role="log"
+    >
       {lines.map((line, i) => {
         if (!reduced && i > lineIdx) return null
         const visible = reduced || i < lineIdx ? line.text : line.instant ? '' : line.text.slice(0, charIdx)
         const isCurrent = !done && i === lineIdx
         return (
-          <div key={i} aria-hidden className={cn('min-h-6 whitespace-pre-wrap break-words', line.className, isCurrent && 'caret')}>
+          <div
+            key={i}
+            aria-hidden
+            className={cn('min-h-6 break-words whitespace-pre-wrap', line.className, isCurrent && 'caret')}
+          >
             {visible}
           </div>
         )

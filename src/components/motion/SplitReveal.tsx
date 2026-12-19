@@ -19,7 +19,13 @@ type Props = {
  * the split + animation only enhances it. Never wrap the hero H1 with
  * `immediate` (LCP rule).
  */
-export function SplitReveal({ children, as: Tag = 'div', className, type = 'lines', immediate = false }: Props) {
+export function SplitReveal({
+  children,
+  as: Tag = 'div',
+  className,
+  type = 'lines',
+  immediate = false,
+}: Props) {
   const ref = useRef<HTMLElement>(null)
 
   useLazyGsap(

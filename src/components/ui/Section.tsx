@@ -20,7 +20,12 @@ export function Section({
 
 export function Eyebrow({ children, className }: { children: ReactNode; className?: string }) {
   return (
-    <p className={cn('flex items-center gap-2 font-mono text-xs font-medium tracking-[0.2em] text-red-400 uppercase', className)}>
+    <p
+      className={cn(
+        'flex items-center gap-2 font-mono text-xs font-medium tracking-[0.2em] text-red-400 uppercase',
+        className,
+      )}
+    >
       <span aria-hidden className="h-px w-6 bg-red-500" />
       {children}
     </p>
@@ -36,12 +41,27 @@ type HeadingProps = {
   className?: string
 }
 
-export function SectionHeading({ eyebrow, title, description, align = 'left', as: H = 'h2', className }: HeadingProps) {
+export function SectionHeading({
+  eyebrow,
+  title,
+  description,
+  align = 'left',
+  as: H = 'h2',
+  className,
+}: HeadingProps) {
   return (
-    <div className={cn('max-w-3xl', align === 'center' && 'mx-auto text-center [&>p:first-child]:justify-center', className)}>
+    <div
+      className={cn(
+        'max-w-3xl',
+        align === 'center' && 'mx-auto text-center [&>p:first-child]:justify-center',
+        className,
+      )}
+    >
       {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
-      <H className={cn('mt-4 text-3xl font-bold md:text-5xl', H === 'h1' && 'text-4xl md:text-6xl')}>{title}</H>
-      {description && <p className="mt-5 text-lg leading-relaxed text-text-1">{description}</p>}
+      <H className={cn('mt-4 text-3xl font-bold md:text-5xl', H === 'h1' && 'text-4xl md:text-6xl')}>
+        {title}
+      </H>
+      {description && <p className="text-text-1 mt-5 text-lg leading-relaxed">{description}</p>}
     </div>
   )
 }

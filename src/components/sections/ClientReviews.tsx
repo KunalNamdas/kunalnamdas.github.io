@@ -4,6 +4,8 @@ import { SpotlightCard } from '@/components/motion/SpotlightCard'
 import { Stagger, StaggerItem } from '@/components/motion/Reveal'
 import { Button } from '@/components/ui/Button'
 import { cn } from '@/lib/utils'
+import { MediaThumbs } from '@/components/ui/MediaThumbs'
+import { VideoTestimonial } from '@/components/sections/VideoTestimonial'
 
 function Stars({ rating, className }: { rating: number; className?: string }) {
   return (
@@ -62,6 +64,16 @@ function ReviewCard({ r, big = false }: { r: Review; big?: boolean }) {
           <p className="text-text-2 mt-1 text-xs">
             {r.client} · {sourceLabel[r.source]}
           </p>
+          {r.image && (
+            <a
+              href={r.image.src}
+              target="_blank"
+              rel="noopener"
+              className="mt-2 inline-block text-xs text-red-400 hover:underline"
+            >
+              See the original ↗
+            </a>
+          )}
         </figcaption>
       </figure>
     </SpotlightCard>
@@ -110,6 +122,7 @@ export function ClientReviews({
 
   const featured = reviews.find((r) => r.featured) ?? reviews[0]!
   const rest = reviews.filter((r) => r !== featured)
+  const originals = reviews.flatMap((r) => (r.image ? [r.image] : []))
   return (
     <section aria-labelledby="reviews-title" className="border-line relative border-t py-20 md:py-28">
       <div className="container-site">
@@ -130,24 +143,34 @@ export function ClientReviews({
           </div>
         </div>
         <div className="mt-12 grid gap-4 lg:grid-cols-5">
-          <div className="lg:col-span-3">
-            <ReviewCard r={featured} big />
+          <VideoTestimonial className="lg:col-span-3" />
+          <div className="lg:col-span-2">
+            <ReviewCard r={featured} />
           </div>
-          <Stagger className="grid gap-4 sm:grid-cols-2 lg:col-span-2 lg:grid-cols-1">
-            {rest.slice(0, 2).map((r) => (
-              <StaggerItem key={r.project} className="h-full">
-                <ReviewCard r={r} />
-              </StaggerItem>
-            ))}
-          </Stagger>
         </div>
-        <Stagger className="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-          {rest.slice(2).map((r) => (
+        <Stagger className="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {rest.map((r) => (
             <StaggerItem key={r.project} className="h-full">
               <ReviewCard r={r} />
             </StaggerItem>
           ))}
         </Stagger>
+
+        {originals.length > 0 && (
+          <div className="mt-16">
+            <div className="flex flex-col justify-between gap-2 md:flex-row md:items-end">
+              <h3 className="text-text-0 text-2xl font-semibold">The originals, as clients sent them</h3>
+              <p className="text-text-2 text-sm">
+                Client names, email addresses and domains are blurred. Click to see full size.
+              </p>
+            </div>
+            <div className="mt-6 columns-1 gap-4 md:columns-2 lg:columns-3 [&>*]:mb-4 [&>*]:break-inside-avoid">
+              {originals.map((img) => (
+                <MediaThumbs key={img.src} images={[img]} aspect="" fit="contain" />
+              ))}
+            </div>
+          </div>
+        )}
         <div className="mt-10 flex flex-wrap justify-center gap-3">
           <Button href="/contact" size="lg" arrow data-event="cta_click">
             Start your security review

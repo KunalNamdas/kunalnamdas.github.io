@@ -4,9 +4,9 @@ import { cn } from '@/lib/utils'
 export function GridBackground({ className, scan = true }: { className?: string; scan?: boolean }) {
   return (
     <div aria-hidden className={cn('pointer-events-none absolute inset-0 overflow-hidden', className)}>
-      <div className="absolute inset-0 bg-grid mask-radial" />
+      <div className="bg-grid mask-radial absolute inset-0" />
       {scan && (
-        <div className="absolute inset-x-0 top-0 h-[10%] animate-scan bg-gradient-to-b from-transparent via-red-500/10 to-transparent">
+        <div className="animate-scan absolute inset-x-0 top-0 h-[10%] bg-gradient-to-b from-transparent via-red-500/10 to-transparent">
           <div className="absolute inset-x-0 bottom-1/2 h-px bg-gradient-to-r from-transparent via-red-400/60 to-transparent" />
         </div>
       )}
@@ -16,7 +16,12 @@ export function GridBackground({ className, scan = true }: { className?: string;
 
 /** Film-grain overlay (fixed, full viewport, ~3% opacity). */
 export function NoiseOverlay({ className }: { className?: string }) {
-  return <div aria-hidden className={cn('pointer-events-none fixed inset-0 z-[70] bg-noise opacity-[0.035]', className)} />
+  return (
+    <div
+      aria-hidden
+      className={cn('bg-noise pointer-events-none fixed inset-0 z-[70] opacity-[0.035]', className)}
+    />
+  )
 }
 
 /** Soft radial red glow placed behind key elements. */
@@ -40,8 +45,11 @@ export function RadarSweep({ className, blips = true }: { className?: string; bl
       <div className="absolute top-1/2 left-0 h-px w-full bg-red-500/10" />
       <div className="absolute top-0 left-1/2 h-full w-px bg-red-500/10" />
       <div
-        className="absolute inset-0 animate-radar rounded-full"
-        style={{ background: 'conic-gradient(from 0deg, rgb(255 46 46 / 0.45), rgb(255 46 46 / 0.08) 50deg, transparent 90deg)' }}
+        className="animate-radar absolute inset-0 rounded-full"
+        style={{
+          background:
+            'conic-gradient(from 0deg, rgb(255 46 46 / 0.45), rgb(255 46 46 / 0.08) 50deg, transparent 90deg)',
+        }}
       />
       {blips &&
         [
@@ -50,8 +58,15 @@ export function RadarSweep({ className, blips = true }: { className?: string; bl
           ['70%', '68%', '2.4s'],
           ['34%', '72%', '3.1s'],
         ].map(([l, t, d]) => (
-          <span key={`${l}${t}`} className="absolute h-1.5 w-1.5 rounded-full bg-red-400" style={{ left: l, top: t }}>
-            <span className="absolute inset-0 animate-pulse-dot rounded-full bg-red-400" style={{ animationDelay: d }} />
+          <span
+            key={`${l}${t}`}
+            className="absolute h-1.5 w-1.5 rounded-full bg-red-400"
+            style={{ left: l, top: t }}
+          >
+            <span
+              className="animate-pulse-dot absolute inset-0 rounded-full bg-red-400"
+              style={{ animationDelay: d }}
+            />
           </span>
         ))}
     </div>

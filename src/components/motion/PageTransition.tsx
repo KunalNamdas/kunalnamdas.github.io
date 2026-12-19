@@ -27,7 +27,7 @@ export function PageTransition() {
     <div
       key={key}
       aria-hidden
-      className="pointer-events-none fixed inset-0 z-[90] bg-gradient-to-b from-red-500 via-red-700 to-bg-0"
+      className="to-bg-0 pointer-events-none fixed inset-0 z-[90] bg-gradient-to-b from-red-500 via-red-700"
       style={{ animation: 'curtain-out 0.4s cubic-bezier(0.76,0,0.24,1) forwards' }}
     />
   )

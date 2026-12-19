@@ -33,7 +33,15 @@ export function Reveal({ children, className, delay = 0, y = 24, as = 'div' }: P
 }
 
 /** Staggers direct children that are <Reveal> or <StaggerItem>. */
-export function Stagger({ children, className, stagger = 0.08 }: { children: ReactNode; className?: string; stagger?: number }) {
+export function Stagger({
+  children,
+  className,
+  stagger = 0.08,
+}: {
+  children: ReactNode
+  className?: string
+  stagger?: number
+}) {
   const reduced = useReducedMotion()
   return (
     <m.div

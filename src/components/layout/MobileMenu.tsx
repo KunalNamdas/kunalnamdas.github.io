@@ -35,10 +35,10 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
       id="mobile-menu"
       aria-label="Site menu"
       onClose={onClose}
-      className="m-0 h-dvh max-h-none w-screen max-w-none bg-bg-0 p-0 text-text-1 backdrop:bg-transparent open:animate-[fade-in_.2s_ease-out] lg:hidden"
+      className="bg-bg-0 text-text-1 m-0 h-dvh max-h-none w-screen max-w-none p-0 backdrop:bg-transparent open:animate-[fade-in_.2s_ease-out] lg:hidden"
     >
       <div className="flex h-full flex-col">
-        <div className="container-site flex h-[var(--header-h)] shrink-0 items-center justify-between border-b border-line">
+        <div className="container-site border-line flex h-[var(--header-h)] shrink-0 items-center justify-between border-b">
           <Link href="/" onClick={onClose} aria-label={`${site.name} home`}>
             <Logo className="h-7" />
           </Link>
@@ -46,14 +46,14 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
             type="button"
             onClick={onClose}
             aria-label="Close menu"
-            className="grid h-10 w-10 place-items-center rounded-full border border-line text-text-0"
+            className="border-line text-text-0 grid h-10 w-10 place-items-center rounded-full border"
           >
             <Icon name="close" />
           </button>
         </div>
 
         <nav aria-label="Mobile" className="container-site flex-1 overflow-y-auto py-4" data-lenis-prevent>
-          <ul className="divide-y divide-line">
+          <ul className="divide-line divide-y">
             {mainNav.map((item, i) => {
               const isOpen = expanded === i
               return (
@@ -68,10 +68,13 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
                     aria-expanded={isOpen}
                     aria-controls={`mm-${i}`}
                     onClick={() => setExpanded(isOpen ? null : i)}
-                    className="flex w-full items-center justify-between py-4 text-left font-display text-2xl font-semibold text-text-0"
+                    className="font-display text-text-0 flex w-full items-center justify-between py-4 text-left text-2xl font-semibold"
                   >
                     {item.label}
-                    <Icon name="chevron" className={cn('h-5 w-5 transition-transform', isOpen && 'rotate-180 text-red-400')} />
+                    <Icon
+                      name="chevron"
+                      className={cn('h-5 w-5 transition-transform', isOpen && 'rotate-180 text-red-400')}
+                    />
                   </button>
                   <AnimatePresence initial={false}>
                     {isOpen && (
@@ -86,25 +89,35 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
                         <div className="space-y-5 pb-5">
                           {item.groups.map((g) => (
                             <div key={g.title}>
-                              <p className="mb-2 font-mono text-[0.7rem] tracking-[0.2em] text-text-2 uppercase">{g.title}</p>
+                              <p className="text-text-2 mb-2 font-mono text-[0.7rem] tracking-[0.2em] uppercase">
+                                {g.title}
+                              </p>
                               <ul className="grid grid-cols-1 gap-1 sm:grid-cols-2">
                                 {g.links.map((l) => (
                                   <li key={l.href + l.label}>
                                     <Link
                                       href={l.href}
                                       onClick={onClose}
-                                      className="flex items-center gap-2 rounded-lg py-2 text-[0.95rem] text-text-1 hover:text-text-0"
+                                      className="text-text-1 hover:text-text-0 flex items-center gap-2 rounded-lg py-2 text-[0.95rem]"
                                     >
                                       <span aria-hidden className="h-1 w-1 rounded-full bg-red-500" />
                                       {l.label}
-                                      {l.badge && <span className="font-mono text-[0.6rem] text-red-400 uppercase">{l.badge}</span>}
+                                      {l.badge && (
+                                        <span className="font-mono text-[0.6rem] text-red-400 uppercase">
+                                          {l.badge}
+                                        </span>
+                                      )}
                                     </Link>
                                   </li>
                                 ))}
                               </ul>
                             </div>
                           ))}
-                          <Link href={item.href} onClick={onClose} className="inline-flex items-center gap-2 text-sm font-medium text-red-400">
+                          <Link
+                            href={item.href}
+                            onClick={onClose}
+                            className="inline-flex items-center gap-2 text-sm font-medium text-red-400"
+                          >
                             View all {item.label.toLowerCase()} <Icon name="arrow" className="h-4 w-4" />
                           </Link>
                         </div>
@@ -117,7 +130,7 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
           </ul>
         </nav>
 
-        <div className="container-site shrink-0 space-y-3 border-t border-line py-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
+        <div className="container-site border-line shrink-0 space-y-3 border-t py-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
           <Button href="/contact" className="w-full" arrow>
             Let&rsquo;s Talk
           </Button>

@@ -18,7 +18,10 @@ export function ParticleField({ className, density = 0.00004, variant = 'hex' }:
     const ctx = canvas.getContext('2d')
     if (!ctx) return
     const glyphs = variant === 'hex' ? '0123456789ABCDEF'.split('') : ['0', '1']
-    let w = 0, h = 0, raf = 0, visible = true
+    let w = 0,
+      h = 0,
+      raf = 0,
+      visible = true
     let parts: { x: number; y: number; vy: number; g: string; a: number; s: number }[] = []
 
     const resize = () => {
@@ -76,5 +79,11 @@ export function ParticleField({ className, density = 0.00004, variant = 'hex' }:
     }
   }, [density, variant])
 
-  return <canvas ref={ref} aria-hidden className={cn('pointer-events-none absolute inset-0 h-full w-full', className)} />
+  return (
+    <canvas
+      ref={ref}
+      aria-hidden
+      className={cn('pointer-events-none absolute inset-0 h-full w-full', className)}
+    />
+  )
 }

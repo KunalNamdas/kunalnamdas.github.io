@@ -19,7 +19,9 @@ export function HeatMap({ findings, className }: { findings: Finding[]; classNam
     <figure className={className}>
       <div className="flex gap-3">
         <div aria-hidden className="flex w-4 items-center justify-center">
-          <span className="-rotate-90 font-mono text-[0.6rem] tracking-[0.2em] whitespace-nowrap text-text-2 uppercase">Business impact →</span>
+          <span className="text-text-2 -rotate-90 font-mono text-[0.6rem] tracking-[0.2em] whitespace-nowrap uppercase">
+            Business impact →
+          </span>
         </div>
         <div className="min-w-0 flex-1">
           <div aria-hidden className="grid grid-cols-5 gap-1">
@@ -27,9 +29,20 @@ export function HeatMap({ findings, className }: { findings: Finding[]; classNam
               [1, 2, 3, 4, 5].map((likelihood) => {
                 const here = findings.filter((f) => f.impact === impact && f.likelihood === likelihood)
                 return (
-                  <div key={`${impact}-${likelihood}`} className={cn('flex aspect-square flex-wrap content-center items-center justify-center gap-0.5 rounded-md p-0.5', tone(impact * likelihood))}>
+                  <div
+                    key={`${impact}-${likelihood}`}
+                    className={cn(
+                      'flex aspect-square flex-wrap content-center items-center justify-center gap-0.5 rounded-md p-0.5',
+                      tone(impact * likelihood),
+                    )}
+                  >
                     {here.map((f) => (
-                      <a key={f.id} href={`#${f.id.toLowerCase()}`} tabIndex={-1} className="rounded bg-bg-0/80 px-1 font-mono text-[0.55rem] font-semibold text-text-0 hover:bg-red-500 sm:text-[0.62rem]">
+                      <a
+                        key={f.id}
+                        href={`#${f.id.toLowerCase()}`}
+                        tabIndex={-1}
+                        className="bg-bg-0/80 text-text-0 rounded px-1 font-mono text-[0.55rem] font-semibold hover:bg-red-500 sm:text-[0.62rem]"
+                      >
                         {f.id.replace('F-', '')}
                       </a>
                     ))}
@@ -38,10 +51,17 @@ export function HeatMap({ findings, className }: { findings: Finding[]; classNam
               }),
             )}
           </div>
-          <p aria-hidden className="mt-2 text-center font-mono text-[0.6rem] tracking-[0.2em] text-text-2 uppercase">Likelihood →</p>
+          <p
+            aria-hidden
+            className="text-text-2 mt-2 text-center font-mono text-[0.6rem] tracking-[0.2em] uppercase"
+          >
+            Likelihood →
+          </p>
         </div>
       </div>
-      <figcaption className="mt-3 text-xs text-text-2">Risk heat-map: each number is a finding, placed by likelihood and business impact.</figcaption>
+      <figcaption className="text-text-2 mt-3 text-xs">
+        Risk heat-map: each number is a finding, placed by likelihood and business impact.
+      </figcaption>
       <ul className="sr-only">
         {findings.map((f) => (
           <li key={f.id}>

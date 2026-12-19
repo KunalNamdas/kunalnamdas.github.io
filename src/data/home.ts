@@ -7,14 +7,30 @@
 import type { IconName } from '@/components/ui/Icon'
 
 /* ───────── Hero ───────── */
-export const heroRoles = ['AI Red Teamer', 'LLM Penetration Tester', 'Red Team Operator', 'Offensive Security Engineer']
+export const heroRoles = [
+  'AI Red Teamer',
+  'LLM Penetration Tester',
+  'Red Team Operator',
+  'Offensive Security Engineer',
+]
 
 /* ───────── Services grid ───────── */
 export type ServiceCard = {
   title: string
   href: string
   body: string
-  icon: 'radar' | 'api' | 'cloud' | 'network' | 'mobile' | 'web' | 'code' | 'brain' | 'agent' | 'database' | 'target'
+  icon:
+    | 'radar'
+    | 'api'
+    | 'cloud'
+    | 'network'
+    | 'mobile'
+    | 'web'
+    | 'code'
+    | 'brain'
+    | 'agent'
+    | 'database'
+    | 'target'
   tags: string[]
   wide?: boolean
   badge?: string
@@ -119,7 +135,8 @@ export const attackLayers: AttackLayer[] = [
     parts: 'Chat, uploads, email, web pages, voice',
     icon: 'users',
     attacks: ['Direct prompt injection', 'Jailbreak chains', 'Multi-turn manipulation'],
-    tests: 'I attack every channel the model reads, not just the chat box, including files and pages it is asked to summarise.',
+    tests:
+      'I attack every channel the model reads, not just the chat box, including files and pages it is asked to summarise.',
     owasp: ['LLM01'],
   },
   {
@@ -128,7 +145,8 @@ export const attackLayers: AttackLayer[] = [
     parts: 'System prompt, filters, auth, session',
     icon: 'shield',
     attacks: ['System prompt leakage', 'Guardrail and filter bypass', 'Improper output handling (XSS, SQLi)'],
-    tests: 'Guardrails are tested as if they will fail, because they do. Model output is treated as untrusted input to your app.',
+    tests:
+      'Guardrails are tested as if they will fail, because they do. Model output is treated as untrusted input to your app.',
     owasp: ['LLM05', 'LLM07'],
   },
   {
@@ -137,7 +155,8 @@ export const attackLayers: AttackLayer[] = [
     parts: 'Hosted or self-hosted LLM, fine-tunes',
     icon: 'brain',
     attacks: ['Harmful and policy-violating output', 'Model DoS and cost abuse', 'Poisoned fine-tuning data'],
-    tests: 'Safety and abuse scenarios run repeatedly, because the same prompt can pass once and fail the next time.',
+    tests:
+      'Safety and abuse scenarios run repeatedly, because the same prompt can pass once and fail the next time.',
     owasp: ['LLM04', 'LLM09', 'LLM10'],
   },
   {
@@ -145,8 +164,13 @@ export const attackLayers: AttackLayer[] = [
     name: 'Retrieval (RAG)',
     parts: 'Vector DB, embeddings, document pipeline',
     icon: 'database',
-    attacks: ['Indirect prompt injection via documents', 'Cross-tenant data retrieval', 'Knowledge-base poisoning'],
-    tests: 'I plant instructions in the content your system indexes and check whether permissions survive retrieval.',
+    attacks: [
+      'Indirect prompt injection via documents',
+      'Cross-tenant data retrieval',
+      'Knowledge-base poisoning',
+    ],
+    tests:
+      'I plant instructions in the content your system indexes and check whether permissions survive retrieval.',
     owasp: ['LLM01', 'LLM02', 'LLM08'],
   },
   {
@@ -154,8 +178,13 @@ export const attackLayers: AttackLayer[] = [
     name: 'Agents, tools & MCP',
     parts: 'Function calls, MCP servers, plugins',
     icon: 'agent',
-    attacks: ['Excessive agency and tool abuse', 'Confused-deputy actions', 'Malicious or over-privileged MCP servers'],
-    tests: 'Every tool the agent can call is a capability an attacker can borrow. I map them and try to make the agent act for me.',
+    attacks: [
+      'Excessive agency and tool abuse',
+      'Confused-deputy actions',
+      'Malicious or over-privileged MCP servers',
+    ],
+    tests:
+      'Every tool the agent can call is a capability an attacker can borrow. I map them and try to make the agent act for me.',
     owasp: ['LLM06', 'LLM03'],
   },
   {
@@ -163,22 +192,67 @@ export const attackLayers: AttackLayer[] = [
     name: 'Data, APIs & cloud',
     parts: 'Internal APIs, databases, cloud IAM',
     icon: 'cloud',
-    attacks: ['Data exfiltration through tool calls', 'SSRF from the agent runtime', 'IAM escalation from leaked keys'],
-    tests: 'The AI feature sits on ordinary infrastructure. I follow the attack path all the way down to the data that matters.',
+    attacks: [
+      'Data exfiltration through tool calls',
+      'SSRF from the agent runtime',
+      'IAM escalation from leaked keys',
+    ],
+    tests:
+      'The AI feature sits on ordinary infrastructure. I follow the attack path all the way down to the data that matters.',
     owasp: ['LLM02', 'LLM06'],
   },
 ]
 
 /* ───────── AI & LLM expertise areas ───────── */
 export const aiExpertise: { title: string; body: string; icon: IconName; tag: string }[] = [
-  { title: 'LLM application pentesting', body: 'End-to-end testing of chatbots, copilots and AI features, from prompt to backend.', icon: 'brain', tag: 'OWASP LLM Top 10' },
-  { title: 'Prompt injection & jailbreaks', body: 'Direct, indirect and multi-turn injection, encoding tricks and role-play jailbreak chains.', icon: 'bolt', tag: 'LLM01' },
-  { title: 'AI red teaming', body: 'Adversarial campaigns for misuse, harmful output and safety failures, with repeatable evidence.', icon: 'target', tag: 'MITRE ATLAS' },
-  { title: 'Agentic AI & MCP security', body: 'Tool permissions, MCP server trust, approval flows and autonomous action abuse.', icon: 'agent', tag: 'LLM06' },
-  { title: 'RAG & vector DB security', body: 'Retrieval permissions, document-borne injection, poisoning and embedding leakage.', icon: 'database', tag: 'LLM08' },
-  { title: 'AI data leakage & privacy', body: 'System prompts, secrets, PII and other tenants’ data coaxed out of the model.', icon: 'lock', tag: 'LLM02 · LLM07' },
-  { title: 'AI supply chain & models', body: 'Third-party models, plugins, datasets and fine-tuning pipelines as an attack path.', icon: 'flag', tag: 'LLM03 · LLM04' },
-  { title: 'Secure AI architecture review', body: 'Threat modelling AI features before launch, so guardrails are not the only control.', icon: 'scale', tag: 'NIST AI RMF' },
+  {
+    title: 'LLM application pentesting',
+    body: 'End-to-end testing of chatbots, copilots and AI features, from prompt to backend.',
+    icon: 'brain',
+    tag: 'OWASP LLM Top 10',
+  },
+  {
+    title: 'Prompt injection & jailbreaks',
+    body: 'Direct, indirect and multi-turn injection, encoding tricks and role-play jailbreak chains.',
+    icon: 'bolt',
+    tag: 'LLM01',
+  },
+  {
+    title: 'AI red teaming',
+    body: 'Adversarial campaigns for misuse, harmful output and safety failures, with repeatable evidence.',
+    icon: 'target',
+    tag: 'MITRE ATLAS',
+  },
+  {
+    title: 'Agentic AI & MCP security',
+    body: 'Tool permissions, MCP server trust, approval flows and autonomous action abuse.',
+    icon: 'agent',
+    tag: 'LLM06',
+  },
+  {
+    title: 'RAG & vector DB security',
+    body: 'Retrieval permissions, document-borne injection, poisoning and embedding leakage.',
+    icon: 'database',
+    tag: 'LLM08',
+  },
+  {
+    title: 'AI data leakage & privacy',
+    body: 'System prompts, secrets, PII and other tenants’ data coaxed out of the model.',
+    icon: 'lock',
+    tag: 'LLM02 · LLM07',
+  },
+  {
+    title: 'AI supply chain & models',
+    body: 'Third-party models, plugins, datasets and fine-tuning pipelines as an attack path.',
+    icon: 'flag',
+    tag: 'LLM03 · LLM04',
+  },
+  {
+    title: 'Secure AI architecture review',
+    body: 'Threat modelling AI features before launch, so guardrails are not the only control.',
+    icon: 'scale',
+    tag: 'NIST AI RMF',
+  },
 ]
 
 /** Self-declared focus split (how I spend engagement time), not a statistic. */
@@ -202,13 +276,48 @@ export const redTeamCapabilities = [
 
 /* ───────── 7-step process ───────── */
 export const steps = [
-  { n: '01', title: 'Understand', body: 'I learn what your product does, who uses it, what the AI can see and do, and which data would hurt most if it leaked.', icon: 'search' },
-  { n: '02', title: 'Scope', body: 'A written scope covering assets, roles, models, tools and rules of engagement. NDA signed before anything sensitive is shared.', icon: 'doc' },
-  { n: '03', title: 'Attack', body: 'Manual-first testing mapped to OWASP, MITRE ATLAS and ATT&CK, led by attack paths rather than scanner output.', icon: 'target' },
-  { n: '04', title: 'Explain', body: 'Every finding with proof, business impact and a CVSS v4.0 score, plus a readout call with your engineers.', icon: 'book' },
-  { n: '05', title: 'Fix', body: 'Developer-ready fixes with code-level guidance. I answer questions while your team remediates.', icon: 'code' },
-  { n: '06', title: 'Retest', body: 'I verify each fix and update the status of every finding. One retest of reported findings is included.', icon: 'check' },
-  { n: '07', title: 'Evidence', body: 'A clean final report and retest letter your customers, leadership and auditors can rely on.', icon: 'shield' },
+  {
+    n: '01',
+    title: 'Understand',
+    body: 'I learn what your product does, who uses it, what the AI can see and do, and which data would hurt most if it leaked.',
+    icon: 'search',
+  },
+  {
+    n: '02',
+    title: 'Scope',
+    body: 'A written scope covering assets, roles, models, tools and rules of engagement. NDA signed before anything sensitive is shared.',
+    icon: 'doc',
+  },
+  {
+    n: '03',
+    title: 'Attack',
+    body: 'Manual-first testing mapped to OWASP, MITRE ATLAS and ATT&CK, led by attack paths rather than scanner output.',
+    icon: 'target',
+  },
+  {
+    n: '04',
+    title: 'Explain',
+    body: 'Every finding with proof, business impact and a CVSS v4.0 score, plus a readout call with your engineers.',
+    icon: 'book',
+  },
+  {
+    n: '05',
+    title: 'Fix',
+    body: 'Developer-ready fixes with code-level guidance. I answer questions while your team remediates.',
+    icon: 'code',
+  },
+  {
+    n: '06',
+    title: 'Retest',
+    body: 'I verify each fix and update the status of every finding. One retest of reported findings is included.',
+    icon: 'check',
+  },
+  {
+    n: '07',
+    title: 'Evidence',
+    body: 'A clean final report and retest letter your customers, leadership and auditors can rely on.',
+    icon: 'shield',
+  },
 ] satisfies { n: string; title: string; body: string; icon: IconName }[]
 
 /* ───────── Comparison table ───────── */
@@ -219,7 +328,12 @@ export const comparison: { feature: string; scanner: Cell; vendor: Cell; kunal: 
   { feature: 'Manual business-logic testing', scanner: 'no', vendor: 'partial', kunal: 'yes' },
   { feature: 'Every finding manually verified', scanner: 'no', vendor: 'partial', kunal: 'yes' },
   { feature: 'Free retest of reported findings', scanner: 'n/a', vendor: 'Often extra', kunal: 'yes' },
-  { feature: 'Developer-ready fixes with code examples', scanner: 'Generic', vendor: 'partial', kunal: 'yes' },
+  {
+    feature: 'Developer-ready fixes with code examples',
+    scanner: 'Generic',
+    vendor: 'partial',
+    kunal: 'yes',
+  },
   { feature: 'You talk to the person doing the testing', scanner: 'no', vendor: 'Rarely', kunal: 'yes' },
 ]
 
@@ -252,7 +366,8 @@ export const faqs = [
   },
   {
     question: 'Do you retest after we fix the vulnerabilities?',
-    answer: 'Yes. One retest of the reported findings is included. I verify each fix, update the status of every finding and issue a retest letter you can share with customers.',
+    answer:
+      'Yes. One retest of the reported findings is included. I verify each fix, update the status of every finding and issue a retest letter you can share with customers.',
   },
   {
     question: 'Do you sign an NDA, and how do you handle our data?',
@@ -261,7 +376,8 @@ export const faqs = [
   },
   {
     question: 'Do you work with teams outside India?',
-    answer: 'Yes. I work remotely with teams worldwide and schedule calls in your time zone. Testing windows are agreed in writing up front.',
+    answer:
+      'Yes. I work remotely with teams worldwide and schedule calls in your time zone. Testing windows are agreed in writing up front.',
   },
 ]
 
@@ -282,7 +398,8 @@ export const featuredCases: CaseTeaser[] = [
     title: 'A PDF that made the support bot leak data',
     industry: 'SaaS',
     service: 'LLM pentest',
-    summary: 'Hidden instructions in an uploaded document hijacked a support chatbot and exfiltrated data through tool calls.',
+    summary:
+      'Hidden instructions in an uploaded document hijacked a support chatbot and exfiltrated data through tool calls.',
     severity: { critical: 1, high: 2, medium: 3, low: 2 },
     outcome: 'Tool permissions scoped and output filtering added',
   },
@@ -300,7 +417,8 @@ export const featuredCases: CaseTeaser[] = [
     title: 'From a leaked CI token to AWS admin',
     industry: 'Cloud / SaaS',
     service: 'Cloud pentest',
-    summary: 'A long-lived CI credential and over-permissive IAM roles allowed escalation to full account admin.',
+    summary:
+      'A long-lived CI credential and over-permissive IAM roles allowed escalation to full account admin.',
     severity: { critical: 2, high: 2, medium: 4, low: 3 },
     outcome: 'Least-privilege IAM and short-lived OIDC credentials',
   },

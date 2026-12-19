@@ -21,7 +21,7 @@ export function Accordion({ items, allowMultiple = false, defaultOpen, className
     setOpen((cur) => (cur.includes(i) ? cur.filter((x) => x !== i) : allowMultiple ? [...cur, i] : [i]))
 
   return (
-    <div className={cn('divide-y divide-line rounded-2xl border border-line bg-bg-1/60', className)}>
+    <div className={cn('divide-line border-line bg-bg-1/60 divide-y rounded-2xl border', className)}>
       {items.map((item, i) => {
         const isOpen = open.includes(i)
         const btnId = `${base}-b${i}`
@@ -35,13 +35,13 @@ export function Accordion({ items, allowMultiple = false, defaultOpen, className
                 aria-expanded={isOpen}
                 aria-controls={panelId}
                 onClick={() => toggle(i)}
-                className="group flex w-full items-center justify-between gap-6 px-5 py-5 text-left font-display text-base font-medium text-text-0 transition-colors hover:text-red-400 md:px-6"
+                className="group font-display text-text-0 flex w-full items-center justify-between gap-6 px-5 py-5 text-left text-base font-medium transition-colors hover:text-red-400 md:px-6"
               >
                 <span>{item.question}</span>
                 <span
                   aria-hidden
                   className={cn(
-                    'relative grid h-7 w-7 shrink-0 place-items-center rounded-full border border-line-strong transition-[transform,border-color] duration-300 group-hover:border-red-400',
+                    'border-line-strong relative grid h-7 w-7 shrink-0 place-items-center rounded-full border transition-[transform,border-color] duration-300 group-hover:border-red-400',
                     isOpen && 'rotate-45 border-red-500',
                   )}
                 >
@@ -62,7 +62,9 @@ export function Accordion({ items, allowMultiple = false, defaultOpen, className
                   transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
                   className="overflow-hidden"
                 >
-                  <div className="px-5 pb-6 text-[0.95rem] leading-relaxed text-text-1 md:px-6">{item.answer}</div>
+                  <div className="text-text-1 px-5 pb-6 text-[0.95rem] leading-relaxed md:px-6">
+                    {item.answer}
+                  </div>
                 </m.div>
               )}
             </AnimatePresence>

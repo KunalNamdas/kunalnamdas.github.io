@@ -20,7 +20,8 @@ export function HeroVisual({ fallback, className }: { fallback: ReactNode; class
     const desktop = window.matchMedia('(min-width: 1024px) and (pointer: fine)').matches
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     const nav = navigator as Navigator & { connection?: { saveData?: boolean }; deviceMemory?: number }
-    const capable = (nav.hardwareConcurrency ?? 4) >= 4 && !nav.connection?.saveData && (nav.deviceMemory ?? 8) >= 4
+    const capable =
+      (nav.hardwareConcurrency ?? 4) >= 4 && !nav.connection?.saveData && (nav.deviceMemory ?? 8) >= 4
     if (!desktop || reduced || !capable) return
     const start = () => setWant3D(true)
     const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }
@@ -37,14 +38,26 @@ export function HeroVisual({ fallback, className }: { fallback: ReactNode; class
 
   return (
     <div className={cn('relative', className)}>
-      <div className={cn('absolute inset-0 transition-opacity duration-1000', ready ? 'opacity-0' : 'opacity-100')}>{fallback}</div>
+      <div
+        className={cn(
+          'absolute inset-0 transition-opacity duration-1000',
+          ready ? 'opacity-0' : 'opacity-100',
+        )}
+      >
+        {fallback}
+      </div>
       {want3D && (
-        <div className={cn('absolute inset-0 transition-opacity duration-1000', ready ? 'opacity-100' : 'opacity-0')}>
+        <div
+          className={cn(
+            'absolute inset-0 transition-opacity duration-1000',
+            ready ? 'opacity-100' : 'opacity-0',
+          )}
+        >
           <HeroGlobe onReady={onReady} />
         </div>
       )}
       {ready && (
-        <p className="pointer-events-none absolute right-2 bottom-2 font-mono text-[0.65rem] tracking-widest text-text-2 uppercase">
+        <p className="text-text-2 pointer-events-none absolute right-2 bottom-2 font-mono text-[0.65rem] tracking-widest uppercase">
           Drag to rotate
         </p>
       )}

@@ -79,7 +79,7 @@ export function Header() {
         className={cn(
           'fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-300',
           scrolled || openIdx !== null
-            ? 'border-b border-line/80 bg-bg-0/95 lg:bg-bg-0/75 lg:backdrop-blur-xl lg:backdrop-saturate-150'
+            ? 'border-line/80 bg-bg-0/95 lg:bg-bg-0/75 border-b lg:backdrop-blur-xl lg:backdrop-saturate-150'
             : 'border-b border-transparent bg-transparent',
         )}
       >
@@ -108,7 +108,10 @@ export function Header() {
                     {item.label}
                     <Icon
                       name="chevron"
-                      className={cn('h-3.5 w-3.5 transition-transform duration-300', openIdx === i && 'rotate-180 text-red-400')}
+                      className={cn(
+                        'h-3.5 w-3.5 transition-transform duration-300',
+                        openIdx === i && 'rotate-180 text-red-400',
+                      )}
                     />
                   </button>
                 </li>
@@ -124,7 +127,7 @@ export function Header() {
                   exit={{ opacity: 0, y: -8 }}
                   transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
                   onPointerEnter={() => openIdx !== null && openWithIntent(openIdx)}
-                  className="absolute inset-x-0 top-full hidden border-b border-line bg-bg-0 shadow-[0_40px_80px_-20px_rgb(0_0_0/0.8)] lg:block"
+                  className="border-line bg-bg-0 absolute inset-x-0 top-full hidden border-b shadow-[0_40px_80px_-20px_rgb(0_0_0/0.8)] lg:block"
                 >
                   <MegaPanel menu={active} />
                 </m.div>
@@ -144,13 +147,12 @@ export function Header() {
               aria-label="Open menu"
               aria-expanded={mobileOpen}
               aria-controls="mobile-menu"
-              className="grid h-10 w-10 place-items-center rounded-full border border-line text-text-0 lg:hidden"
+              className="border-line text-text-0 grid h-10 w-10 place-items-center rounded-full border lg:hidden"
             >
               <Icon name="menu" />
             </button>
           </div>
         </div>
-
       </header>
 
       <MobileMenu open={mobileOpen} onClose={() => setMobileOpen(false)} />
@@ -162,13 +164,19 @@ function MegaPanel({ menu }: { menu: MegaMenu }) {
   const cols = menu.groups.length
   return (
     <div className="container-site grid grid-cols-12 gap-8 py-8">
-      <div className={cn('grid gap-8', menu.feature ? 'col-span-8' : 'col-span-12', cols >= 3 ? 'grid-cols-3' : cols === 2 ? 'grid-cols-2' : 'grid-cols-1')}>
+      <div
+        className={cn(
+          'grid gap-8',
+          menu.feature ? 'col-span-8' : 'col-span-12',
+          cols >= 3 ? 'grid-cols-3' : cols === 2 ? 'grid-cols-2' : 'grid-cols-1',
+        )}
+      >
         {menu.groups.map((g) => {
           const dense = g.links.length > 7 && cols === 1
           return (
             <div key={g.title}>
-              <p className="mb-3 font-mono text-[0.7rem] tracking-[0.2em] text-text-2 uppercase">{g.title}</p>
-              <ul className={cn('space-y-0.5', dense && 'grid grid-cols-3 gap-x-6 space-y-0')}>
+              <p className="text-text-2 mb-3 font-mono text-[0.7rem] tracking-[0.2em] uppercase">{g.title}</p>
+              <ul className={cn('space-y-0.5', dense && 'grid grid-cols-3 space-y-0 gap-x-6')}>
                 {g.links.map((l) => (
                   <li key={l.href + l.label}>
                     <Link
@@ -176,16 +184,22 @@ function MegaPanel({ menu }: { menu: MegaMenu }) {
                       className="group flex items-start gap-3 rounded-lg px-2 py-2 transition-colors hover:bg-white/[0.04]"
                     >
                       {l.icon && (
-                        <span className="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-line bg-bg-2 text-text-1 transition-colors group-hover:border-red-500/50 group-hover:text-red-400">
+                        <span className="border-line bg-bg-2 text-text-1 mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-lg border transition-colors group-hover:border-red-500/50 group-hover:text-red-400">
                           <Icon name={l.icon} className="h-4 w-4" />
                         </span>
                       )}
                       <span className="min-w-0">
-                        <span className="flex items-center gap-2 text-sm font-medium text-text-0 group-hover:text-white">
+                        <span className="text-text-0 flex items-center gap-2 text-sm font-medium group-hover:text-white">
                           {l.label}
-                          {l.badge && <Badge variant="red" className="px-1.5 py-0 text-[0.6rem]">{l.badge}</Badge>}
+                          {l.badge && (
+                            <Badge variant="red" className="px-1.5 py-0 text-[0.6rem]">
+                              {l.badge}
+                            </Badge>
+                          )}
                         </span>
-                        {l.description && <span className="mt-0.5 block text-xs text-text-2">{l.description}</span>}
+                        {l.description && (
+                          <span className="text-text-2 mt-0.5 block text-xs">{l.description}</span>
+                        )}
                       </span>
                     </Link>
                   </li>
@@ -198,16 +212,23 @@ function MegaPanel({ menu }: { menu: MegaMenu }) {
       {menu.feature && (
         <Link
           href={menu.feature.href}
-          className="group spotlight relative col-span-4 overflow-hidden rounded-2xl border border-line bg-gradient-to-br from-red-500/15 via-bg-2 to-bg-1 p-6 transition-colors hover:border-red-500/50"
+          className="group spotlight border-line via-bg-2 to-bg-1 relative col-span-4 overflow-hidden rounded-2xl border bg-gradient-to-br from-red-500/15 p-6 transition-colors hover:border-red-500/50"
         >
-          <span className="font-mono text-[0.7rem] tracking-[0.2em] text-red-400 uppercase">{menu.feature.eyebrow}</span>
-          <span className="mt-3 block font-display text-xl font-semibold text-text-0">{menu.feature.title}</span>
-          <span className="mt-2 block text-sm leading-relaxed text-text-1">{menu.feature.body}</span>
-          <span className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-text-0">
+          <span className="font-mono text-[0.7rem] tracking-[0.2em] text-red-400 uppercase">
+            {menu.feature.eyebrow}
+          </span>
+          <span className="font-display text-text-0 mt-3 block text-xl font-semibold">
+            {menu.feature.title}
+          </span>
+          <span className="text-text-1 mt-2 block text-sm leading-relaxed">{menu.feature.body}</span>
+          <span className="text-text-0 mt-5 inline-flex items-center gap-2 text-sm font-medium">
             {menu.feature.cta}
             <Icon name="arrow" className="h-4 w-4 transition-transform group-hover:translate-x-1" />
           </span>
-          <span aria-hidden className="absolute -right-10 -bottom-10 h-40 w-40 rounded-full bg-red-500/20 blur-3xl" />
+          <span
+            aria-hidden
+            className="absolute -right-10 -bottom-10 h-40 w-40 rounded-full bg-red-500/20 blur-3xl"
+          />
         </Link>
       )}
     </div>

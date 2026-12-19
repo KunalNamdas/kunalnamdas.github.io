@@ -3,6 +3,8 @@ import { SectionHeading } from '@/components/ui/Section'
 import { SpotlightCard } from '@/components/motion/SpotlightCard'
 import { Stagger, StaggerItem } from '@/components/motion/Reveal'
 import { Icon, type IconName } from '@/components/ui/Icon'
+import { MediaThumbs } from '@/components/ui/MediaThumbs'
+import type { MediaImage } from '@/config/site'
 
 const kindMeta: Record<
   'press' | 'recognition' | 'training' | 'certification',
@@ -22,6 +24,7 @@ type Card = {
   date?: string
   url?: string
   urlLabel?: string
+  images?: MediaImage[]
 }
 
 /** Press, recognition, training and certifications in one "proof" grid (home, about). */
@@ -58,6 +61,7 @@ export function Recognition({ id = 'recognition' }: { id?: string }) {
               <StaggerItem key={c.title} className="h-full">
                 <SpotlightCard className="border-line bg-bg-0 h-full rounded-2xl border">
                   <article className="flex h-full flex-col p-6 md:p-7">
+                    {c.images && <MediaThumbs images={c.images} className="mb-6" />}
                     <div className="flex items-center justify-between gap-3">
                       <span className="inline-flex items-center gap-2 font-mono text-[0.65rem] tracking-[0.2em] text-red-400 uppercase">
                         <Icon name={k.icon} className="h-4 w-4" />

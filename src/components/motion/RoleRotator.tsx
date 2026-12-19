@@ -35,7 +35,10 @@ export function RoleRotator({ roles, className }: { roles: string[]; className?:
   return (
     <span className={cn('inline-flex items-center', className)} aria-label={roles.join(', ')} role="text">
       <span aria-hidden>{text}</span>
-      <span aria-hidden className="ml-0.5 inline-block h-[1.05em] w-[0.55ch] animate-[caret_1s_steps(1)_infinite] bg-red-400" />
+      <span
+        aria-hidden
+        className="ml-0.5 inline-block h-[1.05em] w-[0.55ch] animate-[caret_1s_steps(1)_infinite] bg-red-400"
+      />
     </span>
   )
 }

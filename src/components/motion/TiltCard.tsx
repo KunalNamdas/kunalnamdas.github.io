@@ -6,7 +6,15 @@ import * as m from 'motion/react-m'
 import { cn } from '@/lib/utils'
 
 /** 3D tilt on pointer move (max 6° per spec), mouse only. */
-export function TiltCard({ children, className, max = 6 }: { children: ReactNode; className?: string; max?: number }) {
+export function TiltCard({
+  children,
+  className,
+  max = 6,
+}: {
+  children: ReactNode
+  className?: string
+  max?: number
+}) {
   const ref = useRef<HTMLDivElement>(null)
   const px = useMotionValue(0.5)
   const py = useMotionValue(0.5)

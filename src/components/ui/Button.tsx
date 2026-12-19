@@ -34,13 +34,17 @@ function Inner({ children, variant, arrow }: { children: ReactNode; variant: Var
       {variant === 'primary' && (
         <span
           aria-hidden
-          className="pointer-events-none absolute inset-y-0 left-0 w-1/3 -translate-x-[120%] bg-gradient-to-r from-transparent via-white/35 to-transparent group-hover/btn:animate-shine"
+          className="group-hover/btn:animate-shine pointer-events-none absolute inset-y-0 left-0 w-1/3 -translate-x-[120%] bg-gradient-to-r from-transparent via-white/35 to-transparent"
         />
       )}
       <span className="relative z-[1] inline-flex items-center gap-2">
         {children}
         {arrow && (
-          <svg aria-hidden viewBox="0 0 16 16" className="h-4 w-4 transition-transform duration-300 group-hover/btn:translate-x-1">
+          <svg
+            aria-hidden
+            viewBox="0 0 16 16"
+            className="h-4 w-4 transition-transform duration-300 group-hover/btn:translate-x-1"
+          >
             <path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" strokeWidth="1.6" />
           </svg>
         )}
@@ -57,21 +61,31 @@ export function Button(props: AsLink | AsButton) {
     const external = /^(https?:|mailto:|tel:)/.test(href)
     if (external) {
       return (
-        <a href={href} className={cls} {...(href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
-          <Inner variant={variant} arrow={arrow}>{children}</Inner>
+        <a
+          href={href}
+          className={cls}
+          {...(href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+        >
+          <Inner variant={variant} arrow={arrow}>
+            {children}
+          </Inner>
         </a>
       )
     }
     return (
       <Link href={href} className={cls} {...linkRest}>
-        <Inner variant={variant} arrow={arrow}>{children}</Inner>
+        <Inner variant={variant} arrow={arrow}>
+          {children}
+        </Inner>
       </Link>
     )
   }
   const { type = 'button', ...btnRest } = rest as AsButton
   return (
     <button type={type} className={cls} {...btnRest}>
-      <Inner variant={variant} arrow={arrow}>{children}</Inner>
+      <Inner variant={variant} arrow={arrow}>
+        {children}
+      </Inner>
     </button>
   )
 }

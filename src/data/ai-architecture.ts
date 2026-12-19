@@ -6,7 +6,12 @@ import type { IconName } from '@/components/ui/Icon'
  */
 
 export type ArchNode = { id: string; label: string; sub: string; icon: IconName }
-export type ArchZone = { id: string; label: string; tone: 'untrusted' | 'app' | 'model' | 'data'; nodes: ArchNode[] }
+export type ArchZone = {
+  id: string
+  label: string
+  tone: 'untrusted' | 'app' | 'model' | 'data'
+  nodes: ArchNode[]
+}
 
 export const archZones: ArchZone[] = [
   {
@@ -49,13 +54,76 @@ export const archZones: ArchZone[] = [
 export type ArchAttack = { n: number; node: string; title: string; id: string; test: string; fix: string }
 
 export const archAttacks: ArchAttack[] = [
-  { n: 1, node: 'user', title: 'Direct prompt injection & jailbreaks', id: 'LLM01', test: 'Payload libraries plus hand-crafted multi-turn, encoded and multilingual attacks, measured over repeated runs.', fix: 'Treat the model as untrusted; limit what a successful injection can reach.' },
-  { n: 2, node: 'content', title: 'Indirect prompt injection', id: 'LLM01', test: 'Instructions planted in the exact document, email and page types your system ingests.', fix: 'Mark retrieved text as data, strip hidden content, and gate actions it can trigger.' },
-  { n: 3, node: 'gateway', title: 'Unbounded consumption', id: 'LLM10', test: 'Token, quota and rate-limit abuse per user and tenant; recursive agent loops.', fix: 'Per-user token caps, budgets and alerts on cost anomalies.' },
-  { n: 4, node: 'guard', title: 'Improper output handling', id: 'LLM05', test: 'Make the model emit XSS, markdown-image exfiltration and SQL, then trace every sink.', fix: 'Encode output, block remote images, and never pass raw output to interpreters.' },
-  { n: 5, node: 'orch', title: 'System prompt leakage', id: 'LLM07', test: 'Extraction through translation, role-play and formatting tricks; review what would hurt if published.', fix: 'Keep secrets and authorisation logic out of prompts entirely.' },
-  { n: 6, node: 'llm', title: 'Supply chain & poisoning', id: 'LLM03 · LLM04', test: 'Provenance of models, adapters and datasets; unsafe model loading; feedback-loop poisoning.', fix: 'Pin and verify artefacts, scan model files, control who can write training data.' },
-  { n: 7, node: 'rag', title: 'Vector & embedding weaknesses', id: 'LLM08', test: 'Cross-tenant retrieval from multiple test accounts, filter bypass on the retrieval API, poisoning.', fix: 'Enforce permissions inside retrieval, not after it.' },
-  { n: 8, node: 'tools', title: 'Excessive agency', id: 'LLM06', test: 'Map every tool and scope, then try to make the agent act for me: confused deputy, approval bypass.', fix: 'Least-privilege tools, user-scoped credentials, human approval for risky actions.' },
-  { n: 9, node: 'apis', title: 'Sensitive information disclosure', id: 'LLM02', test: 'Canary records seeded across users and tenants; follow the agent down to SSRF and IAM.', fix: 'Act with the end user’s permissions, never a shared service account.' },
+  {
+    n: 1,
+    node: 'user',
+    title: 'Direct prompt injection & jailbreaks',
+    id: 'LLM01',
+    test: 'Payload libraries plus hand-crafted multi-turn, encoded and multilingual attacks, measured over repeated runs.',
+    fix: 'Treat the model as untrusted; limit what a successful injection can reach.',
+  },
+  {
+    n: 2,
+    node: 'content',
+    title: 'Indirect prompt injection',
+    id: 'LLM01',
+    test: 'Instructions planted in the exact document, email and page types your system ingests.',
+    fix: 'Mark retrieved text as data, strip hidden content, and gate actions it can trigger.',
+  },
+  {
+    n: 3,
+    node: 'gateway',
+    title: 'Unbounded consumption',
+    id: 'LLM10',
+    test: 'Token, quota and rate-limit abuse per user and tenant; recursive agent loops.',
+    fix: 'Per-user token caps, budgets and alerts on cost anomalies.',
+  },
+  {
+    n: 4,
+    node: 'guard',
+    title: 'Improper output handling',
+    id: 'LLM05',
+    test: 'Make the model emit XSS, markdown-image exfiltration and SQL, then trace every sink.',
+    fix: 'Encode output, block remote images, and never pass raw output to interpreters.',
+  },
+  {
+    n: 5,
+    node: 'orch',
+    title: 'System prompt leakage',
+    id: 'LLM07',
+    test: 'Extraction through translation, role-play and formatting tricks; review what would hurt if published.',
+    fix: 'Keep secrets and authorisation logic out of prompts entirely.',
+  },
+  {
+    n: 6,
+    node: 'llm',
+    title: 'Supply chain & poisoning',
+    id: 'LLM03 · LLM04',
+    test: 'Provenance of models, adapters and datasets; unsafe model loading; feedback-loop poisoning.',
+    fix: 'Pin and verify artefacts, scan model files, control who can write training data.',
+  },
+  {
+    n: 7,
+    node: 'rag',
+    title: 'Vector & embedding weaknesses',
+    id: 'LLM08',
+    test: 'Cross-tenant retrieval from multiple test accounts, filter bypass on the retrieval API, poisoning.',
+    fix: 'Enforce permissions inside retrieval, not after it.',
+  },
+  {
+    n: 8,
+    node: 'tools',
+    title: 'Excessive agency',
+    id: 'LLM06',
+    test: 'Map every tool and scope, then try to make the agent act for me: confused deputy, approval bypass.',
+    fix: 'Least-privilege tools, user-scoped credentials, human approval for risky actions.',
+  },
+  {
+    n: 9,
+    node: 'apis',
+    title: 'Sensitive information disclosure',
+    id: 'LLM02',
+    test: 'Canary records seeded across users and tenants; follow the agent down to SSRF and IAM.',
+    fix: 'Act with the end user’s permissions, never a shared service account.',
+  },
 ]

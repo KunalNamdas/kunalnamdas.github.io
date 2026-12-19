@@ -4,7 +4,15 @@ import { useEffect, useRef } from 'react'
 import { cn } from '@/lib/utils'
 
 /** Sparse red "matrix" rain. Use sparingly (spec 9). Pauses off-screen; off for reduced motion. */
-export function MatrixRain({ className, fontSize = 14, fade = 0.08 }: { className?: string; fontSize?: number; fade?: number }) {
+export function MatrixRain({
+  className,
+  fontSize = 14,
+  fade = 0.08,
+}: {
+  className?: string
+  fontSize?: number
+  fade?: number
+}) {
   const ref = useRef<HTMLCanvasElement>(null)
 
   useEffect(() => {
@@ -13,7 +21,12 @@ export function MatrixRain({ className, fontSize = 14, fade = 0.08 }: { classNam
     const ctx = canvas.getContext('2d')
     if (!ctx) return
     const chars = 'KUNALNAMDAS0123456789<>/{}[]#$'.split('')
-    let w = 0, h = 0, drops: number[] = [], raf = 0, last = 0, visible = true
+    let w = 0,
+      h = 0,
+      drops: number[] = [],
+      raf = 0,
+      last = 0,
+      visible = true
 
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 1.5)
@@ -60,5 +73,11 @@ export function MatrixRain({ className, fontSize = 14, fade = 0.08 }: { classNam
     }
   }, [fontSize, fade])
 
-  return <canvas ref={ref} aria-hidden className={cn('pointer-events-none absolute inset-0 h-full w-full', className)} />
+  return (
+    <canvas
+      ref={ref}
+      aria-hidden
+      className={cn('pointer-events-none absolute inset-0 h-full w-full', className)}
+    />
+  )
 }

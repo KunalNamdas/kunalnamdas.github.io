@@ -51,24 +51,44 @@ function buildScene() {
   const dotGeo = new BufferGeometry()
   dotGeo.setAttribute('position', new Float32BufferAttribute(pos, 3))
   dotGeo.setAttribute('color', new Float32BufferAttribute(col, 3))
-  root.add(new Points(dotGeo, new PointsMaterial({ size: 0.011, vertexColors: true, transparent: true, opacity: 0.85, sizeAttenuation: true })))
+  root.add(
+    new Points(
+      dotGeo,
+      new PointsMaterial({
+        size: 0.011,
+        vertexColors: true,
+        transparent: true,
+        opacity: 0.85,
+        sizeAttenuation: true,
+      }),
+    ),
+  )
 
   // Graticule
   const g: number[] = []
   for (let lat = -60; lat <= 60; lat += 30)
-    for (let lon = -180; lon < 180; lon += 4) g.push(...toVec3(lat, lon, 1.002), ...toVec3(lat, lon + 4, 1.002))
+    for (let lon = -180; lon < 180; lon += 4)
+      g.push(...toVec3(lat, lon, 1.002), ...toVec3(lat, lon + 4, 1.002))
   for (let lon = -180; lon < 180; lon += 30)
     for (let lat = -88; lat < 88; lat += 4) g.push(...toVec3(lat, lon, 1.002), ...toVec3(lat + 4, lon, 1.002))
   const gGeo = new BufferGeometry()
   gGeo.setAttribute('position', new Float32BufferAttribute(g, 3))
-  root.add(new LineSegments(gGeo, new LineBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0.05 })))
+  root.add(
+    new LineSegments(gGeo, new LineBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0.05 })),
+  )
 
   // Pune node + shield
   const puneV = new Vector3(...toVec3(PUNE.lat, PUNE.lon, 1.0))
   const node = new Mesh(new SphereGeometry(0.022, 16, 16), new MeshBasicMaterial({ color: '#ffffff' }))
   node.position.copy(puneV)
   root.add(node)
-  const shieldMat = new MeshBasicMaterial({ color: '#ff2e2e', transparent: true, opacity: 0.18, blending: AdditiveBlending, depthWrite: false })
+  const shieldMat = new MeshBasicMaterial({
+    color: '#ff2e2e',
+    transparent: true,
+    opacity: 0.18,
+    blending: AdditiveBlending,
+    depthWrite: false,
+  })
   const shield = new Mesh(new SphereGeometry(SHIELD_R, 32, 32), shieldMat)
   shield.position.copy(puneV)
   root.add(shield)
@@ -81,17 +101,45 @@ function buildScene() {
   const arcs: Arc[] = ORIGINS.map((o, i) => {
     const start = new Vector3(...toVec3(o.lat, o.lon, 1.0))
     const dir = start.clone().sub(puneV).normalize()
-    const end = puneV.clone().add(dir.multiplyScalar(SHIELD_R)).normalize().multiplyScalar(1.0 + SHIELD_R * 0.4)
+    const end = puneV
+      .clone()
+      .add(dir.multiplyScalar(SHIELD_R))
+      .normalize()
+      .multiplyScalar(1.0 + SHIELD_R * 0.4)
     const dist = start.distanceTo(end)
-    const mid = start.clone().add(end).normalize().multiplyScalar(1 + 0.18 + dist * 0.28)
+    const mid = start
+      .clone()
+      .add(end)
+      .normalize()
+      .multiplyScalar(1 + 0.18 + dist * 0.28)
     const curve = new QuadraticBezierCurve3(start, mid, end)
     const geo = new BufferGeometry().setFromPoints(curve.getPoints(SEGMENTS))
     geo.setDrawRange(0, 0)
-    const line = new Line(geo, new LineBasicMaterial({ color: '#ff2e2e', transparent: true, opacity: 0.95, blending: AdditiveBlending }))
+    const line = new Line(
+      geo,
+      new LineBasicMaterial({
+        color: '#ff2e2e',
+        transparent: true,
+        opacity: 0.95,
+        blending: AdditiveBlending,
+      }),
+    )
     root.add(line)
-    const ghost = new Line(geo.clone(), new LineBasicMaterial({ color: '#ff2e2e', transparent: true, opacity: 0.08 }))
+    const ghost = new Line(
+      geo.clone(),
+      new LineBasicMaterial({ color: '#ff2e2e', transparent: true, opacity: 0.08 }),
+    )
     root.add(ghost)
-    const hit = new Mesh(new SphereGeometry(0.018, 12, 12), new MeshBasicMaterial({ color: '#ff6b6b', transparent: true, opacity: 0, blending: AdditiveBlending, depthWrite: false }))
+    const hit = new Mesh(
+      new SphereGeometry(0.018, 12, 12),
+      new MeshBasicMaterial({
+        color: '#ff6b6b',
+        transparent: true,
+        opacity: 0,
+        blending: AdditiveBlending,
+        depthWrite: false,
+      }),
+    )
     hit.position.copy(end)
     root.add(hit)
     return { line, geo, hit, offset: (i * 0.73 + rand() * 0.6) % PERIOD }
@@ -124,7 +172,8 @@ export default function HeroGlobe({ onReady }: { onReady?: () => void }) {
     scene3.add(built.root)
 
     const resize = () => {
-      const w = el.clientWidth, h = el.clientHeight
+      const w = el.clientWidth,
+        h = el.clientHeight
       renderer.setSize(w, h, false)
       camera.aspect = w / Math.max(1, h)
       camera.updateProjectionMatrix()
@@ -228,5 +277,12 @@ export default function HeroGlobe({ onReady }: { onReady?: () => void }) {
     }
   }, [onReady])
 
-  return <div ref={wrap} className="absolute inset-0 cursor-grab touch-pan-y active:cursor-grabbing" data-cursor aria-hidden />
+  return (
+    <div
+      ref={wrap}
+      className="absolute inset-0 cursor-grab touch-pan-y active:cursor-grabbing"
+      data-cursor
+      aria-hidden
+    />
+  )
 }

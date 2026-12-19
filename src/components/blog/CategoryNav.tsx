@@ -4,7 +4,14 @@ import { cn } from '@/lib/utils'
 
 /** Category chips: real links (crawlable), current one marked. */
 export function CategoryNav({ current }: { current?: string }) {
-  const items = [{ href: '/blog', name: 'All posts', slug: undefined as string | undefined }, ...blogCategories.map((c) => ({ href: `/blog/category/${c.slug}`, name: c.name, slug: c.slug as string | undefined }))]
+  const items = [
+    { href: '/blog', name: 'All posts', slug: undefined as string | undefined },
+    ...blogCategories.map((c) => ({
+      href: `/blog/category/${c.slug}`,
+      name: c.name,
+      slug: c.slug as string | undefined,
+    })),
+  ]
   return (
     <nav aria-label="Blog categories">
       <ul className="flex flex-wrap gap-2">
@@ -15,7 +22,12 @@ export function CategoryNav({ current }: { current?: string }) {
               <Link
                 href={i.href}
                 aria-current={on ? 'page' : undefined}
-                className={cn('block rounded-full border px-4 py-2 text-sm transition-colors', on ? 'border-red-500 bg-red-500/10 text-text-0' : 'border-line text-text-1 hover:border-line-strong hover:text-text-0')}
+                className={cn(
+                  'block rounded-full border px-4 py-2 text-sm transition-colors',
+                  on
+                    ? 'text-text-0 border-red-500 bg-red-500/10'
+                    : 'border-line text-text-1 hover:border-line-strong hover:text-text-0',
+                )}
               >
                 {i.name}
               </Link>

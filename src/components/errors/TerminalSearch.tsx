@@ -32,14 +32,14 @@ export function TerminalSearch() {
   }
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-line bg-bg-0/90 text-left font-mono text-sm shadow-[0_30px_100px_-30px_rgb(225_6_0/0.5)] backdrop-blur">
-      <div className="flex items-center gap-2 border-b border-line px-4 py-3">
+    <div className="border-line bg-bg-0/90 overflow-hidden rounded-2xl border text-left font-mono text-sm shadow-[0_30px_100px_-30px_rgb(225_6_0/0.5)] backdrop-blur">
+      <div className="border-line flex items-center gap-2 border-b px-4 py-3">
         <span className="flex gap-1.5" aria-hidden>
           <span className="h-2.5 w-2.5 rounded-full bg-red-500/80" />
-          <span className="h-2.5 w-2.5 rounded-full bg-line-strong" />
-          <span className="h-2.5 w-2.5 rounded-full bg-line-strong" />
+          <span className="bg-line-strong h-2.5 w-2.5 rounded-full" />
+          <span className="bg-line-strong h-2.5 w-2.5 rounded-full" />
         </span>
-        <span className="truncate text-[0.7rem] text-text-2">kunal@kunalnamdas:~</span>
+        <span className="text-text-2 truncate text-[0.7rem]">kunal@kunalnamdas:~</span>
       </div>
       <div className="space-y-1.5 p-4 text-[0.8rem] leading-relaxed">
         <p className="text-text-2">
@@ -57,7 +57,7 @@ export function TerminalSearch() {
           const r = results[active]
           if (r) go(r.href)
         }}
-        className="border-t border-line"
+        className="border-line border-t"
       >
         <label htmlFor={`${id}-q`} className="sr-only">
           Search the site
@@ -90,28 +90,44 @@ export function TerminalSearch() {
             aria-expanded={results.length > 0}
             aria-controls={`${id}-list`}
             aria-activedescendant={results[active] ? `${id}-r${active}` : undefined}
-            className="min-w-0 flex-1 bg-transparent text-text-0 caret-red-400 outline-none placeholder:text-text-2"
+            className="text-text-0 placeholder:text-text-2 min-w-0 flex-1 bg-transparent caret-red-400 outline-none"
           />
-          <kbd className="hidden rounded border border-line px-1.5 py-0.5 text-[0.6rem] text-text-2 sm:block">enter</kbd>
+          <kbd className="border-line text-text-2 hidden rounded border px-1.5 py-0.5 text-[0.6rem] sm:block">
+            enter
+          </kbd>
         </div>
-        <ul id={`${id}-list`} role="listbox" aria-label="Matching pages" className="max-h-72 overflow-y-auto border-t border-line empty:hidden">
+        <ul
+          id={`${id}-list`}
+          role="listbox"
+          aria-label="Matching pages"
+          className="border-line max-h-72 overflow-y-auto border-t empty:hidden"
+        >
           {results.map((r, i) => (
             <li key={r.href} id={`${id}-r${i}`} role="option" aria-selected={i === active}>
               <Link
                 href={r.href}
                 onMouseEnter={() => setActive(i)}
-                className={cn('flex items-center justify-between gap-4 px-4 py-2.5 text-[0.8rem]', i === active ? 'bg-red-500/10 text-text-0' : 'text-text-1')}
+                className={cn(
+                  'flex items-center justify-between gap-4 px-4 py-2.5 text-[0.8rem]',
+                  i === active ? 'text-text-0 bg-red-500/10' : 'text-text-1',
+                )}
               >
                 <span className="min-w-0 truncate">
-                  <span className={i === active ? 'text-red-400' : 'text-text-2'}>{i === active ? '▸ ' : '  '}</span>
+                  <span className={i === active ? 'text-red-400' : 'text-text-2'}>
+                    {i === active ? '▸ ' : '  '}
+                  </span>
                   {r.title}
                 </span>
-                <span className="shrink-0 truncate text-[0.68rem] text-text-2">{r.href}</span>
+                <span className="text-text-2 shrink-0 truncate text-[0.68rem]">{r.href}</span>
               </Link>
             </li>
           ))}
         </ul>
-        {q.trim().length > 1 && results.length === 0 && <p className="border-t border-line px-4 py-3 text-[0.8rem] text-text-2">No matches. Try “pentest”, “compliance” or “blog”.</p>}
+        {q.trim().length > 1 && results.length === 0 && (
+          <p className="border-line text-text-2 border-t px-4 py-3 text-[0.8rem]">
+            No matches. Try “pentest”, “compliance” or “blog”.
+          </p>
+        )}
       </form>
     </div>
   )

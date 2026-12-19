@@ -35,9 +35,14 @@ export function SeverityFilter({ counts }: { counts: Record<string, number> }) {
             type="button"
             aria-pressed={active === o.v}
             onClick={() => choose(o.v)}
-            className={cn('rounded-full border px-3.5 py-1.5 text-sm transition-colors', active === o.v ? 'border-red-500 bg-red-500/15 text-text-0' : 'border-line text-text-1 hover:text-text-0')}
+            className={cn(
+              'rounded-full border px-3.5 py-1.5 text-sm transition-colors',
+              active === o.v
+                ? 'text-text-0 border-red-500 bg-red-500/15'
+                : 'border-line text-text-1 hover:text-text-0',
+            )}
           >
-            {o.label} <span className="font-mono text-xs text-text-2">{n}</span>
+            {o.label} <span className="text-text-2 font-mono text-xs">{n}</span>
           </button>
         )
       })}

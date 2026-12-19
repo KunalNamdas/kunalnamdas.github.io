@@ -7,11 +7,26 @@
 
 export const posts = {
   whatIsVapt: { title: 'What is VAPT? A complete guide for Indian businesses', href: '/blog/what-is-vapt' },
-  owaspLlm: { title: 'OWASP Top 10 for LLM Applications, explained with real attacks', href: '/blog/owasp-top-10-for-llm-applications' },
-  pentestChatbot: { title: 'How to pentest an AI chatbot: a step-by-step methodology', href: '/blog/how-to-pentest-an-ai-chatbot' },
-  apiChecklist: { title: 'API penetration testing checklist (OWASP API Security Top 10)', href: '/blog/api-penetration-testing-checklist' },
-  internalVsExternal: { title: 'Internal vs external network penetration testing: which do you need?', href: '/blog/internal-vs-external-network-penetration-testing' },
-  awsPentest: { title: 'AWS penetration testing: what’s allowed and what’s tested', href: '/blog/cloud-penetration-testing-aws' },
+  owaspLlm: {
+    title: 'OWASP Top 10 for LLM Applications, explained with real attacks',
+    href: '/blog/owasp-top-10-for-llm-applications',
+  },
+  pentestChatbot: {
+    title: 'How to pentest an AI chatbot: a step-by-step methodology',
+    href: '/blog/how-to-pentest-an-ai-chatbot',
+  },
+  apiChecklist: {
+    title: 'API penetration testing checklist (OWASP API Security Top 10)',
+    href: '/blog/api-penetration-testing-checklist',
+  },
+  internalVsExternal: {
+    title: 'Internal vs external network penetration testing: which do you need?',
+    href: '/blog/internal-vs-external-network-penetration-testing',
+  },
+  awsPentest: {
+    title: 'AWS penetration testing: what’s allowed and what’s tested',
+    href: '/blog/cloud-penetration-testing-aws',
+  },
 } as const
 
 export const industries = {
@@ -27,49 +42,61 @@ export const industries = {
   government: { name: 'Government & PSU', href: '/industries/government-psu' },
 } as const
 
-const illustrative = (x: { title: string; slug: string; industry: string; summary: string; result: string }) => x
+const illustrative = (x: {
+  title: string
+  slug: string
+  industry: string
+  summary: string
+  result: string
+}) => x
 
 export const cases = {
   lendingBola: illustrative({
     slug: 'fintech-lending-api-bola',
     title: 'One ID change exposed every borrower’s KYC',
     industry: 'Fintech',
-    summary: 'A BOLA/IDOR chain in a lending API let any logged-in borrower download other borrowers’ PAN, Aadhaar-masked KYC files and bank statements.',
+    summary:
+      'A BOLA/IDOR chain in a lending API let any logged-in borrower download other borrowers’ PAN, Aadhaar-masked KYC files and bank statements.',
     result: 'Object-level checks added at the data layer and retested clean within nine days.',
   }),
   healthS3: illustrative({
     slug: 'healthcare-saas-s3-phi-exposure',
     title: 'Verbose errors pointed straight at patient records',
     industry: 'Healthcare SaaS',
-    summary: 'Stack traces from a reporting API leaked a bucket name; the bucket allowed listing, exposing exported patient reports.',
+    summary:
+      'Stack traces from a reporting API leaked a bucket name; the bucket allowed listing, exposing exported patient reports.',
     result: 'Bucket locked down, errors sanitised, access logging and alerts added.',
   }),
   llmPdf: illustrative({
     slug: 'llm-chatbot-indirect-prompt-injection',
     title: 'A PDF that made the support bot leak data',
     industry: 'SaaS',
-    summary: 'Hidden instructions in an uploaded document hijacked a support chatbot and sent ticket data to an external URL through a tool call.',
+    summary:
+      'Hidden instructions in an uploaded document hijacked a support chatbot and sent ticket data to an external URL through a tool call.',
     result: 'Untrusted-content isolation, an egress allowlist and human approval for outbound actions.',
   }),
   awsCi: illustrative({
     slug: 'aws-ci-token-to-admin',
     title: 'From a leaked CI token to AWS admin',
     industry: 'Cloud / SaaS',
-    summary: 'A long-lived CI credential in build logs plus an over-permissive deploy role allowed escalation to full account administrator.',
+    summary:
+      'A long-lived CI credential in build logs plus an over-permissive deploy role allowed escalation to full account administrator.',
     result: 'OIDC short-lived credentials, least-privilege roles and permission boundaries.',
   }),
   manufacturingAd: illustrative({
     slug: 'manufacturing-network-domain-admin',
     title: 'Exposed RDP to domain admin at a manufacturer',
     industry: 'Manufacturing',
-    summary: 'An internet-facing RDP host with a reused password opened a flat network; Kerberoasting delivered domain admin within a day.',
+    summary:
+      'An internet-facing RDP host with a reused password opened a flat network; Kerberoasting delivered domain admin within a day.',
     result: 'Remote access behind MFA VPN, IT/OT segmentation and tiered admin accounts.',
   }),
   checkout: illustrative({
     slug: 'ecommerce-checkout-price-manipulation',
     title: 'Negative quantities, positive refunds',
     industry: 'E-commerce',
-    summary: 'The checkout trusted client-side prices and accepted negative line quantities, letting an attacker pay less than cost or trigger refunds.',
+    summary:
+      'The checkout trusted client-side prices and accepted negative line quantities, letting an attacker pay less than cost or trigger refunds.',
     result: 'Server-side price recomputation and order-integrity checks before payment capture.',
   }),
 } as const

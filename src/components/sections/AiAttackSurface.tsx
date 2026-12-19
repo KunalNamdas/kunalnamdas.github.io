@@ -38,7 +38,16 @@ export function AiAttackSurface() {
 
   const onKey = (e: KeyboardEvent<HTMLDivElement>) => {
     const n = attackLayers.length
-    const next = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? (active + 1) % n : e.key === 'ArrowUp' || e.key === 'ArrowLeft' ? (active - 1 + n) % n : e.key === 'Home' ? 0 : e.key === 'End' ? n - 1 : null
+    const next =
+      e.key === 'ArrowDown' || e.key === 'ArrowRight'
+        ? (active + 1) % n
+        : e.key === 'ArrowUp' || e.key === 'ArrowLeft'
+          ? (active - 1 + n) % n
+          : e.key === 'Home'
+            ? 0
+            : e.key === 'End'
+              ? n - 1
+              : null
     if (next === null) return
     e.preventDefault()
     pick(next)
@@ -48,7 +57,12 @@ export function AiAttackSurface() {
   const layer = attackLayers[active]!
 
   return (
-    <section ref={root} id="ai-attack-surface" aria-labelledby="surface-title" className="relative overflow-hidden py-20 md:py-28">
+    <section
+      ref={root}
+      id="ai-attack-surface"
+      aria-labelledby="surface-title"
+      className="relative overflow-hidden py-20 md:py-28"
+    >
       <RedGlow className="top-1/4 left-[-10%] h-[36rem] w-[36rem]" intensity={0.16} />
       <div className="container-site relative">
         <div className="max-w-3xl">
@@ -56,9 +70,9 @@ export function AiAttackSurface() {
           <h2 id="surface-title" className="mt-4 text-3xl font-bold md:text-5xl">
             Every layer of your AI stack is <span className="text-gradient-red">an attack surface</span>
           </h2>
-          <p className="mt-5 text-lg leading-relaxed text-text-1">
-            A prompt is only the front door. Real AI incidents chain through retrieval, tools and the infrastructure underneath. This is how I
-            walk the stack on every engagement.
+          <p className="text-text-1 mt-5 text-lg leading-relaxed">
+            A prompt is only the front door. Real AI incidents chain through retrieval, tools and the
+            infrastructure underneath. This is how I walk the stack on every engagement.
           </p>
         </div>
 
@@ -66,15 +80,29 @@ export function AiAttackSurface() {
           {/* Stack */}
           <div className="relative lg:col-span-6">
             <div className="mb-3 flex items-center gap-3 pl-1 font-mono text-[0.68rem] tracking-[0.18em] text-red-400 uppercase">
-              <span aria-hidden className="grid h-7 w-7 place-items-center rounded-md border border-red-500/50 bg-red-500/10">
+              <span
+                aria-hidden
+                className="grid h-7 w-7 place-items-center rounded-md border border-red-500/50 bg-red-500/10"
+              >
                 <Icon name="target" className="h-3.5 w-3.5" />
               </span>
               Attacker · untrusted input
             </div>
-            <div aria-hidden className="absolute top-12 bottom-6 left-[1.6rem] w-px bg-gradient-to-b from-red-500/70 via-line-strong to-line">
-              {!reduced && <span className="absolute -left-[3px] h-[7px] w-[7px] animate-[packet-fall_3.2s_cubic-bezier(.6,0,.4,1)_infinite] rounded-full bg-red-400 shadow-[0_0_10px_2px_var(--red-400)]" />}
+            <div
+              aria-hidden
+              className="via-line-strong to-line absolute top-12 bottom-6 left-[1.6rem] w-px bg-gradient-to-b from-red-500/70"
+            >
+              {!reduced && (
+                <span className="absolute -left-[3px] h-[7px] w-[7px] animate-[packet-fall_3.2s_cubic-bezier(.6,0,.4,1)_infinite] rounded-full bg-red-400 shadow-[0_0_10px_2px_var(--red-400)]" />
+              )}
             </div>
-            <div role="tablist" aria-orientation="vertical" aria-label="AI system layers" onKeyDown={onKey} className="relative space-y-2.5">
+            <div
+              role="tablist"
+              aria-orientation="vertical"
+              aria-label="AI system layers"
+              onKeyDown={onKey}
+              className="relative space-y-2.5"
+            >
               {attackLayers.map((l, i) => {
                 const on = i === active
                 return (
@@ -101,21 +129,29 @@ export function AiAttackSurface() {
                     <span
                       className={cn(
                         'relative z-10 grid h-8 w-8 shrink-0 place-items-center rounded-lg border transition-colors',
-                        on ? 'border-red-500 bg-red-500 text-white' : 'border-line-strong bg-bg-2 text-text-1 group-hover:text-text-0',
+                        on
+                          ? 'border-red-500 bg-red-500 text-white'
+                          : 'border-line-strong bg-bg-2 text-text-1 group-hover:text-text-0',
                       )}
                     >
                       <Icon name={l.icon} className="h-4 w-4" />
                     </span>
                     <span className="min-w-0 flex-1">
                       <span className="flex items-center gap-2">
-                        <span className="font-mono text-[0.62rem] text-text-2">L{i + 1}</span>
-                        <span className="font-semibold text-text-0">{l.name}</span>
+                        <span className="text-text-2 font-mono text-[0.62rem]">L{i + 1}</span>
+                        <span className="text-text-0 font-semibold">{l.name}</span>
                       </span>
-                      <span className="mt-0.5 block truncate text-xs text-text-2">{l.parts}</span>
+                      <span className="text-text-2 mt-0.5 block truncate text-xs">{l.parts}</span>
                     </span>
                     <span className="hidden shrink-0 gap-1 sm:flex">
                       {l.owasp.map((o) => (
-                        <span key={o} className={cn('rounded border px-1.5 py-0.5 font-mono text-[0.6rem]', on ? 'border-red-500/50 text-red-400' : 'border-line text-text-2')}>
+                        <span
+                          key={o}
+                          className={cn(
+                            'rounded border px-1.5 py-0.5 font-mono text-[0.6rem]',
+                            on ? 'border-red-500/50 text-red-400' : 'border-line text-text-2',
+                          )}
+                        >
                           {o}
                         </span>
                       ))}
@@ -133,29 +169,33 @@ export function AiAttackSurface() {
               role="tabpanel"
               aria-labelledby={`surface-tab-${layer.id}`}
               aria-live="polite"
-              className="relative h-full overflow-hidden rounded-2xl border border-line bg-bg-1/80 backdrop-blur lg:sticky lg:top-[calc(var(--header-h)+2rem)] lg:h-auto"
+              className="border-line bg-bg-1/80 relative h-full overflow-hidden rounded-2xl border backdrop-blur lg:sticky lg:top-[calc(var(--header-h)+2rem)] lg:h-auto"
             >
-              <div className="flex items-center gap-2 border-b border-line px-5 py-3 font-mono text-[0.68rem] text-text-2">
+              <div className="border-line text-text-2 flex items-center gap-2 border-b px-5 py-3 font-mono text-[0.68rem]">
                 <span className="h-2 w-2 rounded-full bg-red-500" />
                 layer {active + 1}/{attackLayers.length} · {layer.id}
                 <span className="ml-auto">{layer.owasp.join(' · ')}</span>
               </div>
               <div key={layer.id} className="animate-[fade-in_.4s_ease-out] p-6 md:p-8">
-                <p className="font-display text-2xl font-semibold text-text-0">{layer.name}</p>
-                <p className="mt-1 text-sm text-text-2">{layer.parts}</p>
+                <p className="font-display text-text-0 text-2xl font-semibold">{layer.name}</p>
+                <p className="text-text-2 mt-1 text-sm">{layer.parts}</p>
 
-                <p className="mt-7 font-mono text-[0.68rem] tracking-[0.18em] text-red-400 uppercase">Attacks I run</p>
+                <p className="mt-7 font-mono text-[0.68rem] tracking-[0.18em] text-red-400 uppercase">
+                  Attacks I run
+                </p>
                 <ul className="mt-3 space-y-2.5">
                   {layer.attacks.map((a) => (
-                    <li key={a} className="flex gap-3 text-[0.95rem] text-text-0">
+                    <li key={a} className="text-text-0 flex gap-3 text-[0.95rem]">
                       <span aria-hidden className="mt-2 h-1.5 w-1.5 shrink-0 rotate-45 bg-red-500" />
                       {a}
                     </li>
                   ))}
                 </ul>
 
-                <p className="mt-7 font-mono text-[0.68rem] tracking-[0.18em] text-text-2 uppercase">How I test it</p>
-                <p className="mt-2 leading-relaxed text-text-1">{layer.tests}</p>
+                <p className="text-text-2 mt-7 font-mono text-[0.68rem] tracking-[0.18em] uppercase">
+                  How I test it
+                </p>
+                <p className="text-text-1 mt-2 leading-relaxed">{layer.tests}</p>
 
                 <div className="mt-8 flex flex-wrap gap-3">
                   <Button href="/ai-security" size="sm" arrow>

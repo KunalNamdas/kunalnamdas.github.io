@@ -9,13 +9,21 @@ const tones = {
 }
 
 /** Boxed aside for MDX articles: <Callout tone="fix" title="…">…</Callout> */
-export function Callout({ tone = 'note', title, children }: { tone?: keyof typeof tones; title?: string; children: ReactNode }) {
+export function Callout({
+  tone = 'note',
+  title,
+  children,
+}: {
+  tone?: keyof typeof tones
+  title?: string
+  children: ReactNode
+}) {
   const t = tones[tone]
   return (
     <aside className={cn('mt-8 flex gap-4 rounded-2xl border p-5 md:p-6', t.cls)}>
       <Icon name={t.icon} className={cn('mt-1 h-5 w-5 shrink-0', t.iconCls)} />
-      <div className="min-w-0 text-sm leading-relaxed text-text-1 [&>p:first-child]:mt-0 [&>p]:mt-3 [&>p]:text-sm">
-        {title && <p className="font-semibold text-text-0">{title}</p>}
+      <div className="text-text-1 min-w-0 text-sm leading-relaxed [&>p]:mt-3 [&>p]:text-sm [&>p:first-child]:mt-0">
+        {title && <p className="text-text-0 font-semibold">{title}</p>}
         {children}
       </div>
     </aside>

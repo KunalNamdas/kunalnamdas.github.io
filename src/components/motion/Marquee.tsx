@@ -1,20 +1,37 @@
 import type { ReactNode } from 'react'
 import { cn } from '@/lib/utils'
 
-type Props = { children: ReactNode; className?: string; duration?: number; reverse?: boolean; pauseOnHover?: boolean; label: string }
+type Props = {
+  children: ReactNode
+  className?: string
+  duration?: number
+  reverse?: boolean
+  pauseOnHover?: boolean
+  label: string
+}
 
 /** Infinite CSS marquee. Second copy is aria-hidden; pauses on hover; stops under reduced motion. */
-export function Marquee({ children, className, duration = 40, reverse = false, pauseOnHover = true, label }: Props) {
+export function Marquee({
+  children,
+  className,
+  duration = 40,
+  reverse = false,
+  pauseOnHover = true,
+  label,
+}: Props) {
   return (
     <div
       role="region"
       aria-label={label}
-      className={cn('group/marquee relative flex w-full min-w-0 overflow-hidden mask-fade-x [contain:inline-size]', className)}
+      className={cn(
+        'group/marquee mask-fade-x relative flex w-full min-w-0 overflow-hidden [contain:inline-size]',
+        className,
+      )}
       style={{ ['--marquee-duration' as string]: `${duration}s` }}
     >
       <div
         className={cn(
-          'flex w-max shrink-0 animate-marquee items-center',
+          'animate-marquee flex w-max shrink-0 items-center',
           reverse && '[animation-direction:reverse]',
           pauseOnHover && 'group-hover/marquee:[animation-play-state:paused]',
         )}

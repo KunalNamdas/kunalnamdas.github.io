@@ -22,7 +22,12 @@ type Props = {
  * then the K and the N are "cut" out of it. Hover: red glow pulse.
  * Reduced motion: renders the final state instantly (CSS rule in globals.css).
  */
-export function AnimatedLogo({ className, withWordmark = true, forceDraw = false, title = 'Kunal Namdas' }: Props) {
+export function AnimatedLogo({
+  className,
+  withWordmark = true,
+  forceDraw = false,
+  title = 'Kunal Namdas',
+}: Props) {
   const id = useId().replace(/:/g, '')
   const [draw, setDraw] = useState(forceDraw)
 
@@ -56,8 +61,22 @@ export function AnimatedLogo({ className, withWordmark = true, forceDraw = false
       <defs>
         <mask id={`am${id}`} maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
           <rect width="64" height="64" fill="#fff" />
-          <path d={mark.bars} stroke="#000" strokeWidth={mark.cutWidth} pathLength={1} strokeDasharray={1} style={anim('logo-cut', 0.35, 0.75)} />
-          <path d={mark.slash} stroke="#000" strokeWidth={mark.cutWidth} pathLength={1} strokeDasharray={1} style={anim('logo-cut', 0.3, 1.0)} />
+          <path
+            d={mark.bars}
+            stroke="#000"
+            strokeWidth={mark.cutWidth}
+            pathLength={1}
+            strokeDasharray={1}
+            style={anim('logo-cut', 0.35, 0.75)}
+          />
+          <path
+            d={mark.slash}
+            stroke="#000"
+            strokeWidth={mark.cutWidth}
+            pathLength={1}
+            strokeDasharray={1}
+            style={anim('logo-cut', 0.3, 1.0)}
+          />
         </mask>
       </defs>
       {/* Outline that draws in, then hands over to the fill */}
@@ -68,9 +87,16 @@ export function AnimatedLogo({ className, withWordmark = true, forceDraw = false
         strokeWidth={1.2}
         pathLength={1}
         strokeDasharray={1}
-        style={draw ? { animation: 'logo-draw-outline 0.8s cubic-bezier(0.65,0,0.35,1) both' } : { opacity: 0 }}
+        style={
+          draw ? { animation: 'logo-draw-outline 0.8s cubic-bezier(0.65,0,0.35,1) both' } : { opacity: 0 }
+        }
       />
-      <path d={mark.shield} fill="var(--red-500)" mask={`url(#am${id})`} style={anim('logo-fill', 0.4, 0.45)} />
+      <path
+        d={mark.shield}
+        fill="var(--red-500)"
+        mask={`url(#am${id})`}
+        style={anim('logo-fill', 0.4, 0.45)}
+      />
       {/* Hover pulse ring */}
       <path
         d={mark.shield}

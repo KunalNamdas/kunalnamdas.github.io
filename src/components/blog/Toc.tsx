@@ -14,7 +14,9 @@ export function Toc({ items }: { items: Item[] }) {
     if (!els.length) return
     const io = new IntersectionObserver(
       (entries) => {
-        const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)
         if (visible[0]) setActive(visible[0].target.id)
       },
       { rootMargin: '-120px 0px -65% 0px' },
@@ -24,7 +26,7 @@ export function Toc({ items }: { items: Item[] }) {
   }, [items])
 
   return (
-    <ol className="space-y-1 border-l border-line">
+    <ol className="border-line space-y-1 border-l">
       {items.map((i) => (
         <li key={i.id}>
           <a
@@ -33,7 +35,9 @@ export function Toc({ items }: { items: Item[] }) {
             className={cn(
               '-ml-px block border-l py-1.5 text-sm leading-snug transition-colors',
               i.level === 3 ? 'pl-7 text-[0.8rem]' : 'pl-4',
-              active === i.id ? 'border-red-500 text-text-0' : 'border-transparent text-text-2 hover:text-text-0',
+              active === i.id
+                ? 'text-text-0 border-red-500'
+                : 'text-text-2 hover:text-text-0 border-transparent',
             )}
           >
             {i.text}

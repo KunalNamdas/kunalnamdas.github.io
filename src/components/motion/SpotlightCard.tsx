@@ -24,7 +24,7 @@ export function SpotlightCard({ className, beam = false, children, onPointerMove
         onPointerMove?.(e)
       }}
       className={cn(
-        'spotlight rounded-2xl border border-line bg-bg-2/80 p-6 transition-[border-color,transform] duration-300 hover:border-line-strong',
+        'spotlight border-line bg-bg-2/80 hover:border-line-strong rounded-2xl border p-6 transition-[border-color,transform] duration-300',
         beam && 'border-beam',
         className,
       )}

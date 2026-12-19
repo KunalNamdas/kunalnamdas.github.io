@@ -75,7 +75,9 @@ export type ServiceContent = {
   children?: { title: string; href: string; body: string }[]
 
   /** Interactive / extra blocks inserted after "what I test" */
-  extras?: ('owasp-grid' | 'playground' | 'network-compare' | 'ai-architecture' | 'ai-expertise' | 'red-team-toolkit')[]
+  extras?: (
+    'owasp-grid' | 'playground' | 'network-compare' | 'ai-architecture' | 'ai-expertise' | 'red-team-toolkit'
+  )[]
 
   /** Attack scenarios: realistic chains I run, each step short, mapped to framework IDs */
   scenarios?: { title: string; setup: string; steps: string[]; impact: string; ids: string[] }[]

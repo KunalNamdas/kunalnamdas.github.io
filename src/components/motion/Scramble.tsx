@@ -23,7 +23,11 @@ export function Scramble({ text, className }: { text: string; className?: string
       setDisplay(
         text
           .split('')
-          .map((ch, i) => (ch === ' ' || i < (frame / total) * text.length ? ch : GLYPHS[Math.floor(Math.random() * GLYPHS.length)]))
+          .map((ch, i) =>
+            ch === ' ' || i < (frame / total) * text.length
+              ? ch
+              : GLYPHS[Math.floor(Math.random() * GLYPHS.length)],
+          )
           .join(''),
       )
       if (frame < total) requestAnimationFrame(tick)
@@ -40,7 +44,10 @@ export function Scramble({ text, className }: { text: string; className?: string
       <span className="sr-only">{text}</span>
       <span aria-hidden className="relative">
         {display}
-        <span className="pointer-events-none absolute inset-0 text-red-400 opacity-0 mix-blend-screen transition-opacity duration-100 [clip-path:inset(40%_0_35%_0)] data-[on=true]:opacity-70" data-on={display !== text}>
+        <span
+          className="pointer-events-none absolute inset-0 text-red-400 opacity-0 mix-blend-screen transition-opacity duration-100 [clip-path:inset(40%_0_35%_0)] data-[on=true]:opacity-70"
+          data-on={display !== text}
+        >
           {display}
         </span>
       </span>

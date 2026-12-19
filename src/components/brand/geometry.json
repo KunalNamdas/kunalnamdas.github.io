@@ -10,41 +10,69 @@
     "viewBox": "0 0 225 20",
     "stroke": 3.4,
     "letters": [
-      { "char": "K", "x": 0, "parts": [
-        { "mode": "fill", "d": "M0 0H3.4V20H0Z" },
-        { "mode": "stroke", "accent": true, "d": "M13 1 L3.4 10 L13 19" }
-      ]},
-      { "char": "U", "x": 18.6, "parts": [
-        { "mode": "stroke", "d": "M1.7 0V13.8A4.5 4.5 0 0 0 6.2 18.3H9.8A4.5 4.5 0 0 0 14.3 13.8V0" }
-      ]},
-      { "char": "N", "x": 39.2, "parts": [
-        { "mode": "fill", "d": "M0 0H3.4V20H0Z M12.6 0H16V20H12.6Z M0 0H4.4L16 20H11.6Z" }
-      ]},
-      { "char": "A", "x": 59.8, "parts": [
-        { "mode": "fill", "d": "M6 0H10L16 20H12.4L8 4.6L3.6 20H0Z M4 12.6H12V15.6H4Z" }
-      ]},
-      { "char": "L", "x": 80.4, "parts": [
-        { "mode": "fill", "d": "M0 0H3.4V16.6H12V20H0Z" }
-      ]},
-      { "char": "N", "x": 104.4, "parts": [
-        { "mode": "fill", "d": "M0 0H3.4V20H0Z M12.6 0H16V20H12.6Z M0 0H4.4L16 20H11.6Z" }
-      ]},
-      { "char": "A", "x": 125, "parts": [
-        { "mode": "fill", "d": "M6 0H10L16 20H12.4L8 4.6L3.6 20H0Z M4 12.6H12V15.6H4Z" }
-      ]},
-      { "char": "M", "x": 145.6, "parts": [
-        { "mode": "fill", "d": "M0 0H3.4V20H0Z M15.6 0H19V20H15.6Z M0 0H4L9.5 11L15 0H19L9.5 17.5Z" }
-      ]},
-      { "char": "D", "x": 169.2, "parts": [
-        { "mode": "fill", "d": "M0 0H3.4V20H0Z" },
-        { "mode": "stroke", "d": "M1.7 1.7H9.8A4.5 4.5 0 0 1 14.3 6.2V13.8A4.5 4.5 0 0 1 9.8 18.3H1.7" }
-      ]},
-      { "char": "A", "x": 189.8, "parts": [
-        { "mode": "fill", "d": "M6 0H10L16 20H12.4L8 4.6L3.6 20H0Z M4 12.6H12V15.6H4Z" }
-      ]},
-      { "char": "S", "x": 210.4, "parts": [
-        { "mode": "stroke", "d": "M13.5 1.7H5.6A4.15 4.15 0 0 0 5.6 10H8.4A4.15 4.15 0 0 1 8.4 18.3H0.5" }
-      ]}
+      {
+        "char": "K",
+        "x": 0,
+        "parts": [
+          { "mode": "fill", "d": "M0 0H3.4V20H0Z" },
+          { "mode": "stroke", "accent": true, "d": "M13 1 L3.4 10 L13 19" }
+        ]
+      },
+      {
+        "char": "U",
+        "x": 18.6,
+        "parts": [
+          { "mode": "stroke", "d": "M1.7 0V13.8A4.5 4.5 0 0 0 6.2 18.3H9.8A4.5 4.5 0 0 0 14.3 13.8V0" }
+        ]
+      },
+      {
+        "char": "N",
+        "x": 39.2,
+        "parts": [{ "mode": "fill", "d": "M0 0H3.4V20H0Z M12.6 0H16V20H12.6Z M0 0H4.4L16 20H11.6Z" }]
+      },
+      {
+        "char": "A",
+        "x": 59.8,
+        "parts": [{ "mode": "fill", "d": "M6 0H10L16 20H12.4L8 4.6L3.6 20H0Z M4 12.6H12V15.6H4Z" }]
+      },
+      { "char": "L", "x": 80.4, "parts": [{ "mode": "fill", "d": "M0 0H3.4V16.6H12V20H0Z" }] },
+      {
+        "char": "N",
+        "x": 104.4,
+        "parts": [{ "mode": "fill", "d": "M0 0H3.4V20H0Z M12.6 0H16V20H12.6Z M0 0H4.4L16 20H11.6Z" }]
+      },
+      {
+        "char": "A",
+        "x": 125,
+        "parts": [{ "mode": "fill", "d": "M6 0H10L16 20H12.4L8 4.6L3.6 20H0Z M4 12.6H12V15.6H4Z" }]
+      },
+      {
+        "char": "M",
+        "x": 145.6,
+        "parts": [
+          { "mode": "fill", "d": "M0 0H3.4V20H0Z M15.6 0H19V20H15.6Z M0 0H4L9.5 11L15 0H19L9.5 17.5Z" }
+        ]
+      },
+      {
+        "char": "D",
+        "x": 169.2,
+        "parts": [
+          { "mode": "fill", "d": "M0 0H3.4V20H0Z" },
+          { "mode": "stroke", "d": "M1.7 1.7H9.8A4.5 4.5 0 0 1 14.3 6.2V13.8A4.5 4.5 0 0 1 9.8 18.3H1.7" }
+        ]
+      },
+      {
+        "char": "A",
+        "x": 189.8,
+        "parts": [{ "mode": "fill", "d": "M6 0H10L16 20H12.4L8 4.6L3.6 20H0Z M4 12.6H12V15.6H4Z" }]
+      },
+      {
+        "char": "S",
+        "x": 210.4,
+        "parts": [
+          { "mode": "stroke", "d": "M13.5 1.7H5.6A4.15 4.15 0 0 0 5.6 10H8.4A4.15 4.15 0 0 1 8.4 18.3H0.5" }
+        ]
+      }
     ]
   },
   "full": { "viewBox": "0 0 318 64", "wordmarkX": 78, "wordmarkY": 21.5, "wordmarkScale": 1.05 }

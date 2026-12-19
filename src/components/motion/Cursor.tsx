@@ -19,7 +19,10 @@ export function Cursor() {
 
     const root = document.documentElement
     root.classList.add('has-custom-cursor')
-    let x = -100, y = -100, rx = -100, ry = -100
+    let x = -100,
+      y = -100,
+      rx = -100,
+      ry = -100
     let raf = 0
     let visible = false
 
@@ -69,8 +72,14 @@ export function Cursor() {
   }, [])
 
   return (
-    <div aria-hidden className="pointer-events-none fixed inset-0 z-[100] hidden [@media(hover:hover)_and_(pointer:fine)]:block">
-      <div ref={dot} className="absolute top-0 left-0 -mt-[3px] -ml-[3px] h-1.5 w-1.5 rounded-full bg-red-400 opacity-0" />
+    <div
+      aria-hidden
+      className="pointer-events-none fixed inset-0 z-[100] hidden [@media(hover:hover)_and_(pointer:fine)]:block"
+    >
+      <div
+        ref={dot}
+        className="absolute top-0 left-0 -mt-[3px] -ml-[3px] h-1.5 w-1.5 rounded-full bg-red-400 opacity-0"
+      />
       <div
         ref={ring}
         className="absolute top-0 left-0 -mt-4 -ml-4 h-8 w-8 rounded-full border border-red-400/70 opacity-0 transition-[width,height,margin,background-color,border-color,opacity] duration-200 ease-out data-[down]:scale-90 data-[hover]:-mt-7 data-[hover]:-ml-7 data-[hover]:h-14 data-[hover]:w-14 data-[hover]:border-red-400 data-[hover]:bg-red-500/10"

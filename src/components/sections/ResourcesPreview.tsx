@@ -10,7 +10,10 @@ export async function ResourcesPreview() {
     <section aria-labelledby="resources-title" className="relative py-20 md:py-28">
       <div className="container-site">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <SectionHeading eyebrow="From the blog" title={<span id="resources-title">Field-tested security writing</span>} />
+          <SectionHeading
+            eyebrow="From the blog"
+            title={<span id="resources-title">Field-tested security writing</span>}
+          />
           <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
             <Button href="/resources/sample-security-report" variant="ghost">
               See a sample report

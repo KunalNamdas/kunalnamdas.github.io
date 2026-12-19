@@ -9,7 +9,7 @@ export function Breadcrumbs({ items, className }: { items: Crumb[]; className?: 
   return (
     <>
       <nav aria-label="Breadcrumb" className={cn('text-xs', className)}>
-        <ol className="flex flex-wrap items-center gap-1.5 font-mono text-text-2">
+        <ol className="text-text-2 flex flex-wrap items-center gap-1.5 font-mono">
           {all.map((c, i) => {
             const last = i === all.length - 1
             return (
@@ -23,7 +23,9 @@ export function Breadcrumbs({ items, className }: { items: Crumb[]; className?: 
                     <Link href={c.path} className="transition-colors hover:text-red-400">
                       {c.name}
                     </Link>
-                    <span aria-hidden className="text-line-strong">/</span>
+                    <span aria-hidden className="text-line-strong">
+                      /
+                    </span>
                   </>
                 )}
               </li>

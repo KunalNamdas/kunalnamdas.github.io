@@ -22,7 +22,10 @@ const rad = (d: number) => (d * Math.PI) / 180
 
 /** Orthographic projection centred on (lat0, lon0). Returns null when on the far side. */
 export function project(lat: number, lon: number, lat0: number, lon0: number, r: number) {
-  const φ = rad(lat), λ = rad(lon), φ0 = rad(lat0), λ0 = rad(lon0)
+  const φ = rad(lat),
+    λ = rad(lon),
+    φ0 = rad(lat0),
+    λ0 = rad(lon0)
   const cosc = Math.sin(φ0) * Math.sin(φ) + Math.cos(φ0) * Math.cos(φ) * Math.cos(λ - λ0)
   const x = r * Math.cos(φ) * Math.sin(λ - λ0)
   const y = r * (Math.cos(φ0) * Math.sin(φ) - Math.sin(φ0) * Math.cos(φ) * Math.cos(λ - λ0))
@@ -31,7 +34,8 @@ export function project(lat: number, lon: number, lat0: number, lon0: number, r:
 
 /** Unit-sphere vector (three.js convention: y up). */
 export function toVec3(lat: number, lon: number, r = 1): [number, number, number] {
-  const φ = rad(lat), λ = rad(lon)
+  const φ = rad(lat),
+    λ = rad(lon)
   return [r * Math.cos(φ) * Math.sin(λ), r * Math.sin(φ), r * Math.cos(φ) * Math.cos(λ)]
 }
 
@@ -42,7 +46,10 @@ export function fibonacciLatLon(n: number) {
   for (let i = 0; i < n; i++) {
     const y = 1 - (i / (n - 1)) * 2
     const theta = golden * i
-    pts.push({ lat: (Math.asin(y) * 180) / Math.PI, lon: ((((theta * 180) / Math.PI) % 360) + 360) % 360 - 180 })
+    pts.push({
+      lat: (Math.asin(y) * 180) / Math.PI,
+      lon: (((((theta * 180) / Math.PI) % 360) + 360) % 360) - 180,
+    })
   }
   return pts
 }

@@ -20,12 +20,18 @@ export function Hero() {
     <section aria-labelledby="hero-title" className="relative overflow-hidden pt-[var(--header-h)]">
       <GridBackground />
       <RedGlow className="top-[10%] right-[-15%] h-[42rem] w-[42rem]" intensity={0.28} />
-      <div aria-hidden className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-bg-0" />
+      <div
+        aria-hidden
+        className="to-bg-0 absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent"
+      />
 
       <div className="container-site relative grid grid-cols-1 items-center gap-10 pt-10 pb-16 md:pt-16 lg:min-h-[calc(100svh-var(--header-h))] lg:grid-cols-12 lg:gap-6 lg:py-12">
         <div className="lg:col-span-7">
-          <p className="inline-flex items-center gap-2 rounded-full border border-red-500/30 bg-red-500/[0.07] px-3 py-1 font-mono text-[0.7rem] text-text-1">
-            <span aria-hidden className="h-1.5 w-1.5 animate-pulse rounded-full bg-red-500 shadow-[0_0_8px_var(--red-400)]" />
+          <p className="text-text-1 inline-flex items-center gap-2 rounded-full border border-red-500/30 bg-red-500/[0.07] px-3 py-1 font-mono text-[0.7rem]">
+            <span
+              aria-hidden
+              className="h-1.5 w-1.5 animate-pulse rounded-full bg-red-500 shadow-[0_0_8px_var(--red-400)]"
+            />
             Available for AI security &amp; red team engagements
           </p>
 
@@ -34,22 +40,21 @@ export function Hero() {
               {site.name} · AI &amp; LLM Security · Red Teaming · Pentesting
             </span>
             <span className="mt-5 block text-[2.6rem] leading-[1.02] font-bold tracking-[-0.03em] sm:text-6xl md:mt-6 lg:text-7xl xl:text-[5.25rem]">
-              Securing AI.{' '}
-              <span className="text-gradient-red">Simulating adversaries.</span>
+              Securing AI. <span className="text-gradient-red">Simulating adversaries.</span>
             </span>
           </h1>
 
-          <p className="mt-5 font-mono text-sm text-text-1 md:text-base">
+          <p className="text-text-1 mt-5 font-mono text-sm md:text-base">
             <span className="text-success">kunal@kn</span>
             <span className="text-text-2">:~$ </span>
             <span className="text-text-2">whoami → </span>
             <RoleRotator roles={heroRoles} className="text-text-0" />
           </p>
 
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-text-1 md:text-lg">
-            I break LLM apps, AI agents, RAG pipelines and MCP integrations before attackers do, and bring the same mindset to red
-            teaming and web, API, network and cloud penetration testing. You get proof of impact, fixes your engineers can ship, and a
-            retest.
+          <p className="text-text-1 mt-5 max-w-xl text-base leading-relaxed md:text-lg">
+            I break LLM apps, AI agents, RAG pipelines and MCP integrations before attackers do, and bring the
+            same mindset to red teaming and web, API, network and cloud penetration testing. You get proof of
+            impact, fixes your engineers can ship, and a retest.
           </p>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
@@ -63,7 +68,10 @@ export function Hero() {
             </Button>
           </div>
 
-          <ul className="mt-8 grid grid-cols-2 gap-x-4 gap-y-2.5 text-[0.8rem] text-text-1 sm:flex sm:flex-wrap sm:gap-x-6 sm:text-sm" aria-label="What every engagement includes">
+          <ul
+            className="text-text-1 mt-8 grid grid-cols-2 gap-x-4 gap-y-2.5 text-[0.8rem] sm:flex sm:flex-wrap sm:gap-x-6 sm:text-sm"
+            aria-label="What every engagement includes"
+          >
             {trust.map((t) => (
               <li key={t} className="flex items-center gap-2">
                 <Icon name="check" className="h-4 w-4 text-red-400" />

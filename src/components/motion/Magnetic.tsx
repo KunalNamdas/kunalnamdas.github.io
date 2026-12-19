@@ -5,7 +5,15 @@ import { useMotionValue, useSpring } from 'motion/react'
 import * as m from 'motion/react-m'
 
 /** Pulls its child toward the pointer (desktop). `strength` = max offset in px. */
-export function Magnetic({ children, strength = 14, className }: { children: ReactNode; strength?: number; className?: string }) {
+export function Magnetic({
+  children,
+  strength = 14,
+  className,
+}: {
+  children: ReactNode
+  strength?: number
+  className?: string
+}) {
   const ref = useRef<HTMLDivElement>(null)
   const x = useMotionValue(0)
   const y = useMotionValue(0)

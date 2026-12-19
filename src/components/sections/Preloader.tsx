@@ -18,7 +18,7 @@ const boot = [
 export function Preloader() {
   return (
     <>
-      <div aria-hidden className="kn-preloader fixed inset-0 z-[150] grid place-items-center bg-bg-0">
+      <div aria-hidden className="kn-preloader bg-bg-0 fixed inset-0 z-[150] grid place-items-center">
         <div className="flex flex-col items-center px-6">
           <div className="relative">
             <svg viewBox="0 0 64 64" className="h-20 w-20">
@@ -29,14 +29,25 @@ export function Preloader() {
                   <path d={m.slash} stroke="#000" strokeWidth={m.cutWidth} fill="none" />
                 </mask>
               </defs>
-              <path d={m.shield} fill="none" stroke="#ff2e2e" strokeWidth="1.2" pathLength={1} className="kn-pre-draw" />
+              <path
+                d={m.shield}
+                fill="none"
+                stroke="#ff2e2e"
+                strokeWidth="1.2"
+                pathLength={1}
+                className="kn-pre-draw"
+              />
               <path d={m.shield} fill="#e10600" mask="url(#kn-pre-mask)" className="kn-pre-fill" />
             </svg>
             <div className="kn-pre-scan absolute inset-x-[-40%] h-px bg-gradient-to-r from-transparent via-red-400 to-transparent shadow-[0_0_12px_#ff2e2e]" />
           </div>
-          <ol className="mt-7 w-[min(26rem,86vw)] space-y-1 font-mono text-[0.68rem] text-text-2 sm:text-xs">
+          <ol className="text-text-2 mt-7 w-[min(26rem,86vw)] space-y-1 font-mono text-[0.68rem] sm:text-xs">
             {boot.map((b, i) => (
-              <li key={b.t} className="kn-pre-line flex gap-2" style={{ animationDelay: `${0.12 + i * 0.2}s` }}>
+              <li
+                key={b.t}
+                className="kn-pre-line flex gap-2"
+                style={{ animationDelay: `${0.12 + i * 0.2}s` }}
+              >
                 <span className="text-red-400">&gt;</span>
                 <span className="min-w-0 flex-1 truncate">{b.t}</span>
                 <span className={b.c}>[{b.s}]</span>

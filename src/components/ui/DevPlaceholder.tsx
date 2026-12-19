@@ -7,7 +7,7 @@ export function DevPlaceholder({ label, className }: { label: string; className?
   if (process.env.NODE_ENV === 'production') return null
   return (
     <div
-      className={`grid min-h-16 place-items-center rounded-xl border border-dashed border-warning/50 bg-warning/5 px-4 py-3 text-center font-mono text-xs text-warning ${className ?? ''}`}
+      className={`border-warning/50 bg-warning/5 text-warning grid min-h-16 place-items-center rounded-xl border border-dashed px-4 py-3 text-center font-mono text-xs ${className ?? ''}`}
     >
       [{label}] · dev-only placeholder, hidden in production
     </div>

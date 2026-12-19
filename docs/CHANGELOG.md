@@ -2,6 +2,16 @@
 
 Phase plan: [KUNAL-WEB-PLAN.md](KUNAL-WEB-PLAN.md) · Facts to confirm: [FACTS.md](FACTS.md)
 
+## Photos, review screenshots and client video (2026-12-19)
+
+| What | Where (URL) | Files |
+| --- | --- | --- |
+| Client video testimonial (Alasdair Harris, LingoTeach.ai), click to play | `/`, `/about` (reviews section) | `public/media/client-testimonial.mp4`, `src/components/sections/VideoTestimonial.tsx` |
+| "The originals, as clients sent them": 6 screenshots, client details blurred; "See the original" link on each review | `/`, `/about`, service pages | `public/media/review-*.webp`, `public/media/email-*.webp`, `src/data/reviews.ts` |
+| Photos on recognition cards: Sampada (promo + article), NASA letter, police training | `/`, `/about`, `/experience` | `public/media/*.webp`, `src/config/site.ts`, `src/components/ui/MediaThumbs.tsx` |
+
+Images are cropped, blurred where needed and converted to webp (8–96 KB each). The 60 MB video downloads only when someone presses play.
+
 ## Reviews, recognition and red team toolkit (2026-12-19)
 
 What changed and where:
