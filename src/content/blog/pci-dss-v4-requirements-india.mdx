@@ -1,0 +1,164 @@
+export const meta = {
+  slug: 'pci-dss-v4-requirements-india',
+  title: 'PCI DSS v4 requirements explained for Indian payment companies',
+  highlight: 'PCI DSS v4 requirements',
+  seoTitle: 'PCI DSS v4 Requirements Explained for India | Zenforce',
+  description: 'PCI DSS v4 requirements explained for Indian payment firms: the 12 requirements, what changed in March 2025, pentest rules and how RBI tokenisation cuts scope.',
+  keyword: 'PCI DSS v4 requirements',
+  category: 'compliance',
+  tags: ['PCI DSS', 'Payments', 'Compliance', 'RBI', 'Penetration testing'],
+  author: 'zenforce-team',
+  published: '2026-12-10',
+  updated: '2026-12-10',
+  summary: 'PCI DSS v4 requirements now apply in full: the transition from v3.2.1 is over, and the new requirements that were future-dated became mandatory on 31 March 2025. This guide explains the 12 requirements, the changes that matter most, what penetration testing must cover and how Indian rules such as RBI card tokenisation affect your scope.',
+  faqs: [
+    { question: 'What is the current version of PCI DSS?', answer: 'PCI DSS v4.0.1, published by the PCI Security Standards Council in 2024 as a limited revision of v4.0. Version 4.0 was retired at the end of 2024, and the future-dated v4 requirements became mandatory on 31 March 2025.' },
+    { question: 'Does PCI DSS apply to Indian companies?', answer: 'Yes, to any organisation that stores, processes or transmits cardholder data, or can affect its security, including merchants, payment aggregators, gateways and service providers in India. Card brands and acquirers set how compliance is validated.' },
+    { question: 'How often does PCI DSS require penetration testing?', answer: 'Requirement 11.4 requires internal and external penetration testing at least once every 12 months and after any significant change. Segmentation controls must also be tested, at least every 12 months for merchants and every six months for service providers.' },
+    { question: 'Does RBI card tokenisation remove PCI DSS obligations?', answer: 'It reduces them. Since October 2022, merchants and most intermediaries may not store actual card data, which removes stored card numbers from their systems. Any system that still handles card data during a transaction, or can affect its security, remains in scope.' },
+    { question: 'Who validates PCI DSS compliance?', answer: 'Depending on your role and transaction volume, either a Qualified Security Assessor (QSA) produces a Report on Compliance, or you complete a Self-Assessment Questionnaire. Your acquirer or the card brands decide which applies.' },
+  ],
+  sources: [
+    { name: 'PCI DSS v4.0.1 and Summary of Changes (Document Library)', publisher: 'PCI Security Standards Council', href: 'https://www.pcisecuritystandards.org/document_library/' },
+    { name: 'PCI Perspectives blog', publisher: 'PCI Security Standards Council', href: 'https://blog.pcisecuritystandards.org/' },
+    { name: 'Restriction on storage of actual card data (card-on-file)', publisher: 'Reserve Bank of India', href: 'https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12363&Mode=0' },
+    { name: 'Storage of Payment System Data (April 2018)', publisher: 'Reserve Bank of India', href: 'https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=11244' },
+    { name: 'Reserve Bank of India (Regulation of Payment Aggregators) Directions, 2025', publisher: 'Reserve Bank of India', href: 'https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12896' },
+  ],
+  services: [
+    { href: '/compliance/pci-dss', label: 'PCI DSS compliance in India' },
+    { href: '/solutions/payment-security', label: 'Payment security testing' },
+    { href: '/cybersecurity/penetration-testing/network', label: 'Network penetration testing' },
+    { href: '/cybersecurity/penetration-testing/web-application', label: 'Web application penetration testing' },
+  ],
+}
+
+## Where PCI DSS stands today
+
+The Payment Card Industry Data Security Standard (PCI DSS) is maintained by the PCI Security Standards Council, founded by the major card brands. It applies to every organisation that stores, processes or transmits cardholder data, and to systems that could affect the security of that data.
+
+The current version is **PCI DSS v4.0.1**, a limited revision of v4.0 published in 2024 that clarified wording without adding new requirements. Version 4.0 itself was retired at the end of 2024. The most important date for most teams has already passed: on **31 March 2025**, the requirements that v4.0 introduced as future-dated best practices became mandatory. If your last assessment was against v3.2.1, expect your next one to look quite different.
+
+## The 12 PCI DSS v4 requirements
+
+The structure is familiar: six goals and twelve principal requirements.
+
+| Goal | Requirement |
+| --- | --- |
+| Build and maintain a secure network and systems | 1. Install and maintain network security controls |
+| | 2. Apply secure configurations to all system components |
+| Protect account data | 3. Protect stored account data |
+| | 4. Protect cardholder data with strong cryptography during transmission over open, public networks |
+| Maintain a vulnerability management program | 5. Protect all systems and networks from malicious software |
+| | 6. Develop and maintain secure systems and software |
+| Implement strong access control measures | 7. Restrict access to system components and cardholder data by business need to know |
+| | 8. Identify users and authenticate access to system components |
+| | 9. Restrict physical access to cardholder data |
+| Regularly monitor and test networks | 10. Log and monitor all access to system components and cardholder data |
+| | 11. Test security of systems and networks regularly |
+| Maintain an information security policy | 12. Support information security with organizational policies and programs |
+
+Version 4 also introduced a **customized approach**, which lets mature organisations meet a requirement’s stated objective with their own controls, backed by a targeted risk analysis and more rigorous assessment. Most organisations continue to use the defined approach.
+
+## The v4 changes that matter most
+
+These requirements became mandatory on 31 March 2025 and cause the most work in practice:
+
+- **Payment page script management (6.4.3).** Every script loaded on a payment page must be authorised, its integrity assured, and an inventory kept with a justification for each. Third-party tags and analytics scripts are the usual problem.
+- **Tamper detection on payment pages (11.6.1).** A mechanism must detect unauthorised changes to HTTP headers and payment page content as received by the consumer’s browser, with alerts. This targets e-skimming attacks that inject card-stealing code into checkout pages.
+- **MFA for all access into the cardholder data environment (8.4.2),** not only remote or administrative access.
+- **Stronger passwords (8.3.6):** at least 12 characters, or 8 where a system cannot support 12.
+- **Anti-phishing controls (5.4.1)** to detect and protect people against phishing attacks.
+- **Authenticated internal vulnerability scans (11.3.1.2),** so scans see missing patches inside systems, not only exposed services.
+- **Targeted risk analyses (12.3.1)** for every requirement where you choose how often to perform an activity.
+- **Scope confirmation (12.5.2)** at least every 12 months and after significant changes, and every six months for service providers.
+- **Automated log review (10.4.1.1)** rather than manual reading of logs.
+- **Disk-level encryption limits (3.5.1.2):** disk or partition encryption alone is no longer acceptable for rendering stored card numbers unreadable on non-removable media.
+
+The PCI SSC also revised the Self-Assessment Questionnaire A for e-commerce merchants that fully outsource payment pages, so check the current SAQ for your channel rather than an old copy.
+
+## Meeting 6.4.3 and 11.6.1 in practice
+
+These two requirements cause the most confusion, because they apply even when card data is entered into a payment provider’s embedded fields or hosted page loaded from your site. The page that loads the payment form is still yours, and a malicious script on it can capture card data or redirect the customer.
+
+To meet them, teams typically:
+
+1. **Inventory every script** on payment pages, including first-party scripts, tag managers, analytics, chat widgets and A/B testing tools, and record why each is needed.
+2. **Authorise scripts** through a documented approval process, so new scripts cannot appear without review.
+3. **Assure integrity,** for example with Content Security Policy and Subresource Integrity, or a script-monitoring service that alerts on unexpected changes.
+4. **Detect tampering** of HTTP headers and page content as the customer’s browser receives it, at least weekly or at a frequency set by a targeted risk analysis, with alerts that someone responds to.
+5. **Remove what is not needed.** The simplest way to manage scripts on a payment page is to have very few.
+
+During a penetration test, we check whether an attacker could inject or alter scripts on payment pages, for example through a compromised third-party dependency, a stored cross-site scripting flaw or an exposed content management system. Those are the paths e-skimming attacks use.
+
+## What Requirement 11 says about testing
+
+Requirement 11 is where vulnerability scanning and penetration testing live, and where PCI DSS is more specific than most frameworks.
+
+- **Internal vulnerability scans (11.3.1)** at least once every three months, with high-risk and critical findings resolved and rescanned. From March 2025 these must be authenticated scans.
+- **External vulnerability scans (11.3.2)** at least once every three months by a PCI SSC Approved Scanning Vendor (ASV), with passing results.
+- **A documented penetration testing methodology (11.4.1)** based on industry-accepted approaches, covering the whole CDE perimeter and critical systems, from inside and outside the network, including application and network layers.
+- **Internal and external penetration tests (11.4.2 and 11.4.3)** at least once every 12 months and after any significant infrastructure or application upgrade or change.
+- **Correction and retest (11.4.4)** of exploitable vulnerabilities and security weaknesses found.
+- **Segmentation testing (11.4.5 and 11.4.6)** if you use segmentation to reduce scope: at least every 12 months for merchants and every six months for service providers, and after changes to segmentation controls.
+
+A vulnerability scan does not satisfy the penetration testing requirement, and a penetration test that ignores application-layer and segmentation testing will not satisfy an assessor. Our [network penetration testing](/cybersecurity/penetration-testing/network) and [web application penetration testing](/cybersecurity/penetration-testing/web-application) services include segmentation and payment-flow testing for PCI DSS scope.
+
+## The Indian context
+
+Indian payment companies work under PCI DSS and the Reserve Bank of India’s rules at the same time. Three matter most for scope.
+
+### Card-on-file tokenisation
+
+Since **1 October 2022**, RBI has not permitted any entity in the card transaction chain other than card issuers and card networks to store actual card data. Merchants and intermediaries use tokens for saved cards instead. For most Indian merchants this removes the largest source of PCI DSS scope: databases of stored card numbers. But tokenisation does not remove PCI DSS entirely. Systems that handle card data during a transaction, payment pages that collect it and anything that can affect their security remain in scope.
+
+### Payment system data localisation
+
+RBI’s 2018 circular on storage of payment system data requires payment system operators to store data relating to payment systems only in India, with limited exceptions. This shapes where you can host card and transaction data and which cloud regions and vendors you can use.
+
+### Payment aggregator directions
+
+RBI consolidated its rules for payment aggregators into the Regulation of Payment Aggregators Directions in September 2025, including a chapter on security, fraud prevention and risk management. Aggregators and gateways should map those expectations alongside PCI DSS, as there is substantial overlap in testing and monitoring requirements.
+
+## How to reduce PCI DSS scope
+
+The cheapest PCI DSS requirement is the one that does not apply to you. Common ways Indian companies reduce scope:
+
+1. **Use tokenisation fully,** and confirm that no logs, analytics events, support tools or backups capture card numbers.
+2. **Use hosted payment pages or embedded fields** from a PCI DSS compliant provider, so card data never touches your servers. You still own the page that loads them, which is why 6.4.3 and 11.6.1 matter.
+3. **Segment the CDE** from the rest of the network, and test the segmentation regularly.
+4. **Minimise people and systems** with access to the CDE.
+5. **Confirm scope annually** as Requirement 12.5.2 demands, because scope creeps when features change.
+
+## Common gaps in v4 assessments
+
+- No inventory or authorisation process for payment page scripts.
+- No tamper-detection mechanism on checkout pages.
+- MFA only for remote access, not all CDE access.
+- Unauthenticated internal scans.
+- Penetration tests without segmentation testing or retest evidence.
+- Targeted risk analyses missing for flexible-frequency requirements.
+- Card numbers found in logs or support tickets, pulling more systems into scope.
+
+## Who validates compliance
+
+Validation depends on your role and transaction volume, as set by the card brands and your acquirer:
+
+- **Report on Compliance (ROC)** by a Qualified Security Assessor (QSA), with an Attestation of Compliance.
+- **Self-Assessment Questionnaire (SAQ)**, of the type that matches your payment channel, with an Attestation of Compliance.
+
+We are not a QSA. Readiness and testing partners like us help you close gaps and produce evidence; the QSA or your self-assessment validates compliance.
+
+## A short PCI DSS v4 readiness checklist
+
+1. Scope confirmed and documented, including tokenisation and segmentation.
+2. Payment page scripts inventoried, authorised and integrity-checked.
+3. Tamper detection deployed on payment pages, with alerts.
+4. MFA on all CDE access; 12-character passwords where supported.
+5. Authenticated internal scans every quarter; ASV external scans passing.
+6. Internal, external and segmentation penetration tests completed and retested.
+7. Targeted risk analyses written for flexible frequencies.
+8. Automated log review in place.
+9. RBI requirements mapped alongside PCI DSS.
+
+For a full readiness plan, see our [PCI DSS compliance](/compliance/pci-dss) page. If you want the payment flows themselves tested for logic flaws such as price tampering and refund abuse, see [payment security testing](/solutions/payment-security).

@@ -1,0 +1,81 @@
+export const meta = {
+  slug: 'healthcare-saas-s3-phi-exposure',
+  title: 'S3 bucket misconfiguration case study: verbose errors pointed straight at patient records',
+  highlight: 'S3 bucket misconfiguration case study',
+  seoTitle: 'S3 Bucket Misconfiguration Case Study (PHI) | Zenforce',
+  description: 'S3 bucket misconfiguration case study: a stack trace leaked a bucket name that exposed patient reports. See the attack chain, HIPAA impact and the cloud fixes.',
+  keyword: 'S3 bucket misconfiguration case study',
+  industry: 'Healthcare',
+  services: ['Cloud security', 'API pentest', 'Compliance readiness'],
+  updated: '2026-12-09',
+  summary: 'This S3 bucket misconfiguration case study covers a combined cloud and API assessment for a healthcare SaaS company selling to US clinics. A verbose error message revealed an internal bucket name, and the bucket allowed public listing. Exported patient reports containing protected health information (PHI) were one request away.',
+  result: 'Bucket locked down, errors sanitised, access logging and alerting added.',
+  client: {
+    profile: 'Healthcare SaaS providing appointment and reporting software to outpatient clinics in the United States.',
+    size: '≈ 60 employees, engineering in Pune',
+    region: 'India (engineering) / USA (customers)',
+  },
+  challenge: 'A hospital group’s security questionnaire asked for a recent cloud and application test as part of HIPAA vendor due diligence. The company had never tested its AWS configuration independently.',
+  scope: ['AWS account: S3, IAM, CloudFront, RDS configuration review', 'Reporting REST API, 28 endpoints', 'Clinic admin web app', 'HIPAA Security Rule technical safeguards mapping'],
+  duration: '8 testing days + retest',
+  chainTitle: 'Attack chain in this S3 bucket misconfiguration case study',
+  chain: [
+    { phase: 'Probe', title: 'Malformed report request', detail: 'Sending an unexpected date format to the report export endpoint returned a full stack trace instead of a generic error.', evidence: 'NoSuchKey: s3://acme-prod-report-exports/2026/...' },
+    { phase: 'Discover', title: 'Bucket name leaked', detail: 'The stack trace included the production export bucket name and the object key pattern.' },
+    { phase: 'Exploit', title: 'Anonymous listing allowed', detail: 'A legacy bucket policy granted s3:ListBucket and s3:GetObject to everyone. An unauthenticated request listed thousands of exported PDF reports.', evidence: 'aws s3 ls s3://acme-prod-report-exports --no-sign-request' },
+    { phase: 'Verify', title: 'Proved access, minimised exposure', detail: 'We downloaded one object to confirm it contained PHI, recorded hashes only, deleted the copy and alerted the client the same day.' },
+    { phase: 'Impact', title: 'PHI exposure and breach risk', detail: 'Names, dates of birth, visit reasons and clinician notes. Under HIPAA this would trigger a breach risk assessment and potential notification.' },
+  ],
+  findings: [
+    { title: 'Public read and list on production export bucket', severity: 'critical' },
+    { title: 'Stack traces returned to API clients', severity: 'medium' },
+    { title: 'S3 Block Public Access disabled at account level', severity: 'high' },
+    { title: 'No S3 server access logging or CloudTrail data events', severity: 'medium' },
+    { title: 'IAM user with long-lived keys used by the API', severity: 'high' },
+    { title: 'Report export links never expire', severity: 'medium' },
+    { title: 'RDS snapshots not encrypted with customer-managed key', severity: 'low' },
+  ],
+  retest: 'Public access was removed within hours of our alert. All high and critical findings were verified fixed in the retest; RDS encryption was scheduled for the next maintenance window and accepted in writing.',
+  outcomes: ['Same-day containment of the exposed bucket', 'Account-wide S3 Block Public Access and an SCP to keep it on', 'Evidence pack mapped to HIPAA Security Rule safeguards for the hospital questionnaire'],
+  related: [
+    { href: '/cybersecurity/penetration-testing/cloud', label: 'Cloud penetration testing' },
+    { href: '/compliance/hipaa', label: 'HIPAA compliance support' },
+    { href: '/industries/healthcare', label: 'Cybersecurity for healthcare' },
+    { href: '/cybersecurity/cloud-security-assessment', label: 'Cloud security assessment' },
+  ],
+}
+
+## Two small issues, one serious exposure
+
+Neither issue would have looked alarming on its own. A verbose error is usually rated medium, and a bucket name is not a secret. The bucket policy was the real flaw, left over from an early prototype that served reports publicly. Chained together, they gave an anonymous attacker a direct path to PHI. Chaining findings is the difference between a manual pentest and a list of scanner results.
+
+## Remediation
+
+The team removed the legacy policy, turned on account-level S3 Block Public Access and added a service control policy so it cannot be switched off without a reviewed change:
+
+```json
+{
+  "Effect": "Deny",
+  "Action": ["s3:PutAccountPublicAccessBlock", "s3:PutBucketPublicAccessBlock"],
+  "Resource": "*",
+  "Condition": { "StringNotLike": { "aws:PrincipalArn": "arn:aws:iam::*:role/SecurityAdmin" } }
+}
+```
+
+Report downloads moved to pre-signed URLs valid for five minutes, issued only after an authorisation check. The API now returns a generic error with a correlation ID, and full traces go only to the logging platform. The IAM user was replaced by a task role with credentials that rotate automatically.
+
+<Callout tone="fix" title="Detection added">
+  S3 server access logs and CloudTrail data events now feed an alert for any anonymous request against buckets tagged as containing PHI.
+</Callout>
+
+## Retest result
+
+Anonymous listing and reads returned AccessDenied. Malformed requests returned a generic message. The company also reviewed its own logs for past anonymous access as part of its breach risk assessment, which is the company’s decision under HIPAA, not ours.
+
+## Business outcome
+
+The company answered the hospital group’s questionnaire with a current test report, a retest letter and a safeguard mapping. That made a slow due-diligence review straightforward.
+
+<Callout title="Illustrative engagement">
+  This case study is anonymised and representative of typical findings. It is not a description of a named client, and details have been changed or combined.
+</Callout>

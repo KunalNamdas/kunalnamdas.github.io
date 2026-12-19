@@ -1,0 +1,145 @@
+export const meta = {
+  slug: 'what-is-vapt',
+  title: 'What is VAPT? A complete guide for Indian businesses',
+  highlight: 'What is VAPT?',
+  seoTitle: 'What is VAPT? A Complete Guide for Indian Teams | Zenforce',
+  description: 'What is VAPT? A plain-English guide to vulnerability assessment and penetration testing in India: types, process, reports, cost drivers and how often to test.',
+  keyword: 'what is VAPT',
+  category: 'vapt-pentesting',
+  tags: ['VAPT', 'Penetration testing', 'Vulnerability assessment', 'CERT-In'],
+  author: 'zenforce-team',
+  published: '2026-12-10',
+  updated: '2026-12-10',
+  summary: 'What is VAPT, and why does every customer questionnaire, auditor and regulator in India seem to ask for it? This guide explains vulnerability assessment and penetration testing in plain English: what each half does, the main types, how an engagement runs, what a good report contains and how often you should test.',
+  faqs: [
+    { question: 'What is VAPT in simple words?', answer: 'VAPT is a security check with two parts. A vulnerability assessment finds known weaknesses across your systems, mostly with tools. A penetration test then has a skilled tester try to exploit weaknesses, including logic flaws tools cannot see, to show what an attacker could really do.' },
+    { question: 'Is VAPT mandatory in India?', answer: 'There is no single law that requires VAPT for every company. It is required or expected by many frameworks that apply to Indian businesses, including SEBI CSCRF, RBI directions for regulated entities, PCI DSS, CERT-In audit guidelines for the entities they cover, and customer contracts. ISO 27001 and SOC 2 auditors also expect testing evidence.' },
+    { question: 'How long does a VAPT take?', answer: 'For a single web application or API, testing usually takes one to two weeks, followed by reporting and a retest after fixes. Larger scopes run in parallel. Our VAPT cost estimator shows typical testing days for your scope.' },
+    { question: 'What is the difference between VAPT and a penetration test?', answer: 'A penetration test is the manual, exploit-driven half. VAPT combines it with a broader vulnerability assessment. In practice, most Indian buyers asking for VAPT expect both: breadth from scanning and depth from manual testing.' },
+    { question: 'Do we get a VAPT certificate?', answer: 'You get a report and, after fixes are verified, a retest letter. Some government websites need a security audit clearance from a CERT-In empanelled auditor, sometimes called a safe-to-host certificate. Be wary of anyone selling a certificate without a real test.' },
+  ],
+  sources: [
+    { name: 'NIST SP 800-115: Technical Guide to Information Security Testing and Assessment', publisher: 'NIST', href: 'https://csrc.nist.gov/pubs/sp/800/115/final' },
+    { name: 'OWASP Web Security Testing Guide', publisher: 'OWASP', href: 'https://owasp.org/www-project-web-security-testing-guide/' },
+    { name: 'Penetration Testing Execution Standard (PTES)', publisher: 'PTES', href: 'http://www.pentest-standard.org/' },
+    { name: 'CVSS v4.0 specification', publisher: 'FIRST', href: 'https://www.first.org/cvss/v4-0/' },
+    { name: 'Comprehensive Cyber Security Audit Policy Guidelines (July 2025)', publisher: 'CERT-In', href: 'https://www.cert-in.org.in/PDF/Comprehensive_Cyber_Security_Audit_Policy_Guidelines.pdf' },
+    { name: 'SEBI Cybersecurity and Cyber Resilience Framework (CSCRF), August 2024', publisher: 'SEBI', href: 'https://www.sebi.gov.in/sebi_data/attachdocs/aug-2024/1724326790365.pdf' },
+  ],
+  services: [
+    { href: '/cybersecurity/vapt', label: 'VAPT services in India' },
+    { href: '/cybersecurity/penetration-testing', label: 'Penetration testing services' },
+    { href: '/cybersecurity/vulnerability-assessment', label: 'Vulnerability assessment services' },
+    { href: '/resources/sample-security-report', label: 'Sample VAPT report' },
+  ],
+}
+
+## What is VAPT, in one paragraph
+
+VAPT stands for **vulnerability assessment and penetration testing**. It is an authorised, simulated attack on your systems to find security weaknesses before a real attacker does. The vulnerability assessment half casts a wide net: it uses scanners and configuration checks to find known weaknesses, such as outdated software, missing patches and weak settings, across everything in scope. The penetration testing half goes deep: a skilled tester tries to exploit what was found, and looks for the problems tools cannot see, such as one customer being able to read another customer’s data. The result is a report that shows what is wrong, how it could be abused, how serious it is and exactly how to fix it, followed by a retest once you have fixed it.
+
+The term VAPT is used mostly in India and South Asia. Elsewhere, people tend to say “penetration test” or “pentest” and assume a vulnerability scan is part of it. If a buyer in the US asks for a pentest and a buyer in Mumbai asks for VAPT, they usually want the same thing.
+
+## Vulnerability assessment versus penetration testing
+
+The two halves answer different questions, and confusing them is the most common reason companies buy the wrong thing.
+
+| | Vulnerability assessment | Penetration testing |
+| --- | --- | --- |
+| Question it answers | What known weaknesses do we have? | What could an attacker actually do? |
+| How | Mostly automated scanning, verified by a person | Mostly manual testing, guided by tools |
+| Coverage | Broad: every host, page or package in scope | Deep: the paths that lead to real impact |
+| Finds | Missing patches, outdated libraries, weak TLS, default settings | Broken access control, logic flaws, chained attacks |
+| Misses | Business logic and authorisation flaws | Breadth, if used alone on a large estate |
+| Typical cadence | Monthly or quarterly | Annually and after major changes |
+
+A vulnerability assessment on its own is useful hygiene. It is not enough to tell you whether your application is secure, because the most damaging flaws in modern products are logic problems. A scanner cannot know that user 1042 should not be able to download user 1043’s bank statement. A person testing with two accounts finds that in minutes. Our [BOLA case study](/case-studies/fintech-lending-api-bola) shows exactly that pattern.
+
+A penetration test on its own can miss breadth on a large network. That is why the combination works: the assessment ensures nothing obvious is missed, and the penetration test proves which weaknesses matter.
+
+## The main types of VAPT
+
+VAPT is always scoped to specific targets. The common types are:
+
+- **Web application VAPT.** Login and session handling, access control between users and roles, business logic, injection, file uploads and the admin panel. See our [web application penetration testing](/cybersecurity/penetration-testing/web-application) page for the full scope.
+- **API VAPT.** The endpoints behind your web and mobile apps, tested directly against the OWASP API Security Top 10. APIs are where most data leaks in modern products start. Our [API penetration testing checklist](/blog/api-penetration-testing-checklist) walks through it.
+- **Mobile application VAPT.** Android and iOS builds, local storage of tokens and personal data, certificate pinning and the traffic between app and server.
+- **Network VAPT.** External testing of everything you expose to the internet, and internal testing of what an attacker could reach from inside, such as a compromised laptop. The difference is covered in [internal vs external network penetration testing](/blog/internal-vs-external-network-penetration-testing).
+- **Cloud VAPT.** Configuration and identity in AWS, Azure or Google Cloud, and the escalation paths from a leaked key to administrator. See [cloud penetration testing on AWS](/blog/cloud-penetration-testing-aws).
+- **AI and LLM application testing.** Chatbots, copilots, RAG systems and agents tested for prompt injection, data leakage and excessive agency, mapped to the OWASP Top 10 for LLM Applications.
+
+## Black box, grey box and white box
+
+The amount of information the tester starts with changes what the test can find in the time available.
+
+- **Black box.** The tester starts with only a URL or an IP range, like an outside attacker. It is realistic for external exposure, but much of the time goes into discovery rather than finding deep flaws.
+- **Grey box.** The tester gets normal user accounts in each role and some documentation, such as API specifications. This is the right default for most applications, because it lets the tester spend time on access control and logic, where serious flaws live.
+- **White box.** The tester also gets source code or architecture details. It finds the most per day of testing and suits high-risk code such as authentication, payments and cryptography. It often pairs with a [secure code review](/cybersecurity/secure-code-review).
+
+Real attackers are not limited to black box. They sign up for accounts, read your public documentation and decompile your mobile app. Grey box testing simply saves the tester the days an attacker would spend doing the same.
+
+## How a VAPT engagement runs
+
+Good engagements follow a recognised methodology. The most cited are NIST SP 800-115, the Penetration Testing Execution Standard (PTES) and, for applications, the OWASP Web Security Testing Guide. In practice, an engagement moves through these stages:
+
+1. **Scoping.** Agree exactly what is in scope (URLs, APIs, IP ranges, cloud accounts, mobile builds), what is out of scope, and what the test must achieve, such as evidence for a customer or an auditor.
+2. **Rules of engagement.** Testing windows, environments, contacts for emergencies, prohibited actions (for example, no denial-of-service), and written authorisation. Never let anyone test without it.
+3. **Reconnaissance and mapping.** Building a picture of the target: endpoints, roles, technologies, exposed services and data flows.
+4. **Vulnerability assessment.** Automated scanning and configuration review, with every result verified by a person to remove false positives.
+5. **Manual testing and exploitation.** Trying to break access control, authentication and business logic, and chaining smaller weaknesses into real impact, always stopping at proof rather than causing harm.
+6. **Reporting.** Each finding with evidence, impact, severity and a specific fix. Critical issues should be reported immediately, not held for the final report.
+7. **Remediation and retest.** Your team fixes; the tester verifies each fix and issues a retest letter.
+
+<Callout tone="risk" title="Watch for scan-only VAPT">
+If a quote has no named testing days, no manual testing description and no retest, it is probably an automated scan with a report template. Ask how many days of manual testing are included and what methodology the tester follows.
+</Callout>
+
+## What a good VAPT report contains
+
+The report is what you are really buying, because it is what your engineers, your board, your auditors and your customers will read. A useful report includes:
+
+- **An executive summary** that a non-technical reader can understand: scope, dates, overall risk and the few things that matter most.
+- **Scope and method**, so a reader knows exactly what was and was not tested.
+- **Findings**, each with a clear title, affected asset, severity, steps to reproduce, evidence such as requests and screenshots, business impact and a specific fix for your technology.
+- **Severity ratings** using a recognised scale. Many teams use CVSS, now at version 4.0, adjusted for business impact so that a “medium” on paper that exposes customer data is treated seriously.
+- **A remediation roadmap** that groups fixes by priority and effort.
+- **A retest section or letter** confirming which findings were fixed and verified.
+
+Our [sample VAPT report](/resources/sample-security-report) shows every one of these sections for a fictional fintech company, including redacted proof-of-concept screenshots.
+
+## Why Indian businesses need VAPT
+
+There is no single Indian law that says “every company must do VAPT”. Instead, the requirement arrives from several directions at once:
+
+- **Regulators.** SEBI’s Cybersecurity and Cyber Resilience Framework requires regulated entities to run VAPT, using CERT-In empanelled auditors, and to close findings within set timelines. RBI directions expect regular vulnerability assessment and penetration testing from banks, NBFCs and payment entities. CERT-In’s Comprehensive Cyber Security Audit Policy Guidelines, published in July 2025, call for audits at least once a year by empanelled organisations for the entities they apply to.
+- **Standards.** PCI DSS Requirement 11.4 requires internal and external penetration testing at least every 12 months and after significant changes. ISO 27001 auditors look for technical vulnerability management (Annex A 8.8), and SOC 2 auditors look for evidence that controls are monitored and tested.
+- **Customers.** Enterprise buyers, banks and global customers ask for a recent independent penetration test in their security reviews before they sign.
+- **The law on personal data.** The DPDP Act requires reasonable security safeguards to protect personal data, with penalties of up to ₹250 crore for failing to take them. Testing is one of the clearest ways to show you took them seriously.
+- **Incidents.** CERT-In’s 2022 Directions require reporting specified incidents within six hours. Finding a weakness in a test is far cheaper than reporting a breach.
+
+## How often should you run VAPT?
+
+The honest answer is “at least annually, and whenever something important changes”. More specifically:
+
+- **Annually** as a baseline for every important system, which also satisfies most frameworks.
+- **After significant changes,** such as a new authentication flow, a new public API, a major cloud migration or a new AI feature.
+- **Before launches** and before large enterprise deals, when a test report will be requested anyway.
+- **More often for regulated entities.** Some SEBI-regulated entities must test twice a year, and regulators set closure deadlines for findings.
+- **Continuously for hygiene.** Monthly or quarterly vulnerability scanning between full tests catches newly disclosed issues in the software you run.
+
+## How much does VAPT cost?
+
+Cost depends on scope and depth, not on a price list: how many applications, endpoints, roles and IP addresses, whether testing is black, grey or white box, and whether a retest is included. We cover every factor in our [VAPT cost in India guide](/blog/vapt-cost-in-india), and our free [VAPT cost estimator](/tools/vapt-cost-estimator) shows the typical testing effort for your scope in days.
+
+## How to get the most from your first VAPT
+
+A few habits make the difference between a report that sits in a folder and one that reduces risk:
+
+1. **Scope around what matters.** Start with the systems that hold customer data or move money, not with everything at once.
+2. **Choose grey box and give real access.** Provide test accounts in every role and, where possible, two accounts in each, so the tester can check whether users can reach each other’s data.
+3. **Test a production-like environment.** Staging is fine if it matches production configuration.
+4. **Name an owner for each finding** and agree target fix dates before the report arrives.
+5. **Book the retest at the start,** so fixes are verified while the context is fresh.
+6. **Track the trend.** The second and third tests should find fewer and less serious issues. If they do not, the problem is in how software is built, and the answer may be secure development training or code review, not more testing.
+
+VAPT is not a certificate or a one-off box to tick. Done well, it is the most direct way to find out how an attacker would get in, and to fix it before they try. If you would like to see what that looks like for your systems, start with our [VAPT services](/cybersecurity/vapt) page.

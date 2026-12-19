@@ -1,0 +1,84 @@
+export const meta = {
+  slug: 'ecommerce-checkout-price-manipulation',
+  title: 'Price manipulation vulnerability case study: negative quantities, positive refunds',
+  highlight: 'Price manipulation vulnerability case study',
+  seoTitle: 'Price Manipulation Vulnerability Case Study | Zenforce',
+  description: 'Price manipulation vulnerability case study: an e-commerce checkout trusted client prices and accepted negative quantities. See the chain and PCI DSS fixes.',
+  keyword: 'price manipulation vulnerability case study',
+  industry: 'E-commerce',
+  services: ['Web app pentest', 'API pentest', 'Compliance readiness'],
+  updated: '2026-12-09',
+  summary: 'This price manipulation vulnerability case study follows a web application pentest of a direct-to-consumer e-commerce brand. The checkout API trusted the price sent by the browser and accepted negative line quantities. An attacker could pay a fraction of the real price, or build an order whose total triggered a refund to their card.',
+  result: 'Server-side price recomputation and order-integrity checks before payment capture.',
+  client: {
+    profile: 'D2C consumer brand with a custom storefront, a headless checkout API and a hosted payment page.',
+    size: '≈ 150 employees',
+    region: 'India',
+  },
+  challenge: 'The brand was preparing its annual PCI DSS self-assessment and wanted a penetration test of the storefront and checkout, including business logic, not just a scan.',
+  scope: ['Storefront web app and checkout API', 'Coupon, wallet and refund flows', 'Admin order dashboard', 'PCI DSS v4.0.1 requirement 11.4 penetration testing evidence'],
+  duration: '8 testing days + retest',
+  chainTitle: 'Attack chain in this price manipulation vulnerability case study',
+  chain: [
+    { phase: 'Observe', title: 'Price travels with the cart', detail: 'The add-to-cart request carried unitPrice from the browser. The order total was calculated from these values.', evidence: '{"sku":"HDP-220","qty":1,"unitPrice":2499}' },
+    { phase: 'Tamper', title: 'Changed the price', detail: 'Setting unitPrice to 1 produced a valid order for ₹1. The payment page charged the tampered amount.' },
+    { phase: 'Abuse', title: 'Negative quantity', detail: 'A line with qty −3 subtracted value from the cart. Combined with a cheap real item, the total went negative.', evidence: '{"sku":"SOCK-01","qty":-3,"unitPrice":899}' },
+    { phase: 'Cash out', title: 'Refund on a negative total', detail: 'In the sandbox, the refund job treated a negative captured amount as money owed to the customer and queued a refund.' },
+    { phase: 'Impact', title: 'Direct financial loss', detail: 'Unlimited under-priced orders and fraudulent refunds, none of which a WAF would flag.' },
+  ],
+  findings: [
+    { title: 'Client-supplied unit price trusted at checkout', severity: 'critical' },
+    { title: 'Negative quantities accepted, producing negative totals and refunds', severity: 'critical' },
+    { title: 'Coupon can be applied multiple times via parallel requests', severity: 'high' },
+    { title: 'Order history IDOR exposes other customers’ addresses', severity: 'high' },
+    { title: 'Wallet balance race condition', severity: 'medium' },
+    { title: 'Admin dashboard lacks MFA', severity: 'medium' },
+    { title: 'Payment page script inventory not maintained (PCI DSS 6.4.3)', severity: 'medium' },
+    { title: 'Weak password policy for customers', severity: 'low' },
+  ],
+  retest: 'Prices are now looked up server-side, quantities validated, coupon redemption is atomic and the refund job rejects non-positive amounts. All critical and high findings were verified fixed.',
+  outcomes: ['Server recomputes every order total from the catalogue before payment', 'Order-integrity check compares captured amount with expected total', 'Pentest and retest evidence ready for the PCI DSS self-assessment'],
+  related: [
+    { href: '/cybersecurity/penetration-testing/web-application', label: 'Web application pentest' },
+    { href: '/compliance/pci-dss', label: 'PCI DSS compliance support' },
+    { href: '/industries/e-commerce', label: 'Cybersecurity for e-commerce' },
+    { href: '/cybersecurity/penetration-testing/api', label: 'API penetration testing' },
+  ],
+}
+
+## Business logic is where the money is
+
+None of these findings involve unusual payloads. They come from asking how the checkout is supposed to work and then doing something it does not expect: a different price, a negative number, two requests at once. Scanners do not understand what a correct order total is, so they cannot tell when it is wrong.
+
+## Remediation
+
+The fix was to stop trusting the client for anything that affects money. The browser now sends only SKUs and quantities:
+
+```ts
+const lineSchema = z.object({ sku: z.string(), qty: z.number().int().min(1).max(10) })
+
+export async function priceCart(lines: Line[]) {
+  const products = await catalogue.getMany(lines.map((l) => l.sku))
+  const total = lines.reduce((sum, l) => sum + products[l.sku].price * l.qty, 0)
+  if (total <= 0) throw new OrderIntegrityError()
+  return total // amount sent to the payment gateway
+}
+```
+
+Coupons are redeemed in a database transaction with a unique constraint, so parallel requests cannot apply them twice. Before capture, the server compares the gateway amount with its own total and cancels on any mismatch.
+
+<Callout tone="note" title="PCI DSS context">
+  Requirement 11.4 asks for regular internal and external penetration testing, including application-layer testing. Requirement 6.4.3 covers scripts on payment pages. We provided test evidence; compliance is assessed through the brand’s SAQ or a QSA.
+</Callout>
+
+## Retest result
+
+Tampered prices were ignored, negative and zero quantities were rejected, and 50 parallel coupon requests produced one redemption. The refund job refused non-positive amounts.
+
+## Business outcome
+
+The brand closed a fraud path before anyone abused it at scale, and its PCI DSS assessment had current, specific testing evidence.
+
+<Callout title="Illustrative engagement">
+  This case study is anonymised and representative of typical findings. It is not a description of a named client, and details have been changed or combined.
+</Callout>

@@ -1,0 +1,20 @@
+node_modules/
+.next/
+out/
+build/
+coverage/
+.env
+.env*.local
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
+.vercel
+.lighthouseci/
+npm-debug.log*
+
+# Build-time PDFs (scripts/build-pdfs.mjs)
+.generated/
+
+.vercel
+.env*
+!.env.example

@@ -1,0 +1,173 @@
+export const meta = {
+  slug: 'cloud-penetration-testing-aws',
+  title: 'AWS penetration testing: what’s allowed and what’s tested',
+  highlight: 'AWS penetration testing',
+  seoTitle: 'AWS Penetration Testing: What’s Allowed & Tested | Zenforce',
+  description: 'AWS penetration testing explained: what Amazon’s policy allows without approval, what it prohibits, and how testers check IAM, storage, Lambda, EKS and CI/CD.',
+  keyword: 'AWS penetration testing',
+  category: 'cloud-security',
+  tags: ['AWS', 'Cloud security', 'IAM', 'Penetration testing'],
+  author: 'zenforce-team',
+  published: '2026-12-10',
+  updated: '2026-12-10',
+  summary: 'AWS penetration testing is easier to arrange than many teams expect, because Amazon publishes a clear policy on what customers may test. This guide explains what that policy allows and prohibits, how the shared responsibility model sets the scope, and what a good test actually checks in IAM, storage, compute, Kubernetes and your deployment pipeline.',
+  faqs: [
+    { question: 'Do I need AWS approval for penetration testing?', answer: 'For the services AWS lists in its penetration testing policy, no prior approval is needed. Activities outside that list, and some event types such as simulated phishing or red team command-and-control, need approval through AWS. Check the current policy before testing.' },
+    { question: 'What is prohibited in AWS penetration testing?', answer: 'AWS prohibits activities such as denial-of-service and distributed denial-of-service testing (which has a separate simulation policy), flooding attacks, DNS zone walking through Route 53 hosted zones, and DNS hijacking or pharming through Route 53. The current list is on AWS’s policy page.' },
+    { question: 'Can you test AWS services themselves?', answer: 'No. You may test your own resources and configuration within AWS’s rules. Testing AWS’s underlying infrastructure or other customers is not permitted.' },
+    { question: 'What is the most common finding in AWS penetration tests?', answer: 'Over-permissive identity and access management: roles and users that can escalate their own privileges, long-lived access keys and trust policies that let the wrong principals assume powerful roles.' },
+    { question: 'How is an AWS pentest different from a configuration review?', answer: 'A configuration review lists misconfigurations against benchmarks. A penetration test chains them, showing whether a leaked key or compromised workload can actually reach administrator access or sensitive data.' },
+  ],
+  sources: [
+    { name: 'AWS Customer Support Policy for Penetration Testing', publisher: 'Amazon Web Services', href: 'https://aws.amazon.com/security/penetration-testing/' },
+    { name: 'AWS Shared Responsibility Model', publisher: 'Amazon Web Services', href: 'https://aws.amazon.com/compliance/shared-responsibility-model/' },
+    { name: 'Use IMDSv2 (Amazon EC2 User Guide)', publisher: 'Amazon Web Services', href: 'https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configuring-instance-metadata-service.html' },
+    { name: 'CIS Amazon Web Services Foundations Benchmark', publisher: 'Center for Internet Security', href: 'https://www.cisecurity.org/benchmark/amazon_web_services' },
+    { name: 'MITRE ATT&CK: Cloud matrix', publisher: 'MITRE', href: 'https://attack.mitre.org/matrices/enterprise/cloud/' },
+    { name: 'Pacu: AWS exploitation framework', publisher: 'Rhino Security Labs (GitHub)', href: 'https://github.com/RhinoSecurityLabs/pacu' },
+  ],
+  services: [
+    { href: '/cybersecurity/penetration-testing/cloud', label: 'Cloud penetration testing' },
+    { href: '/cybersecurity/cloud-security-assessment', label: 'Cloud security assessment' },
+    { href: '/solutions/cloud-security', label: 'Cloud security for startups' },
+    { href: '/cybersecurity/secure-code-review', label: 'Secure code review (infrastructure as code)' },
+  ],
+}
+
+## Why cloud penetration testing is different
+
+In a traditional network test, the perimeter is the firewall. In AWS, the perimeter is identity. An attacker who obtains an access key, a session token or control of a workload with an attached role can often do more damage than one who finds an open port, because cloud APIs let them create users, read data and change infrastructure directly.
+
+That shifts what an AWS penetration test focuses on. Port scans and web vulnerabilities still matter, but the most important questions are about identity and access management (IAM): who and what can do which actions, and how far an attacker can escalate from a small foothold.
+
+## The shared responsibility model sets the scope
+
+AWS describes security as a shared responsibility. AWS is responsible for the security *of* the cloud: the data centres, hardware and the infrastructure that runs its services. You are responsible for security *in* the cloud: your IAM configuration, network settings, data, operating systems on EC2 instances, application code and how you configure each service.
+
+A penetration test covers your side of that line. You test your resources and configuration. You do not test AWS’s infrastructure or other customers, and AWS’s policy is explicit about that.
+
+## What AWS allows
+
+AWS publishes a Customer Support Policy for Penetration Testing. The key points:
+
+- **Approved services without prior approval.** AWS lists services customers may test without asking first. The list has included EC2, RDS, Aurora, CloudFront, API Gateway, Lambda and Lambda@Edge, Lightsail, Elastic Beanstalk, Elastic Load Balancing, NAT gateways and others. The list changes over time, so always check the current page before scoping.
+- **Your own resources only.** Testing must target resources in accounts you own or are authorised to test.
+- **Other activities need approval.** Testing outside the policy, and certain simulated events such as red team command-and-control, simulated phishing or malware testing, require approval through AWS’s simulated events process.
+
+## What AWS prohibits
+
+The policy lists prohibited activities, including:
+
+- **Denial-of-service and distributed denial-of-service testing** and simulations. AWS has a separate DDoS simulation testing policy with approved partners for that purpose.
+- **Flooding:** port flooding, protocol flooding and request flooding, such as login or API request floods.
+- **DNS zone walking** through Amazon Route 53 hosted zones.
+- **DNS hijacking and DNS pharming** through Route 53.
+
+A professional tester will confirm the current policy at the start of every engagement and record it in the rules of engagement.
+
+<Callout tone="note" title="Azure and Google Cloud have their own rules">
+Microsoft publishes rules of engagement for testing Azure resources, and Google Cloud allows customers to test their own projects under its terms. If you run multi-cloud, each provider’s rules apply to its part of the scope.
+</Callout>
+
+## What AWS penetration testing checks
+
+### Identity and access management
+
+The most important area by far.
+
+- **Privilege escalation paths.** Can a user or role grant itself more permissions? Classic examples include permissions to create new policy versions, attach policies, pass a powerful role to a new Lambda function or EC2 instance, or update another role’s trust policy.
+- **Long-lived credentials.** Access keys for IAM users, especially old, unused or embedded in code, CI variables and laptops.
+- **Trust policies.** Which principals can assume each role, including cross-account trusts and federated identities. Overly broad trusts let the wrong accounts or identity providers assume powerful roles.
+- **Wildcards.** Policies granting `*` actions or resources where specific ones would do.
+- **Root account protection.** MFA on root, no root access keys and alerting on root use.
+
+### Storage and data
+
+- S3 buckets with public access, overly broad bucket policies or access control lists.
+- Unencrypted data stores, public snapshots of EBS volumes or RDS databases, and shared AMIs containing secrets.
+- Secrets stored in plain text in environment variables, parameter stores without encryption, or code.
+
+### Compute
+
+- **EC2:** exposed services, unpatched operating systems and instance metadata. Instance Metadata Service version 2 (IMDSv2) should be enforced, because version 1 is easier to abuse through server-side request forgery to steal role credentials.
+- **Lambda:** functions with over-permissive execution roles, secrets in environment variables and event sources that accept untrusted input.
+- **Containers and EKS:** Kubernetes RBAC, pod access to node and instance credentials, exposed dashboards and the mapping between Kubernetes service accounts and IAM roles.
+
+### Network
+
+- Security groups and network ACLs that allow broad inbound access, especially to management ports.
+- Services that should be private but are reachable from the internet.
+- VPC peering, transit gateways and VPN connections that join environments that should be separate, such as production and development.
+
+### Logging and detection
+
+- Whether CloudTrail is enabled in all regions and protected from tampering.
+- Whether GuardDuty or equivalent detection is enabled and monitored.
+- Whether the actions taken during the test were detected and alerted on. This is often the most revealing result.
+
+### CI/CD and infrastructure as code
+
+Deployment pipelines usually hold the most powerful credentials in the organisation.
+
+- Long-lived AWS keys stored in CI systems instead of short-lived credentials via OpenID Connect.
+- Deploy roles with administrator permissions.
+- Pipelines that run untrusted code, such as pull requests from forks, with access to secrets.
+- Terraform or CloudFormation state files containing secrets.
+
+Our illustrative [AWS privilege escalation case study](/case-studies/aws-ci-token-to-admin) shows how a leaked CI token and an over-permissive deploy role combined into full account administrator access.
+
+## How an AWS penetration test runs
+
+1. **Scope and rules.** Accounts, regions and services in scope, the current AWS policy, testing windows and emergency contacts.
+2. **Access.** Usually a read-only role for configuration review, plus a low-privilege identity or workload as the attacker’s starting point, such as a developer’s access key or a compromised container.
+3. **Enumeration.** Mapping identities, permissions, resources and trust relationships, often with tools such as Pacu, ScoutSuite, Prowler and graph-based IAM analysis.
+4. **Configuration review** against the CIS AWS Foundations Benchmark and your own requirements.
+5. **Exploitation.** Attempting real escalation and data access from the starting point, stopping at proof.
+6. **Reporting.** Attack paths shown step by step, with the specific policy or setting that enabled each step and the fix.
+7. **Retest** after fixes.
+
+## Preparing your AWS accounts for a test
+
+- **List accounts and regions in scope,** and confirm you own or are authorised to test each one.
+- **Create a read-only audit role** for configuration review, using AWS managed policies such as SecurityAudit and ViewOnlyAccess, with an external ID and time-limited access.
+- **Choose the attacker’s starting point:** a developer-level IAM user or role, credentials from a CI system, or access to a specific workload. The starting point decides which attack paths the test explores.
+- **Agree on safety limits,** for example no deletion of resources, no changes to production data and a list of sensitive systems to treat with extra care.
+- **Decide whether to alert your security team.** If GuardDuty or a security operations team is monitoring, a test is also a chance to see whether they notice.
+- **Check budget alerts,** so any resources created during testing are visible and removed afterwards.
+
+## Testing multi-account environments
+
+Most growing companies end up with several AWS accounts: production, staging, development, security and shared services, often managed through AWS Organizations. That improves security, but it adds new paths to test:
+
+- **Cross-account role trusts.** A role in development that can assume a role in production removes the benefit of separate accounts.
+- **The management account.** It should hold almost nothing and be used by very few people, because control of it can mean control of every account.
+- **Service control policies.** These set guardrails across accounts, such as denying actions outside approved regions or preventing CloudTrail from being disabled. Testers check whether they are in place and whether they can be bypassed.
+- **Shared services.** CI/CD, logging and networking accounts often have broad access into every other account, which makes them high-value targets.
+- **Identity Center and federation.** Permission sets assigned through AWS IAM Identity Center or an external identity provider should follow least privilege, with access to production limited and reviewed.
+
+A test that looks at one account in isolation can miss the most serious paths, which usually cross account boundaries.
+
+## Configuration review versus penetration test
+
+Both have value, and they work best together:
+
+| | Configuration review | Penetration test |
+| --- | --- | --- |
+| Output | List of misconfigurations against benchmarks | Proven attack paths from a starting point |
+| Strength | Breadth across all accounts and services | Shows which issues actually matter |
+| Weakness | Hundreds of findings, hard to prioritise | Narrower coverage per day |
+| Best for | Hygiene and continuous monitoring | Prioritisation, assurance and audit evidence |
+
+Our [cloud security assessment](/cybersecurity/cloud-security-assessment) covers the review, and [cloud penetration testing](/cybersecurity/penetration-testing/cloud) covers the attack paths. Most growing teams benefit from both.
+
+## Fixes that close the most AWS attack paths
+
+1. **Replace long-lived access keys** with roles and short-lived credentials, including OIDC for CI/CD.
+2. **Remove privilege-escalation permissions** from roles that do not need them, and apply permission boundaries to roles that create other roles.
+3. **Tighten trust policies** to specific principals and conditions.
+4. **Enforce IMDSv2** on every EC2 instance.
+5. **Block public access to S3** at the account level unless a bucket genuinely needs it.
+6. **Separate environments** into different AWS accounts, managed with AWS Organizations and service control policies.
+7. **Enable and monitor CloudTrail and GuardDuty** in every region, and alert on high-risk actions.
+
+If you are growing fast and your AWS setup has not kept up, our guide on [cloud security for startups](/solutions/cloud-security) explains how we plan the work in six weeks.

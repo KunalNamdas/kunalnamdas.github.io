@@ -1,0 +1,89 @@
+export const meta = {
+  slug: 'aws-ci-token-to-admin',
+  title: 'AWS privilege escalation case study: from a leaked CI token to account admin',
+  highlight: 'AWS privilege escalation case study',
+  seoTitle: 'AWS Privilege Escalation Case Study: CI Token | Zenforce',
+  description: 'AWS privilege escalation case study: a long-lived CI key in build logs and an over-permissive deploy role led to full admin. See the chain and OIDC fixes.',
+  keyword: 'AWS privilege escalation case study',
+  industry: 'SaaS',
+  services: ['Cloud security'],
+  updated: '2026-12-09',
+  summary: 'This AWS privilege escalation case study covers an assumed-breach cloud penetration test. Starting from read access to the CI system, we found a long-lived AWS access key printed in old build logs. An over-permissive deploy role let that key create a new IAM policy version, and within an hour we held full administrator access to the production account.',
+  result: 'OIDC short-lived credentials, least-privilege roles and permission boundaries.',
+  client: {
+    profile: 'Cloud-native SaaS running on AWS (ECS, RDS, S3) with GitHub Actions and a self-hosted runner.',
+    size: '≈ 90 employees, 4 AWS accounts',
+    region: 'India',
+  },
+  challenge: 'After a peer company’s breach started from a CI system, leadership asked a direct question: if someone got into our pipeline, how far could they go?',
+  scope: ['Assumed breach: read access to CI logs and repositories', 'AWS production and staging accounts', 'IAM, ECS, S3, Secrets Manager, CloudTrail', 'GitHub Actions workflows and self-hosted runner'],
+  duration: '6 testing days + retest',
+  chainTitle: 'Attack chain in this AWS privilege escalation case study',
+  chain: [
+    { phase: 'Foothold', title: 'Secrets in build logs', detail: 'A debug step in a two-year-old workflow printed environment variables. The logs were still retained and included an access key for a deploy IAM user.', evidence: 'AWS_ACCESS_KEY_ID=AKIA…7Q2M (redacted)' },
+    { phase: 'Enumerate', title: 'Who am I, what can I do?', detail: 'The key was still active. Policy enumeration showed iam:CreatePolicyVersion on the user’s own managed policy, a well-known escalation path.', evidence: 'aws sts get-caller-identity → arn:aws:iam::…:user/ci-deploy' },
+    { phase: 'Escalate', title: 'Rewrote its own policy', detail: 'Created a new default version of the attached policy granting "Action": "*" on "Resource": "*". No permission boundary prevented it.' },
+    { phase: 'Persist', title: 'Could have stayed hidden', detail: 'With admin rights an attacker could create users, disable logging or read every secret. We demonstrated read access to Secrets Manager and stopped there.' },
+    { phase: 'Impact', title: 'Full production compromise', detail: 'Database credentials, customer data in S3 and the ability to change the deployed application.' },
+  ],
+  findings: [
+    { title: 'IAM user can create new versions of its own policy (privilege escalation)', severity: 'critical' },
+    { title: 'Long-lived access key exposed in retained CI logs', severity: 'critical' },
+    { title: 'Access key not rotated in 26 months', severity: 'high' },
+    { title: 'Self-hosted runner shared between public-fork and deploy workflows', severity: 'high' },
+    { title: 'No alert on IAM policy changes', severity: 'medium' },
+    { title: 'CloudTrail not protected from deletion by account admins', severity: 'medium' },
+    { title: 'Secrets Manager readable by all ECS task roles', severity: 'medium' },
+    { title: 'GuardDuty disabled in two regions', severity: 'low' },
+  ],
+  retest: 'The deploy user and its keys were deleted. The escalation path, log exposure and runner sharing were all verified closed. Alerting and the organisation trail were confirmed working.',
+  outcomes: ['No long-lived AWS keys left in CI: GitHub OIDC with 1-hour role sessions', 'Permission boundaries on every role that can touch IAM', 'Real-time alerts on IAM policy changes and root activity'],
+  related: [
+    { href: '/cybersecurity/penetration-testing/cloud', label: 'Cloud penetration testing' },
+    { href: '/cybersecurity/cloud-security-assessment', label: 'Cloud security assessment' },
+    { href: '/cybersecurity/red-teaming', label: 'Red teaming' },
+    { href: '/industries/saas', label: 'Cybersecurity for SaaS' },
+  ],
+}
+
+## The escalation in one call
+
+The key permission was `iam:CreatePolicyVersion` on a policy attached to the same user. With it, a principal can write itself any permissions it likes:
+
+```bash
+aws iam create-policy-version \
+  --policy-arn arn:aws:iam::111122223333:policy/ci-deploy \
+  --policy-document file://admin.json --set-as-default
+# admin.json: {"Version":"2012-10-17","Statement":[{"Effect":"Allow","Action":"*","Resource":"*"}]}
+```
+
+Automated tools flag this permission, but in a 400-line policy it is easy to wave through. Proving the full chain, from log to admin, is what got it prioritised.
+
+## Remediation
+
+GitHub Actions now authenticates to AWS through OIDC federation. Each workflow assumes a role restricted to its repository and branch, with credentials that expire within an hour:
+
+```json
+"Condition": {
+  "StringEquals": { "token.actions.githubusercontent.com:aud": "sts.amazonaws.com" },
+  "StringLike": { "token.actions.githubusercontent.com:sub": "repo:acme/api:ref:refs/heads/main" }
+}
+```
+
+Deploy roles received permission boundaries that deny IAM changes. Old workflow logs were purged, and secret scanning now blocks new commits and logs that contain keys.
+
+<Callout tone="fix" title="Detection added">
+  EventBridge rules alert the on-call engineer on CreatePolicyVersion, AttachUserPolicy, root logins and CloudTrail changes.
+</Callout>
+
+## Retest result
+
+The leaked key returned InvalidClientTokenId. The OIDC roles could not modify IAM, and a test policy change triggered an alert within a minute.
+
+## Business outcome
+
+Leadership got a clear answer to the question they had asked. The fix also removed a recurring manual chore: rotating CI keys.
+
+<Callout title="Illustrative engagement">
+  This case study is anonymised and representative of typical findings. It is not a description of a named client, and details have been changed or combined.
+</Callout>

@@ -1,0 +1,42 @@
+{
+  "mark": {
+    "viewBox": "0 0 64 64",
+    "shield": "M32 4 L54 11.5 V31 C54 45 44.5 54.5 32 60 C19.5 54.5 10 45 10 31 V11.5 Z",
+    "bars": "M19 20.5 H40 M24 42.5 H45",
+    "slash": "M60 6 L19.5 42.5",
+    "cutWidth": 5.5
+  },
+  "wordmark": {
+    "viewBox": "0 0 150 20",
+    "stroke": 3.4,
+    "letters": [
+      { "char": "Z", "x": 0, "parts": [
+        { "mode": "fill", "d": "M0 0H14V3.4H0Z M0 16.6H14V20H0Z" },
+        { "mode": "fill", "accent": true, "d": "M9.4 4.2H14L4.6 15.8H0Z" }
+      ]},
+      { "char": "E", "x": 18.6, "parts": [
+        { "mode": "fill", "d": "M0 0H13V3.4H3.4V8.3H11V11.7H3.4V16.6H13V20H0Z" }
+      ]},
+      { "char": "N", "x": 36.2, "parts": [
+        { "mode": "fill", "d": "M0 0H3.4V20H0Z M12.6 0H16V20H12.6Z M0 0H4.4L16 20H11.6Z" }
+      ]},
+      { "char": "F", "x": 56.8, "parts": [
+        { "mode": "fill", "d": "M0 0H13V3.4H3.4V8.3H11V11.7H3.4V20H0Z" }
+      ]},
+      { "char": "O", "x": 74.4, "parts": [
+        { "mode": "stroke", "d": "M6.2 1.7H11.8A4.5 4.5 0 0 1 16.3 6.2V13.8A4.5 4.5 0 0 1 11.8 18.3H6.2A4.5 4.5 0 0 1 1.7 13.8V6.2A4.5 4.5 0 0 1 6.2 1.7Z" }
+      ]},
+      { "char": "R", "x": 97, "parts": [
+        { "mode": "fill", "d": "M0 0H3.4V20H0Z M6.6 10.9H10.6L15 20H11Z" },
+        { "mode": "stroke", "d": "M1.7 1.7H9.6A4.6 4.6 0 0 1 9.6 10.9H1.7" }
+      ]},
+      { "char": "C", "x": 116.6, "parts": [
+        { "mode": "stroke", "d": "M15 1.7H6.2A4.5 4.5 0 0 0 1.7 6.2V13.8A4.5 4.5 0 0 0 6.2 18.3H15" }
+      ]},
+      { "char": "E", "x": 136.2, "parts": [
+        { "mode": "fill", "d": "M0 0H13V3.4H3.4V8.3H11V11.7H3.4V16.6H13V20H0Z" }
+      ]}
+    ]
+  },
+  "full": { "viewBox": "0 0 252 64", "wordmarkX": 78, "wordmarkY": 20.5, "wordmarkScale": 1.15 }
+}

@@ -1,0 +1,175 @@
+export const meta = {
+  slug: 'how-to-choose-a-vapt-company-in-pune',
+  title: 'How to choose a VAPT company in Pune: a buyer’s checklist',
+  highlight: 'choose a VAPT company',
+  seoTitle: 'How to Choose a VAPT Company in Pune: Checklist | Zenforce',
+  description: 'How to choose a VAPT company in Pune or anywhere in India: questions to ask, red flags, credentials worth checking and how to compare reports, not just prices.',
+  keyword: 'how to choose a VAPT company',
+  category: 'buyer-guides',
+  tags: ['VAPT', 'Buying guide', 'Pune', 'Vendor selection'],
+  author: 'zenforce-team',
+  published: '2026-12-10',
+  updated: '2026-12-10',
+  summary: 'Knowing how to choose a VAPT company matters more than the price you pay, because you are trusting a vendor with access to your systems and with the evidence your customers and auditors will rely on. This checklist covers what to verify, what to ask and how to compare vendors in Pune and across India.',
+  faqs: [
+    { question: 'Does a VAPT company need to be in Pune to test our systems?', answer: 'No. Most web, API, mobile and cloud testing is done remotely. Being local helps for internal network tests that need on-site access, workshops and audit meetings, and for working in the same time zone.' },
+    { question: 'What certifications should VAPT testers have?', answer: 'Hands-on certifications such as OSCP, OSWE, OSEP, CRTP or equivalent show practical skill. They are useful signals but not guarantees; ask how many tests the assigned tester has done on systems like yours and ask for a sample report.' },
+    { question: 'Should we choose a CERT-In empanelled auditor?', answer: 'Only if a regulator, government body or contract requires it, as SEBI CSCRF does for regulated entities. Otherwise judge vendors on methodology, people and report quality. If you need empanelment, verify it on CERT-In’s published list.' },
+    { question: 'How do we compare two VAPT quotes?', answer: 'Compare manual testing days per asset, methodology, who does the testing, what the report includes and whether a retest is included. A cheaper quote with half the testing days is not cheaper per day of testing.' },
+    { question: 'What should be in the contract?', answer: 'Written authorisation and scope, rules of engagement, confidentiality and data handling terms, how credentials are protected and destroyed, how critical findings are reported, retest terms and liability.' },
+  ],
+  sources: [
+    { name: 'CERT-In: empanelled information security auditing organisations', publisher: 'CERT-In', href: 'https://www.cert-in.org.in/' },
+    { name: 'SEBI CSCRF circular (August 2024)', publisher: 'SEBI', href: 'https://www.sebi.gov.in/sebi_data/attachdocs/aug-2024/1724326790365.pdf' },
+    { name: 'Penetration Testing Execution Standard (PTES)', publisher: 'PTES', href: 'http://www.pentest-standard.org/' },
+    { name: 'NIST SP 800-115: Technical Guide to Information Security Testing and Assessment', publisher: 'NIST', href: 'https://csrc.nist.gov/pubs/sp/800/115/final' },
+    { name: 'Digital Personal Data Protection Rules, 2025 (PIB release)', publisher: 'Press Information Bureau', href: 'https://www.pib.gov.in/PressReleaseDetail.aspx?PRID=2190014&reg=3&lang=1' },
+  ],
+  services: [
+    { href: '/locations/pune/vapt', label: 'VAPT services in Pune' },
+    { href: '/locations/pune', label: 'Cybersecurity company in Pune' },
+    { href: '/cybersecurity/vapt', label: 'VAPT services in India' },
+    { href: '/resources/sample-security-report', label: 'Sample VAPT report' },
+  ],
+}
+
+## Why choosing the right VAPT company matters
+
+Pune has a large technology industry and a growing number of firms offering VAPT, from solo consultants to large audit firms. Many are good. Some resell automated scans with a report template. From the outside, their websites can look identical.
+
+The choice matters for three reasons. First, a VAPT company gets access to your systems, test accounts and sometimes source code, so you are trusting them with sensitive information. Second, the quality of testing decides whether serious flaws, such as one customer reading another customer’s data, are found before an attacker finds them. Third, the report becomes evidence: your customers, auditors and possibly a regulator will read it, and a weak report can stall a deal or an audit.
+
+This guide works for any city. We are a Pune company ourselves, so we have tried to write the checklist we would want a buyer to use on us.
+
+## Step 1: Be clear about what you need
+
+Before you contact anyone, write down:
+
+- **What is in scope:** applications, APIs, mobile apps, IP ranges, cloud accounts or AI features.
+- **Why you are testing:** a customer security review, an audit (ISO 27001, SOC 2, PCI DSS), a regulator (SEBI, RBI, CERT-In), a launch or general assurance.
+- **Hard requirements:** for example, a CERT-In empanelled auditor, a specific report format, on-site testing or a deadline.
+- **Who will read the report:** engineers, the board, an enterprise buyer or an auditor.
+
+This short brief makes quotes comparable and quickly filters out vendors who cannot meet your requirements. If you are unsure of the effort involved, our [VAPT cost estimator](/tools/vapt-cost-estimator) gives typical testing days for your scope.
+
+## Step 2: Check the people, not just the company
+
+Testing quality depends on the individuals doing the work. Ask:
+
+- **Who exactly will test our systems,** and will that change after we sign?
+- **What hands-on experience do they have** with systems like ours, such as multi-tenant SaaS, payment flows, mobile apps or Active Directory?
+- **Which practical certifications do they hold?** Exam-based, hands-on certifications such as OSCP, OSWE or OSEP show someone can actually exploit systems. Knowledge-based certifications are useful for broader roles but say less about testing skill.
+- **Do they write their own findings,** or does a junior person paste scanner output into a template?
+
+Certifications are signals, not guarantees. A tester with fewer letters after their name and years of application testing can be the better choice. The sample report, discussed below, is the best evidence.
+
+## Step 3: Ask about methodology
+
+A credible VAPT company can explain how it tests, not only what tools it runs. Look for references to recognised methodologies such as the OWASP Web Security Testing Guide, the OWASP API Security Top 10, the OWASP Top 10 for LLM Applications, the Penetration Testing Execution Standard (PTES) and NIST SP 800-115.
+
+Then ask a practical question about your own system: “How would you check whether one of our customers can see another customer’s data?” A real tester will describe creating multiple accounts, mapping every endpoint that takes an object identifier, and replaying requests across accounts and roles. A vague answer about “comprehensive scanning” is a warning sign.
+
+## Step 4: Read a sample report
+
+Ask for a sample or redacted report and read it carefully. Look for:
+
+- **An executive summary** a non-technical leader could understand.
+- **A clear scope and method section,** with dates and what was excluded.
+- **Findings with proof:** steps to reproduce, requests and responses, screenshots and a business-impact explanation.
+- **Logic and access-control findings,** not only missing headers, TLS settings and version banners.
+- **Specific fixes** for the technology in use, not generic advice copied from a scanner.
+- **A retest section** showing which findings were verified as fixed.
+
+Our own [sample VAPT report](/resources/sample-security-report) is public, so you can use it as a benchmark when reading others.
+
+## Step 5: Verify credentials that matter to you
+
+Some credentials are requirements rather than preferences:
+
+- **CERT-In empanelment.** If you are regulated by SEBI, or a contract or government body requires it, the auditor must be CERT-In empanelled. Verify the firm on CERT-In’s published list of empanelled organisations rather than relying on a logo on a website. If you do not need empanelment, do not let it be the only deciding factor.
+- **Company certifications.** A testing firm with its own ISO 27001 certification has at least documented how it protects client data. Ask for the certificate and check the issuing body.
+- **Insurance and contracts.** Professional indemnity insurance and clear liability terms matter if something goes wrong during testing.
+
+Be cautious of any firm that claims empanelments, certifications or client logos it cannot back up with a verifiable reference.
+
+## Step 6: Ask how they protect your data
+
+During a test, the vendor may handle credentials, personal data seen in your application, source code and the findings themselves, which are a roadmap to attacking you. Ask:
+
+- Where will test data, evidence and reports be stored, and for how long?
+- How are credentials shared and destroyed after the engagement?
+- Will any data leave India, or be processed with third-party tools, including AI tools?
+- Who at the vendor can see our findings?
+- Will they sign a non-disclosure agreement before scoping?
+
+Under the DPDP Act, if a vendor processes personal data on your behalf during testing, you remain responsible for that data. Make sure your contract reflects that.
+
+## Step 7: Compare quotes on equal terms
+
+Put the quotes side by side and compare:
+
+| Question | Vendor A | Vendor B | Vendor C |
+| --- | --- | --- | --- |
+| Manual testing days per asset | | | |
+| Testing approach (black, grey or white box) | | | |
+| Methodology named | | | |
+| Named tester and experience | | | |
+| Report: executive summary and technical detail | | | |
+| Retest included, and time window | | | |
+| Critical findings reported immediately | | | |
+| Meets hard requirements (for example, empanelment) | | | |
+
+Once you divide price by manual testing days, the cheapest quote is often not the cheapest. Our [VAPT cost in India guide](/blog/vapt-cost-in-india) covers the price factors in detail.
+
+## Step 8: Ask what happens after the report
+
+The test is only half the engagement. The other half is helping you fix what was found and proving the fixes work. Ask every vendor:
+
+- **How are critical findings reported?** A serious issue found on day two should be reported on day two, by phone or message, not held for the final report two weeks later.
+- **Is there a walkthrough?** A readout call with the engineers who will fix the issues saves days of back-and-forth.
+- **Can engineers ask questions during remediation?** Good vendors answer questions about findings and review proposed fixes on request.
+- **What does the retest cover, and when?** One retest of the original findings within a set window, such as 30 or 60 days, is common. Check whether new issues found during the retest are reported too.
+- **What evidence do we get at the end?** A retest letter that lists each finding and its status is what auditors and enterprise buyers ask for.
+- **Will the vendor support audits or customer calls?** Sometimes a buyer’s security team wants to speak to the tester. Ask whether that is included.
+
+Vendors that treat the report as the end of the engagement leave you to interpret findings alone. Vendors that stay through remediation usually leave you more secure, which is the point of paying for a test.
+
+## Step 9: Match the vendor to the type of test
+
+No firm is equally strong at everything. A team that excels at Active Directory and internal networks may be less experienced with multi-tenant SaaS APIs or AI features, and vice versa. Ask for examples of similar work for each part of your scope. If you need several kinds of testing, such as [web application penetration testing](/cybersecurity/penetration-testing/web-application), cloud and mobile, check that the vendor has people for each, rather than one generalist covering everything. Our [VAPT services](/cybersecurity/vapt) page lists the testing types we cover and how we staff them.
+
+## Red flags
+
+Walk away, or ask hard questions, if you see:
+
+- A price before anyone asked about your scope.
+- Promises of “100% security” or guaranteed results.
+- No retest, or a retest priced like a new test.
+- Reluctance to name testers or share a sample report.
+- Claims of certifications, empanelment or famous clients that cannot be verified.
+- A delivery time that is too short for the scope, such as one day for a complex application.
+- Offers to provide a “certificate” without a real test.
+
+## What being local in Pune is good for
+
+Most testing happens remotely, so a vendor in Bengaluru, Delhi or abroad can test a Pune company perfectly well. A local partner still helps in specific situations:
+
+- **Internal network and on-site tests,** such as offices, factories and data centres in and around Pune, Chakan, Hinjewadi or Talegaon.
+- **Workshops and readout meetings** with engineering and leadership teams.
+- **Audit support,** when an ISO 27001 or SOC 2 auditor visits and the team wants the tester on hand.
+- **Shared working hours** for fast questions during testing.
+
+If you are comparing Pune vendors, our [VAPT services in Pune](/locations/pune/vapt) page explains how we work locally.
+
+## How to choose a VAPT company: a checklist for vendor calls
+
+1. We have written down scope, purpose, hard requirements and readers.
+2. The vendor named the testers and their relevant experience.
+3. The vendor explained its methodology and how it tests access control.
+4. We read a sample report with real logic findings and specific fixes.
+5. Required credentials, such as CERT-In empanelment, were verified at the source.
+6. Data handling, NDA and credential destruction are agreed in writing.
+7. The quote states manual testing days, deliverables and the retest.
+8. Critical findings will be reported immediately, not held for the report.
+
+Choose the vendor that answers these clearly and treats your scope as unique. That is usually the one that will find what matters.

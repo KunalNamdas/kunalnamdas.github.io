@@ -1,0 +1,77 @@
+export const meta = {
+  slug: 'pune-manufacturing-network-domain-admin',
+  title: 'Network penetration testing case study: exposed RDP to domain admin at a Pune manufacturer',
+  highlight: 'Network penetration testing case study',
+  seoTitle: 'Network Penetration Testing Case Study: Pune | Zenforce',
+  description: 'Network penetration testing case study: exposed RDP, a reused password and a flat network gave domain admin at a Pune plant in a day. See chain and fixes.',
+  keyword: 'network penetration testing case study',
+  industry: 'Manufacturing',
+  services: ['Network pentest'],
+  updated: '2026-12-09',
+  summary: 'This network penetration testing case study covers an external and internal test for a manufacturer in the Pune industrial belt. An internet-facing RDP server with a reused password gave us a foothold. Because office IT and plant systems shared one flat network, Kerberoasting took us to domain admin in under a day, with a clear line of sight to plant-floor systems.',
+  result: 'Remote access behind MFA VPN, IT/OT segmentation and tiered admin accounts.',
+  client: {
+    profile: 'Auto-components manufacturer with two plants near Pune, an ERP and SCADA-connected production lines.',
+    size: '≈ 800 employees, 3-person IT team',
+    region: 'Pune, India',
+  },
+  challenge: 'A large OEM customer added a cybersecurity clause to its supplier contract after a ransomware incident elsewhere in the supply chain. The manufacturer needed an independent test and a plan.',
+  scope: ['External: 12 public IPs and the corporate domain', 'Internal: corporate network from a plant-office port', 'Active Directory configuration', 'IT/OT boundary (observation only, no interaction with PLCs)'],
+  duration: '7 testing days on-site and remote + retest',
+  chainTitle: 'Attack chain in this network penetration testing case study',
+  chain: [
+    { phase: 'External', title: 'RDP open to the internet', detail: 'A scan of the public range found RDP on a server used by an ERP vendor for remote support.', evidence: '3389/tcp open ms-wbt-server' },
+    { phase: 'Access', title: 'Reused password', detail: 'A support account used a seasonal password pattern found in a public breach corpus. No MFA, no lockout.' },
+    { phase: 'Lateral', title: 'Flat network', detail: 'From the RDP host every subnet was reachable, including plant HMIs and the historian, with no firewall between office and plant.' },
+    { phase: 'Escalate', title: 'Kerberoasting', detail: 'A service account with an SPN had a weak password that cracked offline in 40 minutes. It was a member of Domain Admins.', evidence: 'svc_backup → Domain Admins' },
+    { phase: 'Impact', title: 'Ransomware-ready position', detail: 'Domain admin could push software to every Windows machine, including the plant engineering workstations.' },
+  ],
+  findings: [
+    { title: 'Internet-exposed RDP with weak, reused credentials', severity: 'critical' },
+    { title: 'Kerberoastable service account in Domain Admins', severity: 'critical' },
+    { title: 'No segmentation between corporate IT and OT networks', severity: 'high' },
+    { title: 'Local admin password reused across 140 machines', severity: 'high' },
+    { title: 'SMB signing not required', severity: 'medium' },
+    { title: 'LLMNR/NBT-NS enabled', severity: 'medium' },
+    { title: 'Unsupported Windows Server 2012 R2 hosts', severity: 'medium' },
+    { title: 'Backups on a domain-joined NAS', severity: 'high' },
+    { title: 'Verbose banner on VPN appliance', severity: 'info' },
+  ],
+  retest: 'External RDP was closed, the service account was rebuilt with a 30-character password and removed from Domain Admins, and LAPS was deployed. The IT/OT firewall was in place for the retest with a documented rule set.',
+  outcomes: ['Vendor access now through an MFA VPN with time-boxed accounts', 'IT/OT firewall with a deny-by-default rule set', 'Offline, immutable backup copy and a tested restore'],
+  related: [
+    { href: '/cybersecurity/penetration-testing/network', label: 'Network penetration testing' },
+    { href: '/industries/manufacturing-ot', label: 'Manufacturing and OT security' },
+    { href: '/locations/pune', label: 'Cybersecurity in Pune' },
+    { href: '/cybersecurity/penetration-testing/network/internal', label: 'Internal network pentest' },
+  ],
+}
+
+## Safety first on a plant network
+
+OT systems can misbehave when scanned, so we agreed rules of engagement with the plant head before starting. We did not scan or interact with PLCs and HMIs; we only proved they were reachable from the corporate side. Testing near production lines ran outside shift hours, with an IT contact on call.
+
+## Remediation, in the order that cut risk fastest
+
+1. **Close the door.** RDP was removed from the internet the same day. Vendors now connect through an MFA VPN with accounts that expire after each support window.
+2. **Break the path to domain admin.** Service accounts were reviewed, given long random passwords or converted to group-managed service accounts, and removed from privileged groups.
+3. **Separate IT from OT.** A firewall between the networks allows only the historian replication and a jump host, following the zone-and-conduit idea in IEC 62443.
+4. **Make ransomware recoverable.** Backups were copied to an immutable store outside the domain, and a restore was tested.
+
+```powershell
+# Find Kerberoastable accounts in privileged groups (run by the client's IT team)
+Get-ADUser -Filter {ServicePrincipalName -like "*"} -Properties ServicePrincipalName, MemberOf |
+  Where-Object { $_.MemberOf -match "Domain Admins|Enterprise Admins" }
+```
+
+## Retest result
+
+The external surface showed only the VPN. The original credentials and Kerberoasting path no longer worked, and the plant network could not be reached from a corporate laptop. SMB signing and LLMNR fixes were rolled out by group policy and verified.
+
+## Business outcome
+
+The manufacturer gave its OEM customer the report summary, the retest letter and a 12-month improvement plan. The IT team now has a prioritised list instead of a vague worry.
+
+<Callout title="Illustrative engagement">
+  This case study is anonymised and representative of typical findings. It is not a description of a named client, and details have been changed or combined.
+</Callout>

@@ -1,0 +1,83 @@
+export const meta = {
+  slug: 'bybit-hack-safe-wallet-supply-chain',
+  title: 'Bybit hack analysis: how a wallet supply-chain attack stole about $1.5 billion',
+  highlight: 'Bybit hack analysis',
+  seoTitle: 'Bybit Hack Analysis 2025: Supply-Chain Lessons | Zenforce',
+  description: 'Bybit hack analysis: how a compromised Safe{Wallet} developer laptop and tampered JavaScript led to the theft of about $1.5 billion, and lessons for your team.',
+  keyword: 'Bybit hack analysis',
+  incidentDate: '21 February 2025',
+  published: '2026-12-09',
+  updated: '2026-12-09',
+  summary: 'This Bybit hack analysis explains how attackers stole about $1.5 billion in virtual assets from the Bybit exchange on 21 February 2025 without breaching Bybit’s own systems. Investigators traced the attack to a compromised developer machine at Safe{Wallet}, the multisig wallet provider, and malicious JavaScript served to Bybit’s signers. The FBI attributed the theft to North Korea.',
+  tags: ['Supply chain', 'Crypto', 'Social engineering', 'Cloud'],
+  facts: [
+    { label: 'Victim', value: 'Bybit (crypto exchange)' },
+    { label: 'Loss', value: '≈ $1.5 billion in virtual assets (FBI)' },
+    { label: 'Attribution', value: 'North Korea, “TraderTraitor” (FBI)' },
+    { label: 'Entry point', value: 'Safe{Wallet} developer workstation' },
+  ],
+  timeline: [
+    { date: '4 Feb 2025', event: 'A Safe{Wallet} developer’s macOS workstation is compromised through social engineering, according to Sygnia’s findings as reported by SecurityWeek and Elastic.' },
+    { date: '5–17 Feb 2025', event: 'Using AWS session tokens taken from that workstation, the attackers operate inside Safe{Wallet}’s AWS environment.' },
+    { date: '19 Feb 2025', event: 'JavaScript served from Safe{Wallet}’s AWS S3 bucket is modified to target Bybit’s Ethereum cold wallet (Sygnia, via Bybit).' },
+    { date: '21 Feb 2025', event: 'Bybit’s signers approve what appears to be a routine transfer. The tampered code changes the transaction, and the wallet’s funds move to attacker-controlled addresses. The malicious code is removed about two minutes later.' },
+    { date: '26 Feb 2025', event: 'Bybit publishes preliminary forensics: no compromise of Bybit’s own infrastructure. The FBI issues a public service announcement attributing the theft to North Korea.' },
+  ],
+  lessons: [
+    { title: 'Your vendor’s laptop is part of your attack surface', body: 'Bybit’s own systems were not breached. The weakest link was a developer machine at a supplier whose code ran in Bybit’s signing workflow. Ask critical vendors how they protect build and deploy access, and what you would see if they were compromised.' },
+    { title: 'Session tokens are credentials too', body: 'Reporting on Safe’s investigation describes hijacked AWS session tokens that sidestepped MFA. Short session lifetimes, device-bound sessions and alerts on unusual console or API activity matter as much as MFA at login.' },
+    { title: 'Don’t sign what you can’t verify', body: 'Signers trusted the transaction shown in a web interface. High-value approvals need independent verification of what is actually being signed, ideally on a separate device, with alerts for unusual transaction types.' },
+    { title: 'Integrity-check what you serve', body: 'The attack changed static JavaScript in cloud storage. Restrict who can write to production front-end buckets, log and alert on object changes, and use integrity checks on critical scripts.' },
+  ],
+  sources: [
+    { name: 'Alert I-022625-PSA: North Korea responsible for $1.5 billion Bybit hack', publisher: 'FBI / IC3', href: 'https://www.ic3.gov/PSA/2025/PSA250226', date: '26 Feb 2025' },
+    { name: 'Bybit confirms security integrity amid Safe{Wallet} incident', publisher: 'Bybit', href: 'https://www.bybit.com/en/press/post/bybit-confirms-security-integrity-amid-safe-wallet-incident-no-compromise-in-infrastructure-blt9986889e919da8d2', date: '26 Feb 2025' },
+    { name: 'Safe Ecosystem Foundation statement', publisher: 'Safe Ecosystem Foundation', href: 'https://safefoundation.org/blog/safe-ecosystem-foundation-statement', date: 'Feb 2025' },
+    { name: 'Lazarus hacked Bybit via breached Safe{Wallet} developer machine', publisher: 'BleepingComputer', href: 'https://www.bleepingcomputer.com/news/security/lazarus-hacked-bybit-via-a-breached-safe-wallet-developer-machine/', date: 'Feb 2025' },
+    { name: 'What caused the Bybit Ethereum hack: new details', publisher: 'Decrypt', href: 'https://decrypt.co/309018/what-caused-bybit-ethereum-hack-new-details', date: 'Mar 2025' },
+    { name: 'How social engineering sparked a billion-dollar supply chain cryptocurrency heist', publisher: 'SecurityWeek', href: 'https://www.securityweek.com/how-social-engineering-sparked-a-billion-dollar-supply-chain-cryptocurrency-heist/', date: '2025' },
+    { name: 'Bit ByBit: emulation of the DPRK’s largest cryptocurrency heist', publisher: 'Elastic Security Labs', href: 'https://www.elastic.co/security-labs/bit-bybit', date: '2025' },
+    { name: 'Bybit’s $1.5 billion theft unveiled: Safe{Wallet} front-end code tampered', publisher: 'SlowMist', href: 'https://slowmist.medium.com/bybits-1-5-billion-theft-unveiled-safe-wallet-front-end-code-tampered-84b78f0fa9c2', date: 'Feb 2025' },
+  ],
+  related: [
+    { href: '/cybersecurity/red-teaming', label: 'Red teaming and social engineering' },
+    { href: '/compliance/vendor-risk-assessment', label: 'Vendor risk assessment' },
+    { href: '/cybersecurity/cloud-security-assessment', label: 'Cloud security assessment' },
+    { href: '/industries/fintech', label: 'Cybersecurity for fintech' },
+  ],
+}
+
+## What happened
+
+On 21 February 2025, Bybit’s team approved a transfer from one of its Ethereum cold wallets, a multisig wallet managed through the Safe\{Wallet\} interface. The transaction the signers saw looked routine. The transaction they actually signed was different: it handed control of the wallet to the attackers, who emptied it. The FBI put the loss at approximately $1.5 billion in virtual assets, and some outlets report about $1.4 billion depending on valuation timing.
+
+Within days, forensic firms working for Bybit reported that **Bybit’s own infrastructure showed no sign of compromise**. Instead, the malicious code had been served from Safe\{Wallet\}’s cloud storage.
+
+## How the attack worked
+
+The public reporting describes a supply-chain attack in four stages:
+
+1. **Social engineering a developer.** A Safe\{Wallet\} developer’s Mac was compromised in early February. Reports describe the developer being tricked into running a malicious project.
+2. **Pivot into the cloud.** The attackers used AWS session tokens from that machine to operate inside Safe\{Wallet\}’s AWS environment. Because they reused valid sessions, MFA at login did not stop them.
+3. **Tamper with front-end code.** Two days before the theft, JavaScript served from an S3 bucket was modified. The change was targeted: it activated only for Bybit’s wallet, which helped it stay hidden.
+4. **Swap the transaction at signing time.** When Bybit’s signers used the interface, the code showed them the expected transaction while submitting a malicious one for signature. Afterwards the code was quickly restored to its clean version.
+
+The FBI attributed the theft to North Korea, under the activity name “TraderTraitor”, and warned that the stolen assets were being converted and spread across thousands of addresses on multiple blockchains.
+
+## Why it matters beyond crypto
+
+Take away the blockchain and this is a familiar pattern: **a trusted supplier’s build or hosting pipeline is compromised, and its customers run the attacker’s code.** The same shape appears in compromised software updates, poisoned npm packages and tampered analytics scripts on payment pages.
+
+For an Indian fintech, SaaS company or exchange, the uncomfortable questions are:
+
+- Which vendors can change code or content that runs in our most sensitive workflows?
+- Would we notice if a script served to our admins or customers changed?
+- Do our high-value approvals depend on a single interface we don’t control?
+
+## What we would test
+
+In a red team or supply-chain review we would look at who can write to production front-end storage and CDNs, how long cloud sessions last and whether unusual use is detected, whether critical scripts have integrity checks, and whether high-value approval flows can be spoofed. On the vendor side, we would ask critical suppliers for evidence of developer endpoint security and build-pipeline controls, not just a questionnaire.
+
+<Callout tone="note" title="About this analysis">
+  Field notes summarise public reporting and official statements. They are not based on any Zenforce engagement, and investigations may have published further detail after the sources listed below. We cite every source so you can check the facts yourself.
+</Callout>

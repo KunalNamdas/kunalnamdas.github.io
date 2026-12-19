@@ -1,0 +1,194 @@
+export const meta = {
+  slug: 'api-penetration-testing-checklist',
+  title: 'API penetration testing checklist (OWASP API Security Top 10)',
+  highlight: 'API penetration testing checklist',
+  seoTitle: 'API Penetration Testing Checklist: OWASP Top 10 | Zenforce',
+  description: 'API penetration testing checklist mapped to the OWASP API Security Top 10 (2023): BOLA, auth, mass assignment, rate limits and SSRF, with test steps and fixes.',
+  keyword: 'API penetration testing checklist',
+  category: 'vapt-pentesting',
+  tags: ['API security', 'OWASP', 'Checklist', 'BOLA', 'Penetration testing'],
+  author: 'zenforce-team',
+  published: '2026-12-10',
+  updated: '2026-12-10',
+  summary: 'This API penetration testing checklist follows the OWASP API Security Top 10 (2023) and adds the preparation and reporting steps that make a test useful. Use it to plan an API test, check a vendor’s scope, or run a first pass on your own APIs before an independent test.',
+  faqs: [
+    { question: 'What should an API penetration testing checklist include?', answer: 'At minimum, every risk in the OWASP API Security Top 10: object and function-level authorisation, authentication, property-level authorisation, resource limits, sensitive business flows, SSRF, misconfiguration, inventory and unsafe consumption of third-party APIs, plus preparation and reporting steps.' },
+    { question: 'Why is BOLA the top API risk?', answer: 'Because APIs expose object identifiers directly, and many check only that the caller is logged in, not that they own the object. Changing one ID can return another user’s data. It is common, easy to exploit and often affects every record in the system.' },
+    { question: 'Can automated scanners test APIs properly?', answer: 'Scanners help with misconfiguration, known vulnerabilities and fuzzing. They cannot tell whether user A should see user B’s order, so authorisation testing needs a person with multiple accounts and roles.' },
+    { question: 'What do testers need to start an API pentest?', answer: 'An API specification (OpenAPI, Postman collection or GraphQL schema), a test environment, and at least two accounts in each role, ideally in two tenants. Source access helps but is optional.' },
+    { question: 'How often should APIs be tested?', answer: 'At least annually and whenever authentication, authorisation logic or important endpoints change. Teams that release often add lighter tests for new endpoints and automated authorisation checks in CI.' },
+  ],
+  sources: [
+    { name: 'OWASP API Security Top 10 (2023)', publisher: 'OWASP', href: 'https://owasp.org/API-Security/editions/2023/en/0x11-t10/' },
+    { name: 'OWASP Application Security Verification Standard (ASVS)', publisher: 'OWASP', href: 'https://owasp.org/www-project-application-security-verification-standard/' },
+    { name: 'RFC 8725: JSON Web Token Best Current Practices', publisher: 'IETF', href: 'https://www.rfc-editor.org/rfc/rfc8725' },
+    { name: 'OWASP Cheat Sheet: GraphQL', publisher: 'OWASP', href: 'https://cheatsheetseries.owasp.org/cheatsheets/GraphQL_Cheat_Sheet.html' },
+    { name: 'OWASP Cheat Sheet: Mass Assignment', publisher: 'OWASP', href: 'https://cheatsheetseries.owasp.org/cheatsheets/Mass_Assignment_Cheat_Sheet.html' },
+  ],
+  services: [
+    { href: '/cybersecurity/penetration-testing/api', label: 'API penetration testing' },
+    { href: '/cybersecurity/penetration-testing/web-application', label: 'Web application penetration testing' },
+    { href: '/cybersecurity/penetration-testing/mobile-application', label: 'Mobile app penetration testing' },
+    { href: '/resources/security-checklists', label: 'Downloadable API security checklist' },
+  ],
+}
+
+## How to use this checklist
+
+APIs carry most of the data in modern products, and they are where most serious data exposures start. An API is also easier to attack than a user interface: there are no screens to hide behind, every parameter can be changed and every endpoint can be called directly.
+
+This API penetration testing checklist is organised around the OWASP API Security Top 10 (2023 edition), with preparation and reporting steps added. Each section lists what to check and the fix that usually works. For a printable version, see our [security checklists](/resources/security-checklists).
+
+## Before you start
+
+- **Get the API inventory.** An OpenAPI specification, Postman collection or GraphQL schema, plus any undocumented endpoints seen by proxying the web and mobile apps.
+- **Create test identities.** At least two users per role, and two tenants for multi-tenant products. Authorisation flaws can only be proven across identities.
+- **Agree the environment.** A production-like staging environment with realistic data, plus rate-limit and side-effect rules (no real payments, emails or SMS).
+- **Note the authentication model.** Session cookies, bearer tokens, JWTs, API keys, OAuth flows, mutual TLS.
+- **Map object identifiers.** List every parameter that names an object: user, order, account, document, tenant. These drive the authorisation tests.
+
+## API1: Broken object level authorisation (BOLA)
+
+The most common and damaging API flaw. The API checks that the caller is authenticated, but not that they own the object requested.
+
+- For every endpoint that takes an object ID, replay user A’s request with user B’s object ID, in path, query, body and headers.
+- Test reads, updates, deletes and file downloads separately; teams often protect one and forget the others.
+- Test both sequential IDs and UUIDs. Unguessable IDs reduce discovery, but they are not authorisation: IDs leak through logs, URLs and other endpoints.
+- Check nested objects, such as `/accounts/123/statements/456`, where the parent is checked but the child is not.
+
+**Fix.** Enforce ownership in one place, ideally in the data-access layer, so every query is scoped to the caller. Add automated tests that call each endpoint as the wrong user. Our [BOLA case study](/case-studies/fintech-lending-api-bola) shows an illustrative example.
+
+```http
+GET /api/v2/loans/88213/documents HTTP/1.1
+Host: api.example.test
+Authorization: Bearer <token for borrower A>
+
+HTTP/1.1 200 OK            <- should be 403 or 404: loan 88213 belongs to borrower B
+```
+
+## API2: Broken authentication
+
+- Test login, registration, password reset and OTP flows for brute force, enumeration and missing rate limits.
+- Check token handling: expiry, revocation on logout and password change, and storage on mobile clients.
+- For JWTs, test signature verification, the `none` algorithm, algorithm confusion, weak secrets, and whether claims such as role or tenant are trusted without server-side checks. RFC 8725 lists current best practice.
+- Check OAuth flows for redirect URI validation, state parameter use and token leakage.
+- Confirm API keys are not embedded in mobile apps or front-end code with broad permissions.
+
+**Fix.** Use a proven identity provider or library, short-lived tokens, strict signature verification with a fixed algorithm, rate limits on every authentication step and server-side session revocation.
+
+## API3: Broken object property level authorisation
+
+This combines what used to be called excessive data exposure and mass assignment.
+
+- **Excessive data exposure:** inspect responses for fields the user should not see, such as other users’ emails, internal flags, hashed passwords or KYC data, even if the interface hides them.
+- **Mass assignment:** add properties to create and update requests, such as `"role":"admin"`, `"isVerified":true`, `"balance":100000` or `"tenantId":"other"`, and see whether they are accepted.
+
+**Fix.** Return explicit response models rather than whole database objects. Accept only an allowlist of writable fields per role.
+
+## API4: Unrestricted resource consumption
+
+- Test rate limits per user, per IP and per token on expensive endpoints: search, export, file upload, report generation and anything that sends SMS or email.
+- Send very large payloads, huge page sizes, deeply nested JSON and, for GraphQL, deep or batched queries.
+- Check whether costs can be run up, for example through repeated OTP requests that each send a paid SMS.
+
+**Fix.** Set limits on request rate, payload size, page size, query depth and execution time. Add per-user quotas on paid actions and alerting on spikes.
+
+## API5: Broken function level authorisation
+
+- Call administrative and privileged endpoints as a normal user: guess paths such as `/admin`, change HTTP methods (GET to DELETE or PUT) and try internal endpoints found in the mobile app or JavaScript.
+- Test role boundaries in both directions: can a support agent perform admin actions, and can a customer perform agent actions?
+
+**Fix.** Deny by default. Check the caller’s role on every function, server-side, using a central authorisation policy rather than per-endpoint code.
+
+## API6: Unrestricted access to sensitive business flows
+
+Some flows are dangerous not because of a bug but because they can be automated at scale: buying limited stock, creating accounts, posting reviews, claiming referral rewards or booking slots.
+
+- Identify the flows where automation would harm the business.
+- Test whether they can be scripted without friction: no rate limiting, device checks or anomaly detection.
+- Test logic abuse: negative quantities, coupon reuse, race conditions on balances and refunds.
+
+**Fix.** Add business-level limits, step-up checks for high-value actions, idempotency keys and server-side recalculation of prices and totals.
+
+## API7: Server-side request forgery (SSRF)
+
+- Find every parameter that makes the server fetch a URL: webhooks, image or file imports, link previews, PDF generators and integrations.
+- Try internal addresses, cloud metadata endpoints, alternative IP encodings, redirects and DNS rebinding.
+- In cloud environments, check whether instance metadata can be reached and whether IMDSv2 or equivalent protections are enforced.
+
+**Fix.** Allowlist destinations, resolve and validate addresses server-side, block internal ranges and metadata endpoints, disable redirects where possible and run fetchers in an isolated network.
+
+## API8: Security misconfiguration
+
+- Check CORS for reflected origins with credentials.
+- Look for verbose errors, stack traces and debug endpoints.
+- Confirm TLS everywhere, sensible security headers and disabled unused HTTP methods.
+- For GraphQL, check whether introspection, field suggestions and batching are exposed in production.
+- Review cloud gateways and storage linked to the API for public access.
+
+**Fix.** A hardened, repeatable configuration in code, with production defaults that disable debug features and introspection.
+
+## API9: Improper inventory management
+
+- Compare the documented API with what is actually deployed: old versions (`/v1`), beta endpoints, staging hosts reachable from the internet and forgotten partner APIs.
+- Test whether old versions lack fixes applied to new ones.
+
+**Fix.** Keep a living API inventory, retire old versions on a schedule and apply the same gateway and authentication to every exposed version and environment.
+
+## API10: Unsafe consumption of APIs
+
+Your API probably trusts data from third-party APIs, such as payment gateways, KYC providers and shipping partners.
+
+- Check whether webhook and callback data is verified with signatures before being trusted.
+- Test whether responses from third parties are validated, or passed straight into queries, pages or decisions.
+- Check timeouts and failure handling, so a slow partner cannot hang your service.
+
+**Fix.** Verify signatures on every callback, confirm critical states such as payment success with a server-to-server call, validate third-party data like user input and set strict timeouts.
+
+<Callout tone="fix" title="Make authorisation testable">
+The single most effective improvement we see is an automated test that calls every endpoint as the wrong user and the wrong role, and fails the build if anything returns data. It catches BOLA and function-level flaws before they reach production.
+</Callout>
+
+## Extra checks for GraphQL APIs
+
+GraphQL changes the shape of an API test, because a single endpoint can expose the whole data model. In addition to the checks above:
+
+- **Introspection and suggestions.** In production, introspection and field suggestions should usually be disabled, or at least limited to authenticated internal users. Even without introspection, testers can often rebuild the schema from client code and error messages.
+- **Authorisation per resolver.** Access control must be enforced on every field and nested object, not only on the top-level query. A query for your own profile can sometimes reach other users through nested relationships such as `organisation → members → email`.
+- **Query depth and complexity.** Deeply nested or very wide queries can exhaust the server. Set depth, complexity and execution-time limits.
+- **Batching and aliases.** Aliases and batched operations let one request carry hundreds of login attempts or OTP guesses, bypassing rate limits that count requests rather than operations.
+- **Mutations.** Every mutation needs the same function-level and property-level checks as a REST write endpoint, including protection against mass assignment of fields such as role or tenant.
+
+The OWASP GraphQL Cheat Sheet lists further controls. The core principle is the same as for REST: never rely on the client to ask only for what it should see.
+
+## Beyond the Top 10
+
+A thorough API test also covers:
+
+- **Injection:** SQL, NoSQL, command and template injection in parameters and headers.
+- **File handling:** upload type checks, path traversal and malware scanning.
+- **Logging and monitoring:** whether attacks during the test were detected.
+- **Mobile-specific APIs:** endpoints only the mobile app calls are often the least protected. See [mobile app penetration testing](/cybersecurity/penetration-testing/mobile-application).
+
+## What a good API test report includes
+
+- The exact requests and responses that prove each finding, with tokens redacted.
+- Which identities were used, so engineers can reproduce cross-user issues.
+- Impact in business terms: whose data, how many records, which actions.
+- A specific fix for your framework, and where possible a test to prevent regressions.
+- A retest showing each fix was verified.
+
+## Quick API penetration testing checklist
+
+- Inventory, specification and undocumented endpoints collected.
+- Two identities per role and two tenants created.
+- Every object ID tested across users (BOLA).
+- Authentication, tokens and reset flows tested.
+- Responses checked for excess data; writes checked for mass assignment.
+- Rate, size and cost limits tested.
+- Admin functions called as normal users.
+- Sensitive business flows tested for automation and logic abuse.
+- Every URL-fetching feature tested for SSRF.
+- Configuration, old versions and third-party data handling reviewed.
+
+If you want an independent test against this checklist, our [API penetration testing](/cybersecurity/penetration-testing/api) service covers every item, with a retest included.

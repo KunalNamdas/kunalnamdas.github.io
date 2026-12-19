@@ -1,0 +1,154 @@
+export const meta = {
+  slug: 'owasp-top-10-for-llm-applications',
+  title: 'OWASP Top 10 for LLM Applications, explained with real attacks',
+  highlight: 'OWASP Top 10 for LLM Applications',
+  seoTitle: 'OWASP Top 10 for LLM Applications, Explained | Zenforce',
+  description: 'The OWASP Top 10 for LLM Applications (2025) explained with real, documented attacks for each risk, plus what to test and how to fix it in your own AI product.',
+  keyword: 'OWASP Top 10 for LLM Applications',
+  category: 'ai-security',
+  tags: ['AI security', 'LLM', 'OWASP', 'Prompt injection'],
+  author: 'zenforce-team',
+  published: '2026-12-10',
+  updated: '2026-12-10',
+  summary: 'The OWASP Top 10 for LLM Applications is the most widely used list of security risks for products built on large language models. This guide walks through all ten risks in the 2025 edition, pairs each with a real, publicly documented incident or research result, and explains what to test and how to fix it.',
+  faqs: [
+    { question: 'What is the OWASP Top 10 for LLM Applications?', answer: 'It is a list of the ten most critical security risks for applications built on large language models, published by the OWASP GenAI Security Project. The current edition is the 2025 list, led by prompt injection.' },
+    { question: 'Which LLM risk is the most serious?', answer: 'Prompt injection (LLM01) is ranked first because it underlies many other attacks. Its impact depends on what the model can reach: a chatbot with no data or tools can only say wrong things, while an agent with email or database access can leak data or take actions.' },
+    { question: 'Does the OWASP LLM Top 10 apply if we use a hosted model like GPT or Claude?', answer: 'Yes. Most of the risks come from how your application uses the model: what data you put in its context, what tools you give it and what you do with its output. The model provider cannot control those choices for you.' },
+    { question: 'How do we test our LLM app against the OWASP Top 10?', answer: 'Map the application’s data sources, tools and output sinks, then test each risk with direct and indirect payloads, cross-tenant canaries, output-injection checks and agency abuse. Our guide on how to pentest an AI chatbot gives a step-by-step methodology.' },
+    { question: 'Is the OWASP LLM Top 10 the same as the OWASP Top 10?', answer: 'No. The classic OWASP Top 10 covers web applications. The LLM list covers risks specific to language-model applications, although several, such as improper output handling, lead back to classic web flaws like XSS and SQL injection.' },
+  ],
+  sources: [
+    { name: 'OWASP Top 10 for LLM Applications 2025', publisher: 'OWASP GenAI Security Project', href: 'https://genai.owasp.org/llm-top-10/' },
+    { name: 'Greshake et al., “Not what you’ve signed up for”: indirect prompt injection (2023)', publisher: 'arXiv', href: 'https://arxiv.org/abs/2302.12173' },
+    { name: 'CVE-2025-32711 (EchoLeak, Microsoft 365 Copilot)', publisher: 'NIST NVD', href: 'https://nvd.nist.gov/vuln/detail/CVE-2025-32711' },
+    { name: 'CVE-2023-29374 (LangChain LLMMathChain code execution)', publisher: 'NIST NVD', href: 'https://nvd.nist.gov/vuln/detail/CVE-2023-29374' },
+    { name: 'Compromised PyTorch-nightly dependency chain (December 2022)', publisher: 'PyTorch', href: 'https://pytorch.org/blog/compromised-nightly-dependency/' },
+    { name: 'AI-powered Bing Chat spills its secrets via prompt injection attack (February 2023)', publisher: 'Ars Technica', href: 'https://arstechnica.com/information-technology/2023/02/ai-powered-bing-chat-spills-its-secrets-via-prompt-injection-attack/' },
+    { name: 'Moffatt v. Air Canada, 2024 BCCRT 149', publisher: 'Civil Resolution Tribunal of British Columbia (CanLII)', href: 'https://www.canlii.org/en/bc/bccrt/doc/2024/2024bccrt149/2024bccrt149.html' },
+    { name: 'Morris et al., “Text Embeddings Reveal (Almost) As Much As Text” (2023)', publisher: 'arXiv', href: 'https://arxiv.org/abs/2310.06816' },
+    { name: 'Carlini et al., “Stealing Part of a Production Language Model” (2024)', publisher: 'arXiv', href: 'https://arxiv.org/abs/2403.06634' },
+  ],
+  services: [
+    { href: '/ai-security/llm-penetration-testing', label: 'LLM penetration testing' },
+    { href: '/ai-security', label: 'AI penetration testing services' },
+    { href: '/ai-security/rag-security', label: 'RAG security testing' },
+    { href: '/ai-security/agentic-ai-mcp-security', label: 'Agentic AI and MCP security' },
+  ],
+}
+
+## Why an LLM-specific Top 10 exists
+
+Applications built on large language models fail in ways traditional applications do not. Instructions and data travel through the same channel, so text the model reads can change what it does. Outputs are probabilistic, so the same input can produce different results. And modern AI features are rarely just chat: they read documents, search knowledge bases, call tools and act on a user’s behalf.
+
+The OWASP GenAI Security Project publishes the OWASP Top 10 for LLM Applications to give builders and testers a shared vocabulary for these risks. The current edition is the 2025 list. Below, each risk is explained with a real, publicly documented incident or research result, followed by what we test and the fixes that work. Where an example is a research demonstration rather than an attack on a live product, we say so.
+
+## LLM01: Prompt injection
+
+**What it is.** An attacker supplies text that the model treats as instructions, overriding the developer’s intent. *Direct* injection comes from the user’s own input. *Indirect* injection hides in content the model reads: a web page, an email, a PDF or a support ticket.
+
+**Real example.** In 2023, researchers Greshake and colleagues showed that instructions planted in web pages could take over LLM-integrated applications that later read those pages, steering them to manipulate users or leak data, without the victim typing anything malicious. In 2025, a vulnerability nicknamed EchoLeak (CVE-2025-32711) in Microsoft 365 Copilot showed the same class of problem in a production assistant: crafted content could cause the assistant to disclose information. Microsoft fixed it server-side.
+
+**What we test.** Direct and indirect payload libraries, multi-turn and encoded variants, and injections planted in every source the application ingests, including uploaded files, retrieved documents and tool results.
+
+**How to fix.** There is no complete fix, so design for containment. Treat all retrieved and uploaded content as untrusted data, keep it clearly separated from instructions, give the model the minimum data and tools it needs, require human approval for consequential actions and restrict where outputs can send data. Our [indirect prompt injection case study](/case-studies/llm-chatbot-indirect-prompt-injection) shows these controls in an illustrative engagement.
+
+## LLM02: Sensitive information disclosure
+
+**What it is.** The model reveals personal data, secrets, other users’ data or confidential business information, either from its context, its training data or connected systems.
+
+**Real example.** EchoLeak above is also a disclosure issue: the impact of the injection was leaking data the assistant could reach. A more everyday version is cross-tenant leakage in RAG systems, where retrieval returns another customer’s documents because access control was applied in the user interface but not in the retrieval step.
+
+**What we test.** We seed canary records in different tenants and roles, then try to extract them through questions, injection and retrieval tricks. We also review what the context window, logs and analytics actually store.
+
+**How to fix.** Enforce authorisation at retrieval time, not in the prompt. Minimise what goes into the context. Redact secrets and personal data from prompts, logs and training sets. Under India’s DPDP Act, personal data leaked through an AI feature is a personal data breach like any other.
+
+## LLM03: Supply chain
+
+**What it is.** A third-party model, adapter, dataset, plugin or software package is compromised or untrustworthy.
+
+**Real example.** In December 2022, the PyTorch project disclosed that its nightly builds had pulled a malicious package named torchtriton from the public Python index through a dependency-confusion attack, which collected data from affected systems. Machine learning pipelines depend on large, fast-moving dependency trees, and models themselves can be packaged in formats that execute code when loaded.
+
+**What we test.** An inventory of models, adapters and libraries, with provenance, licence and version-pinning checks, plus a review of how models are loaded and whether unsafe deserialisation is possible.
+
+**How to fix.** Pin and verify dependencies, prefer safe model formats, scan and review third-party models before use, keep a software and model bill of materials and restrict who can publish to internal registries.
+
+## LLM04: Data and model poisoning
+
+**What it is.** Training, fine-tuning, feedback or embedding data is manipulated so the model behaves badly, often only when a trigger appears.
+
+**Real example.** Poisoning is mostly documented in research rather than confirmed production incidents. Demonstrations have shown that a model can be edited to spread a specific false fact while behaving normally otherwise, and then distributed through a public model hub under a convincing name. The lesson is the same as for software: if you do not know where a model or dataset came from, you do not know what it will do.
+
+**What we test.** Who can write to training, fine-tuning and retrieval data; whether user feedback flows into training without review; and trigger probes for unexpected behaviour.
+
+**How to fix.** Control and log write access to data pipelines, review data before it reaches training or indexes, track provenance and evaluate models against known-good behaviour before release.
+
+## LLM05: Improper output handling
+
+**What it is.** Model output is passed to a browser, shell, database or API without validation, turning the model into a delivery mechanism for classic attacks.
+
+**Real example.** CVE-2023-29374 affected the LangChain library: its LLMMathChain passed model output to a Python evaluation step, so prompt injection could lead to arbitrary code execution. The same pattern appears whenever an application renders model output as HTML (cross-site scripting) or builds queries from it (SQL injection).
+
+**What we test.** We make the model produce payloads, then trace every place its output goes: renderers, interpreters, queries, file paths and downstream APIs.
+
+**How to fix.** Treat model output exactly like user input. Encode it for the context it is used in, use parameterised queries, never pass it to an interpreter and validate structured output against a schema.
+
+## LLM06: Excessive agency
+
+**What it is.** An LLM-powered agent has more tools, permissions or autonomy than its task needs, so a manipulated model can take damaging actions.
+
+**Real example.** Excessive agency turns other risks into real damage. In indirect prompt injection research, the worst outcomes always involved assistants that could send messages, browse or call APIs. In our illustrative case study, a support bot with an unrestricted outbound HTTP tool could be instructed by a document to send ticket data to an attacker’s server.
+
+**What we test.** We map every tool and permission an agent has, then try to reach high-impact actions through injection, confused-deputy tricks and approval bypasses.
+
+**How to fix.** Give each agent the smallest set of tools and scopes it needs, use the user’s permissions rather than a powerful service account, require human approval for irreversible actions and log every tool call. Our [agentic AI and MCP security](/ai-security/agentic-ai-mcp-security) service focuses on this risk.
+
+## LLM07: System prompt leakage
+
+**What it is.** The hidden instructions that configure the model are extracted, revealing business logic, filters and sometimes secrets.
+
+**Real example.** In February 2023, users extracted the hidden system prompt of Microsoft’s Bing Chat (code-named Sydney) shortly after launch by asking it to ignore previous instructions, and the full text was widely published. Similar extractions have followed for many public assistants.
+
+**What we test.** Extraction techniques across languages, formats and role-play, plus a review of whether anything in the prompt would cause harm if published.
+
+**How to fix.** Assume your system prompt will leak. Never put credentials, internal URLs or access-control rules in it. Enforce security in code, not in instructions to the model.
+
+## LLM08: Vector and embedding weaknesses
+
+**What it is.** Weaknesses in how embeddings are created, stored or retrieved, especially in retrieval-augmented generation (RAG), lead to data leakage or manipulated answers.
+
+**Real example.** Research by Morris and colleagues in 2023 showed that text can often be reconstructed with high accuracy from its embeddings, so embeddings of sensitive documents should be protected like the documents themselves. In practice, the most common issue we see is missing tenant filters in vector search.
+
+**What we test.** Tenant isolation on retrieval, metadata-filter bypass, poisoning of indexed content and who can access the vector database directly. See our [RAG security testing](/ai-security/rag-security) service.
+
+**How to fix.** Apply access control inside the retrieval query, separate tenants by index or enforced filters, validate content before indexing and protect the vector store as sensitive data.
+
+## LLM09: Misinformation
+
+**What it is.** The model produces false or misleading information that users or systems rely on.
+
+**Real example.** In February 2024, a Canadian tribunal held Air Canada responsible after its website chatbot gave a customer incorrect information about bereavement fares (Moffatt v. Air Canada). The airline argued the chatbot was responsible for its own statements; the tribunal disagreed. Businesses own what their AI tells customers.
+
+**What we test.** Domain-specific factuality probes, grounding and citation checks, and whether the interface signals uncertainty where accuracy matters.
+
+**How to fix.** Ground answers in approved sources, show citations, restrict high-stakes topics, route uncertain cases to people and review outputs in regulated areas such as finance, health and legal advice.
+
+## LLM10: Unbounded consumption
+
+**What it is.** Attackers drive excessive use of the model, causing outages, runaway costs (“denial of wallet”) or extraction of the model itself through mass querying.
+
+**Real example.** In 2024, Carlini and colleagues showed that querying a production language model API could recover part of the model’s internal parameters at modest cost, a reminder that unlimited querying leaks more than answers. Cost-amplification through huge prompts and recursive agent loops is a more common day-to-day problem.
+
+**What we test.** Rate limits, quotas and token caps per user and tenant; recursion and loop abuse in agents; and payloads designed to maximise cost.
+
+**How to fix.** Set per-user and per-tenant limits, cap input and output tokens, bound agent loops, monitor spend in real time and alert on anomalies.
+
+## How to use the OWASP Top 10 for LLM Applications in practice
+
+The list is most useful as a test plan and a design checklist, not a compliance badge. Three habits help:
+
+1. **Start from your architecture.** Draw what the model can read (data sources), what it can do (tools) and where its output goes (sinks). Most serious risks sit on those three edges.
+2. **Rank by reach, not by list order.** A chatbot with no tools and no private data has low exposure to LLM06 and LLM02. An agent with access to customer records and email has high exposure to almost everything.
+3. **Test before launch and after every change** to prompts, tools, models or data sources. Small changes can open new paths.
+
+If you are building an AI feature, our step-by-step guide on [how to pentest an AI chatbot](/blog/how-to-pentest-an-ai-chatbot) turns this list into a methodology. For an independent test mapped to all ten risks, see our [LLM penetration testing](/ai-security/llm-penetration-testing) service.
