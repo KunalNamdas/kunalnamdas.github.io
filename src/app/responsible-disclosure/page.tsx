@@ -19,7 +19,7 @@ const sections: LegalSection[] = [
     body: (
       <p>
         I test other people’s systems for a living, so I expect mine to be tested too. This policy explains how to report a vulnerability in this website,
-        and what you can expect from me in return. Our machine-readable contact file is at{' '}
+        and what you can expect from me in return. My machine-readable contact file is at{' '}
         <a href="/.well-known/security.txt">/.well-known/security.txt</a>.
       </p>
     ),

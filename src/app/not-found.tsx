@@ -35,7 +35,7 @@ export default function NotFound() {
             </span>
           </h1>
           <p className="mt-6 max-w-md text-lg text-text-1">
-            Either this page moved, or someone typed a path we don’t serve. No vulnerability here, we checked. Search below or jump to a popular page.
+            Either this page moved, or someone typed a path I don’t serve. No vulnerability here, I checked. Search below or jump to a popular page.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Button href="/" arrow>

@@ -55,7 +55,7 @@ export default function Page() {
         eyebrow="Resources"
         title="Free cybersecurity resources for teams that ship"
         highlight="cybersecurity resources"
-        intro="Practical cybersecurity resources from our testing work: a full sample VAPT report, printable security checklists, illustrative case studies with attack chains, breach analyses of real incidents, a plain-English glossary and two free tools to estimate effort and find the frameworks that apply to you."
+        intro="Practical security resources from my testing work: a full sample security report, printable checklists led by AI and LLM security, illustrative case studies with attack chains, breach analyses of real incidents and a plain-English glossary."
         facts={[
           { label: 'Sample report', value: 'Web + PDF' },
           { label: 'Checklists', value: String(checklists.length) },

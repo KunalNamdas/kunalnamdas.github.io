@@ -36,7 +36,7 @@ export default async function Page() {
         eyebrow="Field notes · breach analyses"
         title="Breach analysis field notes from real attacks"
         highlight="Breach analysis"
-        intro="Our breach analysis field notes take major public incidents apart: how the attackers got in, which controls were missing, and what the same pattern would look like in your environment. Every note has a timeline, cited sources and practical lessons, written for engineering and security leaders."
+        intro="My breach analysis field notes take major public incidents apart: how the attackers got in, which controls were missing, and what the same pattern would look like in your environment. Every note has a timeline, cited sources and practical lessons, written for engineering and security leaders."
         facts={[
           { label: 'Analyses', value: String(notes.length) },
           { label: 'Sources', value: 'Cited & dated' },
@@ -85,7 +85,7 @@ export default async function Page() {
         </ul>
       </Band>
       <FaqSection faqs={faqs} title="Field notes FAQs" />
-      <FinalCta title="Could this pattern hit" highlight="you" suffix="?" description="We test for the same attack paths in your environment and give you a prioritised fix list. Scoped plan and fixed quote, usually within 24 hours." />
+      <FinalCta title="Could this pattern hit" highlight="you" suffix="?" description="I test for the same attack paths in your environment and give you a prioritised fix list. Scoped plan and fixed quote, usually within 24 hours." />
       <JsonLd data={{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Breach analysis field notes', url: absoluteUrl(path), hasPart: notes.map((n) => ({ '@type': 'Article', headline: n.title, url: absoluteUrl(`${path}/${n.slug}`) })) }} />
     </>
   )

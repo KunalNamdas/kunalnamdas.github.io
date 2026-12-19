@@ -16,7 +16,7 @@ import { absoluteUrl } from '@/lib/utils'
 
 export const metadata: Metadata = withFeed(pageMetadata({
   title: 'Cybersecurity Blog: VAPT, AI & Compliance Guides',
-  description: 'Cybersecurity blog from a Pune testing team: VAPT and pentest guides, LLM security, ISO 27001, SOC 2, DPDP and PCI DSS explained with sources you can check.',
+  description: 'Offensive security blog by Kunal Namdas: AI and LLM security, prompt injection, red teaming and penetration testing guides, with sources you can check.',
   path: '/blog',
   ogImage: '/og/blog.png',
 }))
@@ -42,7 +42,7 @@ export default async function Page() {
         eyebrow="Blog"
         title="Cybersecurity blog from people who test for a living"
         highlight="test for a living"
-        intro="Our cybersecurity blog is written by the team that runs VAPT engagements and audit-readiness projects. Expect clear explanations of testing, AI security and Indian compliance, with sources you can check and no invented statistics."
+        intro="Notes from my offensive security work: AI and LLM security, red teaming and penetration testing, explained clearly, with sources you can check and no invented statistics."
       >
         <CategoryNav />
       </BlogHeader>

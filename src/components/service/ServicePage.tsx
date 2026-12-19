@@ -256,16 +256,16 @@ export function ServicePage({ s }: { s: ServiceContent }) {
               eyebrow="Attack scenarios"
               description="Realistic chains I run against systems like yours. Fictional targets, real techniques: each one starts small and ends in business impact."
             >
-              Three attacks I would <span className="text-gradient-red">try first</span>
+              {['One attack', 'Two attacks', 'Three attacks', 'Four attacks'][s.scenarios.length - 1] ?? 'Attacks'} I would <span className="text-gradient-red">try first</span>
             </H2>
             <Stagger className="mt-12 grid gap-4 lg:grid-cols-3">
               {s.scenarios.map((sc, i) => (
                 <StaggerItem key={sc.title} className="h-full">
                   <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-bg-1">
-                    <div className="flex items-center gap-2 border-b border-line px-5 py-2.5 font-mono text-[0.65rem] text-text-2">
-                      <span className="h-2 w-2 rounded-full bg-red-500" />
-                      scenario-{String(i + 1).padStart(2, '0')}
-                      <span className="ml-auto flex gap-1">
+                    <div className="flex flex-wrap items-center gap-2 border-b border-line px-5 py-2.5 font-mono text-[0.65rem] text-text-2">
+                      <span className="h-2 w-2 shrink-0 rounded-full bg-red-500" />
+                      <span className="whitespace-nowrap">scenario-{String(i + 1).padStart(2, '0')}</span>
+                      <span className="ml-auto flex flex-wrap justify-end gap-1">
                         {sc.ids.map((id) => (
                           <span key={id} className="rounded border border-red-500/40 px-1.5 py-0.5 text-red-400">
                             {id}

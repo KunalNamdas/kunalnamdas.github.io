@@ -2,6 +2,57 @@
 
 Phase plan: [KUNAL-WEB-PLAN.md](KUNAL-WEB-PLAN.md) · Facts to confirm: [FACTS.md](FACTS.md)
 
+## Phase 4: Offensive services and methodology (2026-12-19)
+
+Branch `phase-4/offensive-services`. All 14 offensive service pages and
+`/methodology` are now first person, unconfirmed company claims are gone, red
+teaming covers AD, Kerberos, cloud and AI systems, and the methodology page has
+a 10-step red team lifecycle and a tools table. Nothing is deployed.
+
+### Pages
+
+| URL | What changed |
+| --- | --- |
+| `/cybersecurity` | Now "Offensive security services": AI security and red teaming first, vCISO removed, "from Pune" and compliance-readiness claims removed |
+| `/cybersecurity/red-teaming` | New groups: Active Directory & Kerberos, Cloud & identity, AI systems as a target; 3 scenarios (phish to Domain Admin, AD CS certificate abuse, cloud via the copilot); new SEO title and description |
+| `/cybersecurity/penetration-testing/web-application`, `/api`, `/cloud`, `/mobile-application`, `/network/internal`, `/network/external` | 3 attack scenarios each, with OWASP Top 10, OWASP API Top 10 (2023), MASVS or MITRE ATT&CK IDs |
+| `/cybersecurity/vapt` | "Pune team" and international client list removed; honest answer that I am not CERT-In empanelled |
+| `/cybersecurity/penetration-testing`, `/network`, `/vulnerability-assessment`, `/cloud-security-assessment`, `/secure-code-review` | First person; "testers", "dedicated team" and on-site Pune claims removed |
+| `/methodology` | 10-step red team lifecycle (Prepare → Attack → Learn, ATT&CK tactic IDs), tools table, new title and description |
+
+### Removed claims (not in FACTS.md)
+
+- "Pune team", "on-site in Pune / Hinjewadi / Chakan", "my Pune base"
+- "clients in India, the UAE, the US, the UK, Australia and Singapore"
+- Virtual CISO service, "dedicated team", "readiness and implementation support"
+- Blog intro "written by the team that runs VAPT engagements"; resources intro "two free tools"
+- Industry tags on all service pages
+
+### New files
+
+| File | What it does |
+| --- | --- |
+| `src/components/sections/RedTeamLifecycle.tsx` | 10-step red team timeline, centre spine on desktop, left spine on mobile, phase colours, ATT&CK tactic tags |
+
+### Changed files
+
+- `src/data/services/*.ts` (14 offensive files): first person, claims removed, scenarios added, industries removed
+- `src/app/methodology/page.tsx`: lifecycle, tools table, first person
+- `src/components/service/ServicePage.tsx`: scenario heading counts scenarios; header wraps on mobile
+- `src/lib/lead-options.ts`: "Red teaming" added; "Virtual CISO" and "Compliance readiness" removed
+- `src/content/case-studies/*.mdx`, `src/data/link-index.ts`: Pune wording removed from titles and descriptions
+- `src/components/three/GlobeSvg.tsx`, `src/components/service/NetworkCompare.tsx`, `src/components/landing/blocks.tsx`
+- `src/app/blog/page.tsx`, `resources/page.tsx`, `resources/field-notes/*`, `case-studies/*`, `responsible-disclosure/page.tsx`, `not-found.tsx`: first person
+
+### Checks
+
+- `npm run build` passes, `tsc` clean, lint 0 errors, 0 broken internal links.
+- Desktop and mobile (375): no horizontal overflow on red teaming and methodology.
+
+### Left for Phase 5
+
+- Case study URL `/case-studies/pune-manufacturing-network-domain-admin` still has "pune" in the slug (and so in the HTML sitemap label). Renaming it needs a redirect plan, so it moves with the case-study rework.
+
 ## Phase 3: AI & LLM security pages (2026-12-19)
 
 Branch `phase-3/ai-security`. The AI security hub and its four service pages are

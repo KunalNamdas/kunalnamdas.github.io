@@ -60,7 +60,7 @@ export const cases = {
   }),
   puneOt: illustrative({
     slug: 'pune-manufacturing-network-domain-admin',
-    title: 'Exposed RDP to domain admin at a Pune manufacturer',
+    title: 'Exposed RDP to domain admin at a manufacturer',
     industry: 'Manufacturing',
     summary: 'An internet-facing RDP host with a reused password opened a flat network; Kerberoasting delivered domain admin within a day.',
     result: 'Remote access behind MFA VPN, IT/OT segmentation and tiered admin accounts.',

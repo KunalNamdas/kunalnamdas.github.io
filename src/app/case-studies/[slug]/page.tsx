@@ -122,7 +122,7 @@ export default async function Page({ params }: Props) {
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <div className="lg:sticky lg:top-[calc(var(--header-h)+2rem)]">
-              <H2 id="chain" eyebrow="Attack narrative" description="Each step is what we did, in order, and what it proved.">
+              <H2 id="chain" eyebrow="Attack narrative" description="Each step is what the tester did, in order, and what it proved.">
                 {meta.chainTitle}
               </H2>
             </div>
@@ -134,7 +134,7 @@ export default async function Page({ params }: Props) {
       </Band>
 
       <Band id="findings">
-        <H2 id="findings" eyebrow="Findings" description="Severity uses CVSS v4.0 adjusted for business impact, the same rating model as our reports.">
+        <H2 id="findings" eyebrow="Findings" description="Severity uses CVSS v4.0 adjusted for business impact, the same rating model as my reports.">
           Findings by severity
         </H2>
         <div className="mt-10 grid gap-8 lg:grid-cols-12">

@@ -251,7 +251,7 @@ export function ControlMap({ id, title, intro, rows, note, refLabel = 'Control' 
                 What it asks for
               </th>
               <th scope="col" className="px-5 py-4 font-medium">
-                How our testing evidences it
+                How my testing evidences it
               </th>
             </tr>
           </thead>
@@ -470,7 +470,7 @@ export function RelatedRail({
                     </li>
                   ))}
                 </ul>
-                <p className="mt-3 text-xs text-text-2">Regulations change. We checked these references in December 2026; always confirm current obligations with the regulator or your legal adviser.</p>
+                <p className="mt-3 text-xs text-text-2">Regulations change. I checked these references in December 2026; always confirm current obligations with the regulator or your legal adviser.</p>
               </div>
             )}
           </div>

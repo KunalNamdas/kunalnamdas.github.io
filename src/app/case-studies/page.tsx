@@ -68,7 +68,7 @@ export default async function Page() {
         </div>
       </Band>
       <div className="border-t border-line py-12">
-        <IssuerNote>Every case study here is an illustrative engagement: anonymised and representative of typical findings. We do not name clients, show logos or quote testimonials without written permission.</IssuerNote>
+        <IssuerNote>Every case study here is an illustrative engagement: anonymised and representative of typical findings. I do not name clients, show logos or quote testimonials without written permission.</IssuerNote>
       </div>
       <FaqSection faqs={faqs} title="Case study FAQs" />
       <FinalCta title="Want to know your own" highlight="attack chain" suffix="?" description="Tell us what you’re building. You’ll get a scoped plan and a fixed quote, usually within 24 hours." />

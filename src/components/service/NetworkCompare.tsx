@@ -5,7 +5,7 @@ const rows: [string, string, string][] = [
   ['Question answered', 'Can an outsider get in?', 'If someone gets in, how far can they go?'],
   ['Typical targets', 'VPN gateways, firewalls, mail, RDP, exposed admin panels, DNS', 'Active Directory, file shares, databases, OT/SCADA bridges, backups'],
   ['Common findings', 'Unpatched edge devices, exposed services, weak VPN auth, leaked credentials', 'Credential reuse, Kerberoastable accounts, flat VLANs, missing SMB signing'],
-  ['Delivery', 'Fully remote', 'Remote via a hardened test VM, or on-site in Pune'],
+  ['Delivery', 'Fully remote', 'Remote via a hardened test VM, or on-site on request'],
   ['Typical duration', '3–5 testing days for a modest perimeter', '5–10 testing days depending on segments and sites'],
 ]
 

@@ -53,7 +53,7 @@ export function GlobeSvg({ className }: { className?: string }) {
   })
 
   return (
-    <div className={cn('relative', className)} role="img" aria-label="Globe with attack paths from around the world blocked by a shield around Pune, India">
+    <div className={cn('relative', className)} role="img" aria-label="Globe with attack paths from around the world blocked by a shield around India">
     {/* Static base: painted once */}
     <svg viewBox="0 0 500 500" className="absolute inset-0 h-full w-full" aria-hidden="true">
       <defs>

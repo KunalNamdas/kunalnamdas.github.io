@@ -6,8 +6,7 @@ export const serviceOptions = [
   'Cloud pentest',
   'Network pentest',
   'AI / LLM security testing',
+  'Red teaming',
   'VAPT (multiple assets)',
-  'Compliance readiness (ISO 27001 / SOC 2 / DPDP…)',
-  'Virtual CISO',
   'Not sure yet',
 ] as const

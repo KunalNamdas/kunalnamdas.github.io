@@ -92,7 +92,7 @@ export default async function Page({ params }: Props) {
 
       <Band id="lessons" alt>
         <H2 id="lessons" eyebrow="Lessons">
-          {`Lessons from our ${meta.keyword}`}
+          {`Lessons from my ${meta.keyword}`}
         </H2>
         <div className="mt-10 grid gap-5 md:grid-cols-2">
           {meta.lessons.map((l, i) => (
@@ -129,7 +129,7 @@ export default async function Page({ params }: Props) {
 
       <RelatedRail groups={[{ label: 'Related services', links: meta.related }, { label: 'Resources', links: [{ href: '/resources/field-notes', label: 'All field notes' }, { href: '/case-studies', label: 'Case studies' }, { href: '/glossary', label: 'Security glossary' }] }]} />
       <FaqSection faqs={faqs} title="About this field note" />
-      <FinalCta title="Could this pattern hit" highlight="you" suffix="?" description="We test for the same attack paths in your environment and give you a prioritised fix list. Scoped plan and fixed quote, usually within 24 hours." />
+      <FinalCta title="Could this pattern hit" highlight="you" suffix="?" description="I test for the same attack paths in your environment and give you a prioritised fix list. Scoped plan and fixed quote, usually within 24 hours." />
       <JsonLd
         data={{
           '@context': 'https://schema.org',
