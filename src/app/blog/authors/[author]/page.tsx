@@ -22,7 +22,7 @@ type Props = { params: Promise<{ author: string }> }
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const a = getAuthor((await params).author)
   if (!a) return {}
-  const base = `Posts by ${a.name} on the blog: AI and LLM security, red teaming, penetration testing and cloud security guides with cited sources.`
+  const base = `Every post by ${a.name}: AI and LLM security, prompt injection, red teaming, Active Directory, penetration testing and cloud guides, with cited sources.`
   const description = base.length > 160 ? `${base.slice(0, 157).trimEnd()}...` : base
   return pageMetadata({
     title: `${a.name}: Author Profile | Kunal Namdas`.slice(0, 60),

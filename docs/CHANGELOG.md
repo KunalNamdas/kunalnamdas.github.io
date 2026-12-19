@@ -2,6 +2,45 @@
 
 Phase plan: [KUNAL-WEB-PLAN.md](KUNAL-WEB-PLAN.md) · Facts to confirm: [FACTS.md](FACTS.md)
 
+## Phase 7: SEO final pass (2026-12-19)
+
+Branch `phase-7/seo-final`. An audit of every built page found the site
+already in good shape; this phase fixes what it found and adds `llms.txt`.
+Nothing is deployed.
+
+### New
+
+| URL | What it is |
+| --- | --- |
+| `/llms.txt` | Markdown map of the site for AI assistants (llmstxt.org): about, AI security first, offensive services, every post, case studies. Generated from the same data as the pages. |
+
+### Fixed
+
+- Person JSON-LD `image` pointed at `/opengraph-image`, which a static export does not produce (96 pages); now `/og/home.png`.
+- ProfilePage JSON-LD `url` and `@id` now point at `/about` instead of the home page.
+- `/blog/authors/kunal-namdas`: meta description was 134 characters; now 155.
+
+### Audit results
+
+- 62 indexable pages: every one has a 10–60 character title, a 140–160 character description, a self-referencing canonical, OG image, OG title, Twitter card, exactly one H1 and breadcrumbs. No duplicate titles or descriptions.
+- 33 tag pages are `noindex` on purpose (thin content); they stay out of the sitemap.
+- Sitemap index (4 sitemaps, 61 URLs plus home) matches the indexable pages exactly. `robots.txt` allows crawling only in the production build.
+- Every OG image and JSON-LD URL on the site resolves to a built file.
+- Lighthouse 13.9.1 (mobile, local static build):
+
+| Page | Performance | Accessibility | Best practices | SEO |
+| --- | --- | --- | --- | --- |
+| `/` | 74 | 100 | 100 | 100 |
+| `/ai-security` | 66 | 100 | 100 | 100 |
+| `/blog/prompt-injection-examples` | 97 | 100 | 100 | 100 |
+| `/about` | 90 | 100 | 100 | 100 |
+
+LCP is 1.1–1.6 s and CLS is 0. The lower performance scores come from total
+blocking time on the animation-heavy pages (React runtime plus continuous
+motion under 4x CPU throttling); canvas effects already pause off-screen and
+under reduced motion. Cutting further means reducing motion, which is a design
+decision left open.
+
 ## Phase 6: Blog and resources (2026-12-19)
 
 Branch `phase-6/blog-resources`. Five new long-form posts (three AI security,
