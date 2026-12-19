@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const n = await getFieldNote((await params).slug)
   if (!n) return {}
   const path = `/resources/field-notes/${n.meta.slug}`
-  return pageMetadata({ title: n.meta.seoTitle, description: n.meta.description, path, ogType: 'article', ogImage: `/og${path}` })
+  return pageMetadata({ title: n.meta.seoTitle, description: n.meta.description, path, ogType: 'article', ogImage: `/og${path}.png` })
 }
 
 export default async function Page({ params }: Props) {
@@ -32,7 +32,7 @@ export default async function Page({ params }: Props) {
   const { meta, Body } = n
   const path = `/resources/field-notes/${meta.slug}`
   const faqs = [
-    { question: 'Is this analysis based on a Zenforce engagement?', answer: 'No. It summarises public statements, official notices and published investigations. The sources are listed with dates at the end of the page.' },
+    { question: 'Is this analysis based on one of Kunal’s engagements?', answer: 'No. It summarises public statements, official notices and published investigations. The sources are listed with dates at the end of the page.' },
     { question: 'Could the same attack pattern affect us?', answer: `Possibly, even outside this sector. The lessons section lists the controls that failed; a ${meta.tags[0]?.toLowerCase() ?? 'security'} review or red team exercise can test your exposure to the same path.` },
   ]
   return (

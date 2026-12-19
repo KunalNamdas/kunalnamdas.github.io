@@ -6,7 +6,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { AnimatePresence } from 'motion/react'
 import * as m from 'motion/react-m'
 import { mainNav, type MegaMenu } from '@/config/nav'
-import { site, telLink, formatPhone } from '@/config/site'
+import { site } from '@/config/site'
 import { AnimatedLogo } from '@/components/brand/AnimatedLogo'
 import { Button } from '@/components/ui/Button'
 import { Badge } from '@/components/ui/Badge'
@@ -22,7 +22,6 @@ export function Header() {
   const [mobileOpen, setMobileOpen] = useState(false)
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
   const navRef = useRef<HTMLElement>(null)
-  const tel = telLink()
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8)
@@ -85,7 +84,7 @@ export function Header() {
         )}
       >
         <div className="container-site flex h-[var(--header-h)] items-center justify-between gap-6">
-          <Link href="/" className="shrink-0 rounded-md" aria-label="Zenforce home">
+          <Link href="/" className="shrink-0 rounded-md" aria-label={`${site.name} home`}>
             <AnimatedLogo className="h-7 md:h-8" />
           </Link>
 
@@ -134,18 +133,9 @@ export function Header() {
           </nav>
 
           <div className="flex items-center gap-2">
-            {tel && site.phone && (
-              <a
-                href={tel}
-                className="hidden h-10 w-10 place-items-center rounded-full border border-line text-text-1 transition-colors hover:border-red-400/60 hover:text-text-0 lg:grid"
-                aria-label={`Call Zenforce on ${formatPhone(site.phone)}`}
-              >
-                <Icon name="phone" className="h-4 w-4" />
-              </a>
-            )}
             <Magnetic className="hidden sm:inline-block">
               <Button href="/contact" size="sm" className="h-10 px-5">
-                Get a Quote
+                Let&rsquo;s Talk
               </Button>
             </Magnetic>
             <button

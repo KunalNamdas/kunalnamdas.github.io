@@ -13,10 +13,10 @@ import { absoluteUrl } from '@/lib/utils'
 const path = '/glossary'
 
 export const metadata: Metadata = pageMetadata({
-  title: 'Cybersecurity Glossary: VAPT, BOLA, SSRF & More | Zenforce',
+  title: 'Cybersecurity Glossary: VAPT, BOLA, SSRF & More',
   description: 'Cybersecurity glossary in plain English: VAPT, BOLA, SSRF, CVSS, prompt injection, SOC 2, DPDP and 45+ more terms, each with a link to share with your team.',
   path,
-  ogImage: '/og/glossary',
+  ogImage: '/og/glossary.png',
 })
 
 const label = (x: Term) => (x.abbr ? x.abbr : x.term)
@@ -130,7 +130,7 @@ export default function Page() {
           '@context': 'https://schema.org',
           '@type': 'DefinedTermSet',
           '@id': absoluteUrl(`${path}#terms`),
-          name: 'Zenforce cybersecurity glossary',
+          name: 'AI security and cybersecurity glossary',
           url: absoluteUrl(path),
           hasDefinedTerm: glossary.map((x) => ({
             '@type': 'DefinedTerm',

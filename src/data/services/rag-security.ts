@@ -12,7 +12,7 @@ export const ragSecurity: ServiceContent = {
     { name: 'RAG security', path: '/ai-security/rag-security' },
   ],
   meta: {
-    title: 'RAG Security Testing: Vector DB & Retrieval | Zenforce',
+    title: 'RAG Security Testing: Vector DB & Retrieval | Kunal Namdas',
     description: 'RAG security testing for vector databases and retrieval pipelines: access control, tenant isolation, retrieval poisoning and leakage in AI answers.',
   },
   ctaLabel: 'Get your RAG security quote',
@@ -155,11 +155,11 @@ export const ragSecurity: ServiceContent = {
   compliance: {
     intro: 'Leaks through AI answers are still data breaches.',
     items: [
-      { name: 'DPDP Act 2023', href: '/compliance/dpdp-act', how: 'Shows reasonable security safeguards for personal data reachable through retrieval.' },
-      { name: 'SOC 2', href: '/compliance/soc-2', how: 'Evidence that logical access controls extend to AI features and tenant data.' },
-      { name: 'ISO 27001:2022', href: '/compliance/iso-27001', how: 'Access control and information-deletion evidence for indexed data.' },
-      { name: 'ISO/IEC 42001', href: '/compliance/iso-42001', how: 'Data management and risk treatment evidence for AI systems.' },
-      { name: 'GDPR', href: '/compliance/gdpr', how: 'Supports Article 32 safeguards and erasure obligations.' },
+      { name: 'DPDP Act 2023', how: 'Shows reasonable security safeguards for personal data reachable through retrieval.' },
+      { name: 'SOC 2', how: 'Evidence that logical access controls extend to AI features and tenant data.' },
+      { name: 'ISO 27001:2022', how: 'Access control and information-deletion evidence for indexed data.' },
+      { name: 'ISO/IEC 42001', how: 'Data management and risk treatment evidence for AI systems.' },
+      { name: 'GDPR', how: 'Supports Article 32 safeguards and erasure obligations.' },
     ],
   },
 
@@ -177,7 +177,7 @@ export const ragSecurity: ServiceContent = {
   related: {
     services: ['/ai-security/llm-penetration-testing', '/ai-security/agentic-ai-mcp-security', '/cybersecurity/penetration-testing/api', '/cybersecurity/cloud-security-assessment'],
     industries: [industries.saas, industries.fintech, industries.healthcare, industries.banking],
-    posts: [posts.owaspLlm, posts.dpdpChecklist, posts.socVsIso],
+    posts: [posts.owaspLlm, posts.apiChecklist, posts.internalVsExternal],
   },
 
   cta: {

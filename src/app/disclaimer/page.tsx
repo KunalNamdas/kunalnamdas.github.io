@@ -4,10 +4,10 @@ import { pageMetadata } from '@/lib/seo'
 import { LegalPage, type LegalSection } from '@/components/company/LegalPage'
 
 export const metadata: Metadata = pageMetadata({
-  title: 'Disclaimer: Testing, Compliance & Content | Zenforce',
-  description: 'What our content, tools and services promise: point-in-time testing, who issues certificates and SOC reports, illustrative case studies and estimates.',
+  title: 'Disclaimer: Testing & Content | Kunal Namdas',
+  description: 'What the content and services on this site do and do not promise: point-in-time testing, AI test limits, illustrative case studies and third-party names.',
   path: '/disclaimer',
-  ogImage: '/og/disclaimer',
+  ogImage: '/og/disclaimer.png',
 })
 
 const sections: LegalSection[] = [
@@ -15,8 +15,8 @@ const sections: LegalSection[] = [
     title: 'General information, not advice',
     body: (
       <p>
-        Our articles, guides, checklists and tools explain security and compliance topics in general terms. They are not legal, regulatory or professional advice for your
-        organisation. For decisions that matter, talk to us or another qualified adviser about your specific situation.
+        The articles, guides and checklists on this site explain security topics in general terms. They are not legal, regulatory or professional advice for your
+        organisation. For decisions that matter, talk to me or another qualified adviser about your specific situation.
       </p>
     ),
   },
@@ -25,23 +25,19 @@ const sections: LegalSection[] = [
     body: (
       <p>
         A penetration test or VAPT examines the systems in scope, during the agreed window, with the access and time available. It reduces risk; it cannot prove that a
-        system has no vulnerabilities, and new weaknesses appear as code, configuration and threats change. That is why we recommend testing after major changes and at
+        system has no vulnerabilities, and new weaknesses appear as code, configuration and threats change. That is why I recommend testing after major changes and at
         least once a year.
       </p>
     ),
   },
   {
-    title: 'Who issues certificates and reports',
+    title: 'AI testing has limits too',
     body: (
       <>
         <p>
-          Zenforce provides readiness, gap assessment, implementation support, VAPT evidence and audit support. We get you audit-ready and stay with you through the audit.
+          LLMs are non-deterministic: the same prompt can produce different outputs. AI security testing shows which attacks worked during the engagement and how
+          reliably; it cannot prove that a model will never misbehave. Guardrails and filters reduce risk but are not a security boundary on their own.
         </p>
-        <ul>
-          <li>ISO/IEC 27001 and ISO/IEC 42001 certificates are issued by accredited certification bodies.</li>
-          <li>SOC 1 and SOC 2 reports are issued by licensed CPA firms.</li>
-          <li>PCI DSS assessments are performed by Qualified Security Assessors where a Report on Compliance is required.</li>
-        </ul>
         <p>A penetration test alone does not make an organisation compliant with any framework or regulation.</p>
       </>
     ),
@@ -50,8 +46,8 @@ const sections: LegalSection[] = [
     title: 'Illustrative case studies and sample report',
     body: (
       <p>
-        Our <Link href="/case-studies">case studies</Link> and <Link href="/resources/sample-security-report">sample report</Link> are illustrative engagements: anonymised
-        and representative of typical findings. Company names in them are fictional. They describe the kind of work we do, not the results of a named client.
+        The <Link href="/case-studies">case studies</Link> and <Link href="/resources/sample-security-report">sample report</Link> are illustrative engagements: anonymised
+        and representative of typical findings. Company names in them are fictional. They describe the kind of work I do, not the results of a named client.
       </p>
     ),
   },
@@ -68,8 +64,8 @@ const sections: LegalSection[] = [
     title: 'Regulations change',
     body: (
       <p>
-        We cite primary sources, such as CERT-In, RBI, SEBI, the DPDP Act and Rules, and the standards bodies, and we date our content. Rules and deadlines change, so
-        always check the current official text before acting on a regulatory requirement.
+        I cite primary sources, such as OWASP, MITRE, NIST and the standards bodies, and date the content. Standards and guidance change, so always check the
+        current official text before acting on it.
       </p>
     ),
   },
@@ -77,16 +73,16 @@ const sections: LegalSection[] = [
     title: 'Third-party names and links',
     body: (
       <p>
-        References to standards, frameworks, products and organisations, such as OWASP, NIST, ISO, AICPA, PCI SSC or cloud providers, are for description only and do not
-        imply their endorsement. External links are provided for convenience; we are not responsible for their content.
+        References to standards, frameworks, products and organisations, such as OWASP, MITRE, NIST, model providers or cloud providers, are for description only and do not
+        imply their endorsement. External links are provided for convenience; I am not responsible for their content.
       </p>
     ),
   },
 ]
 
 const faqs = [
-  { question: 'Does Zenforce issue ISO 27001 certificates or SOC 2 reports?', answer: 'No. Certificates come from accredited certification bodies and SOC reports from licensed CPA firms. We prepare you for the audit, provide VAPT evidence and support you through it.' },
-  { question: 'Are your case studies real clients?', answer: 'They are illustrative engagements, anonymised and representative of typical findings, with fictional company names. They show the kind of work we do.' },
+  { question: 'Can AI red teaming prove a model is safe?', answer: 'No. It shows which attacks succeeded during testing and how often. Because models are non-deterministic and change over time, AI systems should be retested after model, prompt or tool changes.' },
+  { question: 'Are your case studies real clients?', answer: 'They are illustrative engagements, anonymised and representative of typical findings, with fictional company names. They show the kind of work I do.' },
   { question: 'Can a penetration test guarantee we will not be breached?', answer: 'No test can guarantee that. It finds and helps you fix the weaknesses that matter most in the scope tested, at that point in time.' },
 ]
 
@@ -96,7 +92,7 @@ export default function Page() {
       path="/disclaimer"
       eyebrow="Legal"
       title="Disclaimer"
-      intro={<p>What our content, tools and services do and do not promise, stated plainly.</p>}
+      intro={<p>What the content and services on this site do and do not promise, stated plainly.</p>}
       sections={sections}
       faqs={faqs}
     />

@@ -14,7 +14,7 @@ export function PlaygroundSection() {
             Prompt Injection Playground
           </h2>
           <p className="mt-5 text-lg leading-relaxed text-text-1">
-            Pick an attack and watch a fictional payments assistant get manipulated. Then switch on <span className="text-success">Zenforce fix applied</span> and run it again.
+            Pick an attack and watch a fictional payments assistant get manipulated. Then switch on <span className="text-success">Fix applied</span> and run it again.
           </p>
           <ul className="mt-6 space-y-2.5 text-sm text-text-1">
             <li><span className="text-text-0">Direct injection:</span> the user simply tells the bot to drop its rules.</li>

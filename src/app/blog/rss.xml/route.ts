@@ -25,10 +25,10 @@ export async function GET() {
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Zenforce cybersecurity blog</title>
+    <title>Kunal Namdas security blog</title>
     <link>${absoluteUrl('/blog')}</link>
     <atom:link href="${absoluteUrl('/blog/rss.xml')}" rel="self" type="application/rss+xml" />
-    <description>Penetration testing, AI security, cloud and compliance guides from the Zenforce team in Pune.</description>
+    <description>Penetration testing, AI security and cloud security guides by Kunal Namdas.</description>
     <language>en-in</language>
 ${items}
   </channel>

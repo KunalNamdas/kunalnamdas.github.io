@@ -19,7 +19,7 @@ function Graph({ vertical }: { vertical: boolean }) {
   const H = vertical ? 860 : 300
   const pos = nodes.map((_, i) => (vertical ? { x: 90, y: 80 + i * 175 } : { x: 100 + i * 200, y: 120 }))
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full" role="img" aria-label="Attack path from a phishing email to business data, broken at each step by Zenforce controls">
+    <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full" role="img" aria-label="Attack path from a phishing email to business data, broken at each step by security controls">
       {pos.slice(0, -1).map((p, i) => {
         const q = pos[i + 1]!
         const d = `M${p.x} ${p.y} L${q.x} ${q.y}`
@@ -61,7 +61,7 @@ function Graph({ vertical }: { vertical: boolean }) {
   )
 }
 
-/** Section 8.10: scroll-driven attack path; nodes light up, then Zenforce breaks the chain. */
+/** Section 8.10: scroll-driven attack path; nodes light up, then testing breaks the chain. */
 export function AttackPath() {
   const root = useRef<HTMLElement>(null)
 
@@ -120,7 +120,7 @@ export function AttackPath() {
 
         <div data-safe-msg className="mx-auto mt-10 max-w-5xl translate-y-4 rounded-2xl border border-success/30 bg-success/[0.06] p-6 opacity-0 md:p-8">
           <p className="font-display text-xl font-semibold text-text-0 md:text-2xl">
-            Zenforce breaks the chain <span className="text-success">at every link</span>
+            Testing breaks the chain <span className="text-success">at every link</span>
           </p>
           <ol className="mt-5 grid gap-3 text-sm text-text-1 sm:grid-cols-2 lg:grid-cols-5">
             {fixes.map((f, i) => (

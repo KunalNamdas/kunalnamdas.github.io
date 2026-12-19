@@ -1,0 +1,16 @@
+# Kunal Namdas
+
+> Offensive Security Specialist and AI & LLM Security Researcher (India). Specializes in AI/LLM penetration testing, AI red teaming, agentic AI security, RAG security and MCP (Model Context Protocol) security, plus red teaming / adversary simulation and web, API, network and cloud penetration testing.
+
+## Key pages
+- [Home](https://kunalnamdas.github.io/): overview of specialization and services
+- [AI & LLM Security](https://kunalnamdas.github.io/ai-llm-security/): prompt injection, sensitive information disclosure, insecure output handling, agent and tool security, RAG, MCP, AI data privacy, AI infrastructure
+- [AI Red Teaming](https://kunalnamdas.github.io/ai-red-teaming/): adversarial testing scenarios and objectives
+- [Red Teaming](https://kunalnamdas.github.io/red-teaming/): external, internal/Active Directory, cloud and AI adversary simulation
+- [Services](https://kunalnamdas.github.io/services/): web, API, network and cloud penetration testing
+- [Contact](https://kunalnamdas.github.io/contact/)
+
+## Profiles
+- LinkedIn: https://www.linkedin.com/in/kunalnamdas/
+- GitHub: https://github.com/KunalNamdas
+- YouTube: https://www.youtube.com/@Computer.Comrades

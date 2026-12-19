@@ -1,68 +1,45 @@
-import { site } from '@/config/site'
+import { site, socialUrls, has } from '@/config/site'
 import { absoluteUrl } from '@/lib/utils'
 
 /**
- * Typed JSON-LD builders. Only fields backed by real data in site.ts are
- * emitted. Nothing is guessed (honesty rule 1 + Google structured-data policy).
+ * Typed JSON-LD builders for a personal brand site. Only fields backed by real
+ * data in site.ts are emitted. Nothing is guessed (Google structured-data policy).
  */
 
-const ORG_ID = absoluteUrl('/#organization')
-const SITE_ID = absoluteUrl('/#website')
+export const PERSON_ID = absoluteUrl('/#person')
+export const SITE_ID = absoluteUrl('/#website')
+/** Kept for older imports: the publisher/author of everything on this site is the person. */
+export const ORG_ID = PERSON_ID
 
-const countryCodes: Record<string, string> = {
-  India: 'IN',
-  'United Arab Emirates': 'AE',
-  'United States': 'US',
-  'United Kingdom': 'GB',
-  Australia: 'AU',
-  Singapore: 'SG',
-}
-
-export function organizationSchema() {
-  const sameAs = Object.values(site.socials).filter(Boolean)
-  if (site.googleBusinessProfile) sameAs.push(site.googleBusinessProfile)
-  const a = site.address
-
-  const org: Record<string, unknown> = {
+export function personSchema() {
+  const sameAs = socialUrls()
+  return {
     '@context': 'https://schema.org',
-    '@type': a ? ['Organization', 'ProfessionalService'] : 'Organization',
-    '@id': ORG_ID,
+    '@type': 'Person',
+    '@id': PERSON_ID,
     name: site.name,
-    ...(site.legalName && { legalName: site.legalName }),
     url: absoluteUrl('/'),
-    logo: absoluteUrl('/brand/logo-mark.svg'),
     image: absoluteUrl('/opengraph-image'),
+    jobTitle: site.jobTitle,
     description: site.description,
-    slogan: site.tagline,
-    email: site.email.general,
-    ...(site.phone && { telephone: site.phone }),
-    ...(site.foundingYear && { foundingDate: String(site.foundingYear) }),
-    areaServed: site.areaServed.map((name) => ({ '@type': 'Country', name, identifier: countryCodes[name] })),
+    email: `mailto:${site.email.general}`,
+    knowsAbout: site.knowsAbout,
+    address: { '@type': 'PostalAddress', addressRegion: site.location.region, addressCountry: site.location.country },
+    nationality: { '@type': 'Country', name: site.location.countryName },
+    ...(has(site.education) && {
+      alumniOf: site.education.map((e) => ({ '@type': 'EducationalOrganization', name: e.school })),
+    }),
+    ...(has(site.certifications) && {
+      hasCredential: site.certifications.map((c) => ({
+        '@type': 'EducationalOccupationalCredential',
+        name: c.name,
+        credentialCategory: 'certification',
+        recognizedBy: { '@type': 'Organization', name: c.issuer },
+        ...(c.verifyUrl && { url: c.verifyUrl }),
+      })),
+    }),
     ...(sameAs.length && { sameAs }),
   }
-
-  if (a) {
-    org.address = {
-      '@type': 'PostalAddress',
-      streetAddress: a.streetAddress,
-      addressLocality: a.addressLocality,
-      addressRegion: a.addressRegion,
-      postalCode: a.postalCode,
-      addressCountry: a.addressCountry,
-    }
-    if (a.geo) org.geo = { '@type': 'GeoCoordinates', latitude: a.geo.latitude, longitude: a.geo.longitude }
-    if (a.mapUrl) org.hasMap = a.mapUrl
-    if (site.hours.schedule.length) {
-      const dayMap = { Mo: 'Monday', Tu: 'Tuesday', We: 'Wednesday', Th: 'Thursday', Fr: 'Friday', Sa: 'Saturday', Su: 'Sunday' }
-      org.openingHoursSpecification = site.hours.schedule.map((s) => ({
-        '@type': 'OpeningHoursSpecification',
-        dayOfWeek: s.days.map((d) => dayMap[d]),
-        opens: s.opens,
-        closes: s.closes,
-      }))
-    }
-  }
-  return org
 }
 
 export function websiteSchema() {
@@ -72,9 +49,25 @@ export function websiteSchema() {
     '@id': SITE_ID,
     url: absoluteUrl('/'),
     name: site.name,
-    publisher: { '@id': ORG_ID },
+    alternateName: `${site.name}: AI & LLM Security`,
+    description: site.description,
+    publisher: { '@id': PERSON_ID },
+    author: { '@id': PERSON_ID },
     inLanguage: 'en',
-    // SearchAction is added in Phase 6 once on-site search exists (never point it at a 404).
+  }
+}
+
+/** Home page: ProfilePage whose main entity is the person (Google profile-page rich result). */
+export function profilePageSchema() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ProfilePage',
+    '@id': absoluteUrl('/#profile'),
+    url: absoluteUrl('/'),
+    name: `${site.name}: ${site.jobTitle}`,
+    isPartOf: { '@id': SITE_ID },
+    mainEntity: { '@id': PERSON_ID },
+    dateModified: site.legal.lastUpdated,
   }
 }
 
@@ -115,50 +108,8 @@ export function serviceSchema({ name, serviceType, description, path, category }
     category,
     description,
     url: absoluteUrl(path),
-    provider: { '@id': ORG_ID },
-    areaServed: site.areaServed.map((n) => ({ '@type': 'Country', name: n, identifier: countryCodes[n] })),
-    audience: { '@type': 'BusinessAudience', audienceType: 'CTOs, CISOs, founders and compliance leads' },
+    provider: { '@id': PERSON_ID },
+    areaServed: 'Worldwide',
+    audience: { '@type': 'BusinessAudience', audienceType: 'CTOs, CISOs, founders and AI product teams' },
   }
 }
-
-/**
- * LocalBusiness for the Pune page. Returns null until a real, visitable
- * address is configured in site.ts (honesty rule 1: never invent NAP data).
- */
-export function localBusinessSchema(path: string) {
-  const a = site.address
-  if (!a) return null
-  const dayMap = { Mo: 'Monday', Tu: 'Tuesday', We: 'Wednesday', Th: 'Thursday', Fr: 'Friday', Sa: 'Saturday', Su: 'Sunday' }
-  return {
-    '@context': 'https://schema.org',
-    '@type': ['LocalBusiness', 'ProfessionalService'],
-    '@id': absoluteUrl(`${path}#localbusiness`),
-    name: site.legalName ?? site.name,
-    url: absoluteUrl(path),
-    image: absoluteUrl('/opengraph-image'),
-    parentOrganization: { '@id': ORG_ID },
-    email: site.email.general,
-    ...(site.phone && { telephone: site.phone }),
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: a.streetAddress,
-      addressLocality: a.addressLocality,
-      addressRegion: a.addressRegion,
-      postalCode: a.postalCode,
-      addressCountry: a.addressCountry,
-    },
-    ...(a.geo && { geo: { '@type': 'GeoCoordinates', latitude: a.geo.latitude, longitude: a.geo.longitude } }),
-    ...(a.mapUrl && { hasMap: a.mapUrl }),
-    ...(site.hours.schedule.length && {
-      openingHoursSpecification: site.hours.schedule.map((s) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: s.days.map((d) => dayMap[d]), opens: s.opens, closes: s.closes })),
-    }),
-    areaServed: [
-      { '@type': 'City', name: 'Pune' },
-      { '@type': 'City', name: 'Pimpri-Chinchwad' },
-      { '@type': 'Country', name: 'India', identifier: 'IN' },
-    ],
-    ...(site.googleBusinessProfile && { sameAs: [site.googleBusinessProfile] }),
-  }
-}
-
-export { ORG_ID, SITE_ID }

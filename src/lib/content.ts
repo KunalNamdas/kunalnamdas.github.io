@@ -10,12 +10,10 @@ import { caseStudyMetaSchema, fieldNoteMetaSchema, type CaseStudyMeta, type Fiel
 export const caseStudySlugs = [
   'fintech-lending-api-bola',
   'healthcare-saas-s3-phi-exposure',
-  'saas-soc2-type1-90-days',
   'llm-chatbot-indirect-prompt-injection',
   'aws-ci-token-to-admin',
   'pune-manufacturing-network-domain-admin',
   'ecommerce-checkout-price-manipulation',
-  'edtech-dpdp-readiness',
 ] as const
 
 export const fieldNoteSlugs = ['bybit-hack-safe-wallet-supply-chain', 'snowflake-customer-breaches-infostealer-credentials'] as const

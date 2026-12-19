@@ -12,7 +12,7 @@ export const cloudSecurityAssessment: ServiceContent = {
     { name: 'Cloud security assessment', path: '/cybersecurity/cloud-security-assessment' },
   ],
   meta: {
-    title: 'Cloud Security Assessment & CSPM Review | Zenforce',
+    title: 'Cloud Security Assessment & CSPM Review | Kunal Namdas',
     description: 'Cloud security assessment for AWS, Azure and GCP: configuration, identity, logging and architecture reviewed against CIS benchmarks, with a hardening roadmap.',
   },
   ctaLabel: 'Get your cloud assessment quote',
@@ -158,12 +158,12 @@ export const cloudSecurityAssessment: ServiceContent = {
   compliance: {
     intro: 'Cloud assessments map directly to the cloud controls auditors test.',
     items: [
-      { name: 'ISO 27001:2022', href: '/compliance/iso-27001', how: 'Evidence for Annex A 5.23 (use of cloud services), 8.9 (configuration management) and 8.15 (logging).' },
-      { name: 'SOC 2', href: '/compliance/soc-2', how: 'Supports CC6 logical access and CC7 system operations criteria.' },
-      { name: 'PCI DSS v4.0', href: '/compliance/pci-dss', how: 'Configuration standards and segmentation for cloud-hosted cardholder environments.' },
-      { name: 'DPDP Act 2023', href: '/compliance/dpdp-act', how: 'Shows reasonable safeguards for personal data held in the cloud.' },
-      { name: 'RBI cybersecurity', href: '/compliance/rbi', how: 'Supports cloud and outsourcing risk expectations for regulated entities.' },
-      { name: 'NIST CSF 2.0', href: '/compliance/nist-csf', how: 'Informs Govern, Identify and Protect outcomes.' },
+      { name: 'ISO 27001:2022', how: 'Evidence for Annex A 5.23 (use of cloud services), 8.9 (configuration management) and 8.15 (logging).' },
+      { name: 'SOC 2', how: 'Supports CC6 logical access and CC7 system operations criteria.' },
+      { name: 'PCI DSS v4.0', how: 'Configuration standards and segmentation for cloud-hosted cardholder environments.' },
+      { name: 'DPDP Act 2023', how: 'Shows reasonable safeguards for personal data held in the cloud.' },
+      { name: 'RBI cybersecurity', how: 'Supports cloud and outsourcing risk expectations for regulated entities.' },
+      { name: 'NIST CSF 2.0', how: 'Informs Govern, Identify and Protect outcomes.' },
     ],
   },
 
@@ -181,7 +181,7 @@ export const cloudSecurityAssessment: ServiceContent = {
   related: {
     services: ['/cybersecurity/penetration-testing/cloud', '/cybersecurity/vulnerability-assessment', '/cybersecurity/virtual-ciso', '/cybersecurity/secure-code-review'],
     industries: [industries.saas, industries.fintech, industries.healthcare, industries.edtech],
-    posts: [posts.awsPentest, posts.socVsIso, posts.iso27001India],
+    posts: [posts.awsPentest, posts.internalVsExternal, posts.whatIsVapt],
   },
 
   cta: {

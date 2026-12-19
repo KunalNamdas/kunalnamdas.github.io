@@ -13,7 +13,7 @@ export const api: ServiceContent = {
     { name: 'API', path: '/cybersecurity/penetration-testing/api' },
   ],
   meta: {
-    title: 'API Penetration Testing & API Security Testing | Zenforce',
+    title: 'API Penetration Testing & API Security Testing',
     description: 'API penetration testing for REST, GraphQL and gRPC: BOLA, broken auth, mass assignment and business flows, mapped to OWASP API Top 10. Get a fixed quote.',
   },
   ctaLabel: 'Get your API pentest quote',
@@ -142,7 +142,7 @@ export const api: ServiceContent = {
     ],
     mockup: {
       kind: 'request',
-      title: 'proxy · lending-api · finding ZF-API-01 (BOLA)',
+      title: 'proxy · lending-api · finding KN-API-01 (BOLA)',
       request: ['GET /v2/loans/48213/kyc-documents HTTP/2', 'Host: api.lender.example', 'Authorization: Bearer eyJ…user_A', 'Accept: application/json', '', '# loan 48213 belongs to borrower B'],
       response: ['HTTP/2 200 OK', 'Content-Type: application/json', '', '{"borrower":"B. S••••",', ' "pan":"ABCPS••••K",', ' "files":["bank_stmt_6m.pdf","aadhaar_masked.pdf"]}'],
       mark: ['48213', '"pan":"ABCPS••••K"'],
@@ -174,12 +174,12 @@ export const api: ServiceContent = {
   compliance: {
     intro: 'API testing produces evidence for most frameworks that touch personal or financial data.',
     items: [
-      { name: 'PCI DSS v4.0', href: '/compliance/pci-dss', how: 'Application-layer penetration testing of payment APIs under Requirement 11.4.' },
-      { name: 'RBI cybersecurity', href: '/compliance/rbi', how: 'Assurance over digital lending and payment APIs for regulated entities and their partners.' },
-      { name: 'SEBI CSCRF', href: '/compliance/sebi-cscrf', how: 'Testing of trading and investor-facing APIs. If an empanelled auditor is mandatory for you, we confirm it at scoping.' },
-      { name: 'ISO 27001:2022', href: '/compliance/iso-27001', how: 'Evidence for Annex A 8.8 and 8.29 on technical vulnerabilities and security testing.' },
-      { name: 'SOC 2', href: '/compliance/soc-2', how: 'Supports CC7.1 vulnerability management and customer-facing assurance.' },
-      { name: 'DPDP Act 2023', href: '/compliance/dpdp-act', how: 'Shows the reasonable security safeguards expected for personal data processed through APIs.' },
+      { name: 'PCI DSS v4.0', how: 'Application-layer penetration testing of payment APIs under Requirement 11.4.' },
+      { name: 'RBI cybersecurity', how: 'Assurance over digital lending and payment APIs for regulated entities and their partners.' },
+      { name: 'SEBI CSCRF', how: 'Testing of trading and investor-facing APIs. If an empanelled auditor is mandatory for you, we confirm it at scoping.' },
+      { name: 'ISO 27001:2022', how: 'Evidence for Annex A 8.8 and 8.29 on technical vulnerabilities and security testing.' },
+      { name: 'SOC 2', how: 'Supports CC7.1 vulnerability management and customer-facing assurance.' },
+      { name: 'DPDP Act 2023', how: 'Shows the reasonable security safeguards expected for personal data processed through APIs.' },
     ],
   },
 
@@ -198,7 +198,7 @@ export const api: ServiceContent = {
   related: {
     services: ['/cybersecurity/penetration-testing/web-application', '/cybersecurity/penetration-testing/mobile-application', '/cybersecurity/secure-code-review', '/cybersecurity/penetration-testing/cloud'],
     industries: [industries.fintech, industries.banking, industries.saas, industries.brokers],
-    posts: [posts.apiChecklist, posts.whatIsVapt, posts.pciV4],
+    posts: [posts.apiChecklist, posts.whatIsVapt, posts.owaspLlm],
   },
 
   cta: {

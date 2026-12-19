@@ -72,7 +72,7 @@ export function OwaspLlmGrid() {
         <a href={owaspLlmSource} className="text-text-1 underline underline-offset-2 hover:text-red-400" target="_blank" rel="noopener noreferrer">
           OWASP Top 10 for LLM Applications (2025)
         </a>
-        . Attack, impact and test descriptions are Zenforce’s own.
+        . Attack, impact and test descriptions are my own.
       </p>
     </div>
   )

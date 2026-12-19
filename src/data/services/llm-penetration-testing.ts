@@ -12,7 +12,7 @@ export const llmPenetrationTesting: ServiceContent = {
     { name: 'LLM penetration testing', path: '/ai-security/llm-penetration-testing' },
   ],
   meta: {
-    title: 'LLM Penetration Testing | OWASP LLM Top 10 | Zenforce',
+    title: 'LLM Penetration Testing | OWASP LLM Top 10 | Kunal Namdas',
     description: 'LLM penetration testing mapped to all ten OWASP LLM Top 10 (2025) risks: prompt injection, data leakage, output handling and excessive agency. Get a quote.',
   },
   ctaLabel: 'Get your LLM pentest quote',
@@ -159,12 +159,12 @@ export const llmPenetrationTesting: ServiceContent = {
   compliance: {
     intro: 'LLM testing evidence supports AI governance frameworks and existing privacy obligations.',
     items: [
-      { name: 'ISO/IEC 42001', href: '/compliance/iso-42001', how: 'Verification evidence for AI system risk treatment.' },
+      { name: 'ISO/IEC 42001', how: 'Verification evidence for AI system risk treatment.' },
       { name: 'NIST AI RMF & AI 600-1', how: 'Adversarial testing evidence for the Measure function and GenAI-specific risks.' },
       { name: 'EU AI Act', how: 'Supports robustness and cybersecurity expectations where your system falls in a regulated category.' },
-      { name: 'DPDP Act 2023', href: '/compliance/dpdp-act', how: 'Shows safeguards against leakage of personal data through AI features.' },
-      { name: 'SOC 2', href: '/compliance/soc-2', how: 'Evidence for enterprise customers reviewing AI features in your service.' },
-      { name: 'ISO 27001:2022', href: '/compliance/iso-27001', how: 'Security testing evidence for AI components in scope of your ISMS.' },
+      { name: 'DPDP Act 2023', how: 'Shows safeguards against leakage of personal data through AI features.' },
+      { name: 'SOC 2', how: 'Evidence for enterprise customers reviewing AI features in your service.' },
+      { name: 'ISO 27001:2022', how: 'Security testing evidence for AI components in scope of your ISMS.' },
     ],
   },
 

@@ -13,7 +13,7 @@ export const mobileApplication: ServiceContent = {
     { name: 'Mobile application', path: '/cybersecurity/penetration-testing/mobile-application' },
   ],
   meta: {
-    title: 'Mobile App Penetration Testing for Android & iOS | Zenforce',
+    title: 'Mobile App Penetration Testing for Android & iOS',
     description: 'Mobile app penetration testing for Android and iOS, mapped to OWASP MASVS: storage, crypto, auth, network and the APIs behind the app. Get a fixed quote today.',
   },
   ctaLabel: 'Get your mobile app pentest quote',
@@ -182,12 +182,12 @@ export const mobileApplication: ServiceContent = {
   compliance: {
     intro: 'Independent mobile testing is increasingly expected by regulators, partners and app-store review of high-risk categories.',
     items: [
-      { name: 'RBI cybersecurity', href: '/compliance/rbi', how: 'Assurance over mobile banking and payment channels for regulated entities and their technology partners.' },
-      { name: 'PCI DSS v4.0', href: '/compliance/pci-dss', how: 'Testing of mobile payment flows that touch cardholder data.' },
-      { name: 'DPDP Act 2023', href: '/compliance/dpdp-act', how: 'Evidence that personal data on devices and in transit is reasonably protected.' },
-      { name: 'ISO 27001:2022', href: '/compliance/iso-27001', how: 'Supports Annex A 8.8, 8.26 and 8.29 for application security and testing.' },
-      { name: 'HIPAA', href: '/compliance/hipaa', how: 'For health apps handling PHI of US patients, supports the Security Rule’s evaluation requirement.' },
-      { name: 'SOC 2', href: '/compliance/soc-2', how: 'Evidence for vulnerability management criteria where the app is in scope.' },
+      { name: 'RBI cybersecurity', how: 'Assurance over mobile banking and payment channels for regulated entities and their technology partners.' },
+      { name: 'PCI DSS v4.0', how: 'Testing of mobile payment flows that touch cardholder data.' },
+      { name: 'DPDP Act 2023', how: 'Evidence that personal data on devices and in transit is reasonably protected.' },
+      { name: 'ISO 27001:2022', how: 'Supports Annex A 8.8, 8.26 and 8.29 for application security and testing.' },
+      { name: 'HIPAA', how: 'For health apps handling PHI of US patients, supports the Security Rule’s evaluation requirement.' },
+      { name: 'SOC 2', how: 'Evidence for vulnerability management criteria where the app is in scope.' },
     ],
   },
 
@@ -206,7 +206,7 @@ export const mobileApplication: ServiceContent = {
   related: {
     services: ['/cybersecurity/penetration-testing/api', '/cybersecurity/penetration-testing/web-application', '/cybersecurity/secure-code-review', '/cybersecurity/vapt'],
     industries: [industries.fintech, industries.banking, industries.healthcare, industries.ecommerce],
-    posts: [posts.apiChecklist, posts.whatIsVapt, posts.vaptCost],
+    posts: [posts.apiChecklist, posts.whatIsVapt, posts.owaspLlm],
   },
 
   cta: {

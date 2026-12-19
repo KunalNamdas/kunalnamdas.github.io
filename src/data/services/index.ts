@@ -13,13 +13,11 @@ import { vulnerabilityAssessment } from './vulnerability-assessment'
 import { cloudSecurityAssessment } from './cloud-security-assessment'
 import { redTeaming } from './red-teaming'
 import { secureCodeReview } from './secure-code-review'
-import { virtualCiso } from './virtual-ciso'
 import { aiSecurity } from './ai-security'
 import { llmPenetrationTesting } from './llm-penetration-testing'
 import { aiRedTeaming } from './ai-red-teaming'
 import { agenticAiMcpSecurity } from './agentic-ai-mcp-security'
 import { ragSecurity } from './rag-security'
-import { aiGovernance } from './ai-governance'
 
 /** Every service / AI-security landing page, keyed by path. */
 export const services: ServiceContent[] = [
@@ -37,13 +35,11 @@ export const services: ServiceContent[] = [
   cloudSecurityAssessment,
   redTeaming,
   secureCodeReview,
-  virtualCiso,
   aiSecurity,
   llmPenetrationTesting,
   aiRedTeaming,
   agenticAiMcpSecurity,
   ragSecurity,
-  aiGovernance,
 ]
 
 const byPath = new Map(services.map((s) => [s.path, s]))
@@ -54,5 +50,5 @@ export function getService(path: string): ServiceContent | undefined {
 
 /** Metadata for a service page; OG image comes from the /og route handler. */
 export function serviceMetadata(s: ServiceContent) {
-  return { title: s.meta.title, description: s.meta.description, path: s.path, ogImage: `/og${s.path}` }
+  return { title: s.meta.title, description: s.meta.description, path: s.path, ogImage: `/og${s.path}.png` }
 }

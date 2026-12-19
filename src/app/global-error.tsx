@@ -10,7 +10,7 @@ export default function GlobalError({ retry }: { error: unknown; retry: () => vo
   return (
     <html lang="en">
       <body style={{ margin: 0, minHeight: '100vh', display: 'grid', placeItems: 'center', background: '#050505', color: '#f5f5f5', fontFamily: 'system-ui, -apple-system, Segoe UI, sans-serif' }}>
-        <title>Something went wrong | Zenforce</title>
+        <title>Something went wrong | Kunal Namdas</title>
         <main style={{ maxWidth: 520, padding: 24, textAlign: 'center' }}>
           <p style={{ fontFamily: 'ui-monospace, monospace', fontSize: 12, letterSpacing: '0.3em', color: '#ff4d4d', textTransform: 'uppercase' }}>Error 500</p>
           <h1 style={{ fontSize: 40, margin: '16px 0', lineHeight: 1.1 }}>Something broke on our side</h1>

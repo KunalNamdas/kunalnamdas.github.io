@@ -47,7 +47,7 @@ export const report = {
   client: 'Northwind Pay — FICTIONAL',
   clientShort: 'Northwind Pay',
   title: 'Web Application & API Penetration Test',
-  reportId: 'ZF-SAMPLE-2026-014',
+  reportId: 'KN-SAMPLE-2026-014',
   classification: 'SAMPLE — fictional company, for demonstration only',
   testWindow: '5–16 October 2026',
   reportDate: '21 October 2026',
@@ -61,12 +61,12 @@ export const report = {
     { role: 'CTO, Northwind Pay', copy: 'Full report' },
     { role: 'Head of Engineering, Northwind Pay', copy: 'Full report' },
     { role: 'Compliance Officer, Northwind Pay', copy: 'Executive summary + retest letter' },
-    { role: 'Zenforce engagement team', copy: 'Full report (retained 3 years, encrypted)' },
+    { role: 'Engagement lead (Kunal Namdas)', copy: 'Full report (retained 3 years, encrypted)' },
   ],
   overallBefore: 'High' as const,
   overallAfter: 'Low' as const,
   summary: [
-    'Northwind Pay asked Zenforce to test its merchant web dashboard and public payments API before onboarding a large enterprise merchant. Over ten testing days we identified 10 findings: 2 critical, 3 high, 1 medium and 4 low.',
+    'Northwind Pay asked Kunal Namdas to test its merchant web dashboard and public payments API before onboarding a large enterprise merchant. Over ten testing days we identified 10 findings: 2 critical, 3 high, 1 medium and 4 low.',
     'The two critical issues allowed any merchant to read other merchants’ settlement reports, including bank account details, and allowed an unauthenticated attacker to take over accounts by guessing one-time passwords. Together with three high-risk issues, they put merchant funds, merchant data and Northwind Pay’s regulatory standing at direct risk.',
     'Northwind Pay’s engineering team fixed every critical and high finding within 28 days. Our retest on 18 November 2026 verified 8 findings as fixed; one low finding is risk-accepted with a compensating control and one low finding is scheduled. The overall risk moved from High to Low.',
   ],
@@ -87,7 +87,7 @@ export const report = {
     outOfScope: ['Denial-of-service and load testing', 'Social engineering and phishing', 'Third-party payment gateway and card vault (PCI provider)', 'Physical security', 'Production data beyond the minimum needed to prove impact'],
     roles: ['Unauthenticated visitor', 'Merchant user', 'Merchant admin', 'Support agent (staff)'],
     rules: [
-      'Testing from Zenforce’s published source IPs only, 09:00–21:00 IST, Monday to Saturday.',
+      'Testing from the tester’s published source IPs only, 09:00–21:00 IST, Monday to Saturday.',
       'Staging environment mirrored from production with synthetic merchants; read-only proof on production for F-01 with written approval.',
       'Critical findings reported to the named technical contact within 4 hours by phone and encrypted email.',
       'No data retained after proof; screenshots redacted; evidence stored encrypted and deleted after the retention period.',
@@ -109,7 +109,7 @@ export const report = {
     { name: 'Reporting & readout', days: 'Day 10', body: 'Draft report, QA review by a second tester, readout call with engineering.' },
   ],
   rating: {
-    intro: 'Each finding carries a CVSS v4.0 base score for comparability and a Zenforce risk rating that adjusts for business impact: the data involved, financial exposure, regulatory duties and how reachable the asset is. Where the two differ, the finding explains why.',
+    intro: 'Each finding carries a CVSS v4.0 base score for comparability and a business risk rating that adjusts for business impact: the data involved, financial exposure, regulatory duties and how reachable the asset is. Where the two differ, the finding explains why.',
     bands: [
       { sev: 'critical' as Sev, cvss: '9.0–10.0', meaning: 'Direct compromise of funds, sensitive data at scale or the platform. Fix immediately.' },
       { sev: 'high' as Sev, cvss: '7.0–8.9', meaning: 'Significant compromise likely with modest effort. Fix within 30 days.' },

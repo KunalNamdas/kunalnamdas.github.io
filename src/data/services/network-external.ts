@@ -14,7 +14,7 @@ export const networkExternal: ServiceContent = {
     { name: 'External', path: '/cybersecurity/penetration-testing/network/external' },
   ],
   meta: {
-    title: 'External Network Penetration Testing | Zenforce',
+    title: 'External Network Penetration Testing | Kunal Namdas',
     description: 'External network penetration testing of your internet-facing perimeter: VPNs, firewalls, exposed services and forgotten assets, tested by hand. Get a quote.',
   },
   ctaLabel: 'Get your external pentest quote',
@@ -179,10 +179,10 @@ export const networkExternal: ServiceContent = {
   compliance: {
     intro: 'External testing is among the most widely required security tests.',
     items: [
-      { name: 'PCI DSS v4.0', href: '/compliance/pci-dss', how: 'External penetration testing under Requirement 11.4. Quarterly external scans must come from a PCI SSC Approved Scanning Vendor, which is a separate service.' },
-      { name: 'ISO 27001:2022', href: '/compliance/iso-27001', how: 'Evidence for Annex A 8.8 and 8.20 on vulnerabilities and network security.' },
-      { name: 'SOC 2', href: '/compliance/soc-2', how: 'Supports vulnerability management criteria for internet-facing systems.' },
-      { name: 'CERT-In directions', href: '/compliance/cert-in', how: 'Supports vulnerability management of internet-facing infrastructure.' },
+      { name: 'PCI DSS v4.0', how: 'External penetration testing under Requirement 11.4. Quarterly external scans must come from a PCI SSC Approved Scanning Vendor, which is a separate service.' },
+      { name: 'ISO 27001:2022', how: 'Evidence for Annex A 8.8 and 8.20 on vulnerabilities and network security.' },
+      { name: 'SOC 2', how: 'Supports vulnerability management criteria for internet-facing systems.' },
+      { name: 'CERT-In directions', how: 'Supports vulnerability management of internet-facing infrastructure.' },
       { name: 'Cyber insurance', how: 'Insurers commonly ask about exposed RDP, VPN patching and MFA on remote access.' },
       { name: 'Customer questionnaires', how: 'A recent external test report answers one of the most frequent vendor-security questions.' },
     ],
@@ -202,7 +202,7 @@ export const networkExternal: ServiceContent = {
   related: {
     services: ['/cybersecurity/penetration-testing/network/internal', '/cybersecurity/penetration-testing/network', '/cybersecurity/vulnerability-assessment', '/cybersecurity/penetration-testing/cloud'],
     industries: [industries.manufacturing, industries.saas, industries.ecommerce, industries.healthcare],
-    posts: [posts.internalVsExternal, posts.whatIsVapt, posts.vaptCost],
+    posts: [posts.internalVsExternal, posts.whatIsVapt, posts.owaspLlm],
   },
 
   cta: {

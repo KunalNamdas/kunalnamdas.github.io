@@ -1,16 +1,14 @@
-import { whatsappLink } from '@/config/site'
-import { ShortLeadForm } from '@/components/forms/ShortLeadForm'
-import { Button } from '@/components/ui/Button'
+import { ContactChannels } from '@/components/sections/ContactChannels'
 import { Icon } from '@/components/ui/Icon'
 import { GridBackground, RedGlow } from '@/components/backgrounds/Backgrounds'
 import { Scramble } from '@/components/motion/Scramble'
 
-/** Section 8.18: full-width red-glow CTA with the inline short form (+ WhatsApp when configured). */
+/** Full-width red-glow CTA with static contact channels. */
 export function FinalCta({
   title = 'Find your weaknesses before',
   highlight = 'attackers',
   suffix = ' do.',
-  description = 'Tell us what you’re building. You’ll get a scoped plan and a fixed quote, usually within 24 hours.',
+  description = 'Tell me what you are building: an AI product, an API, a cloud platform. You get a scoped plan and a clear proposal, usually within a day.',
 }: {
   title?: string
   highlight?: string
@@ -18,7 +16,6 @@ export function FinalCta({
   suffix?: string
   description?: string
 }) {
-  const wa = whatsappLink('Hi Zenforce, I’d like a quote for a security assessment.')
   return (
     <section aria-labelledby="cta-title" className="relative overflow-hidden border-t border-line py-20 md:py-28">
       <GridBackground scan={false} />
@@ -31,22 +28,17 @@ export function FinalCta({
           </h2>
           <p className="mt-6 max-w-lg text-lg text-text-1">{description}</p>
           <ul className="mt-8 space-y-3 text-text-1">
-            {['Free 30-minute scoping call with a tester, not a salesperson', 'Fixed quote with a written scope', 'One retest of reported findings included'].map((t) => (
+            {['You talk to the tester doing the work, not a salesperson', 'Written scope and rules of engagement before any testing', 'One retest of reported findings included'].map((t) => (
               <li key={t} className="flex gap-3">
                 <Icon name="check" className="mt-0.5 h-5 w-5 text-red-400" />
                 {t}
               </li>
             ))}
           </ul>
-          {wa && (
-            <Button href={wa} variant="ghost" className="mt-8" data-event="whatsapp_click">
-              <Icon name="whatsapp" className="h-4 w-4" /> Chat on WhatsApp
-            </Button>
-          )}
         </div>
         <div className="rounded-3xl border border-line bg-bg-1/85 p-6 shadow-[0_40px_120px_-40px_rgb(225_6_0/0.55)] backdrop-blur-md md:p-8">
-          <p className="mb-6 font-display text-xl font-semibold text-text-0">Request a quote</p>
-          <ShortLeadForm idPrefix="cta" />
+          <p className="mb-6 font-display text-xl font-semibold text-text-0">Start a conversation</p>
+          <ContactChannels compact />
         </div>
       </div>
     </section>

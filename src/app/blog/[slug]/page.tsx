@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = await getPost((await params).slug)
   if (!p) return {}
   const path = `/blog/${p.meta.slug}`
-  const base = pageMetadata({ title: p.meta.seoTitle, description: p.meta.description, path, ogType: 'article', ogImage: `/og${path}` })
+  const base = pageMetadata({ title: p.meta.seoTitle, description: p.meta.description, path, ogType: 'article', ogImage: `/og${path}.png` })
   const author = getAuthor(p.meta.author)!
   return {
     ...base,
@@ -108,7 +108,7 @@ export default async function Page({ params }: Props) {
           </div>
           <div className="min-w-0 lg:col-span-5">
             <div className="relative aspect-[1200/630] overflow-hidden rounded-2xl border border-line bg-bg-0 shadow-2xl shadow-black/40">
-              <Image src={`/og${path}`} alt={`${meta.keyword}: cover image for “${meta.title}”`} fill sizes="(min-width: 1024px) 480px, 100vw" className="object-cover" />
+              <Image src={`/og${path}.png`} alt={`${meta.keyword}: cover image for “${meta.title}”`} fill sizes="(min-width: 1024px) 480px, 100vw" className="object-cover" />
             </div>
           </div>
         </div>
@@ -218,7 +218,7 @@ export default async function Page({ params }: Props) {
           '@id': `${url}#article`,
           headline: meta.title,
           description: meta.description,
-          image: absoluteUrl(`/og${path}`),
+          image: absoluteUrl(`/og${path}.png`),
           url,
           mainEntityOfPage: url,
           datePublished: meta.published,

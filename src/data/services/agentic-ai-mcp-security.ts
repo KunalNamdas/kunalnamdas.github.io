@@ -12,7 +12,7 @@ export const agenticAiMcpSecurity: ServiceContent = {
     { name: 'Agentic AI & MCP security', path: '/ai-security/agentic-ai-mcp-security' },
   ],
   meta: {
-    title: 'Agentic AI Security & MCP Server Testing | Zenforce',
+    title: 'Agentic AI Security & MCP Server Testing | Kunal Namdas',
     description: 'Agentic AI security testing for agents, tool calling and MCP servers: indirect prompt injection, excessive agency and data exfiltration. Get a fixed quote.',
   },
   ctaLabel: 'Get your agent security quote',
@@ -155,10 +155,10 @@ export const agenticAiMcpSecurity: ServiceContent = {
   compliance: {
     intro: 'Agents that touch personal or financial data bring existing obligations with them.',
     items: [
-      { name: 'ISO/IEC 42001', href: '/compliance/iso-42001', how: 'Evidence of risk treatment for autonomous AI systems.' },
-      { name: 'SOC 2', href: '/compliance/soc-2', how: 'Shows logical access and change controls cover agent actions.' },
-      { name: 'DPDP Act 2023', href: '/compliance/dpdp-act', how: 'Safeguards for personal data agents can read and send.' },
-      { name: 'ISO 27001:2022', href: '/compliance/iso-27001', how: 'Access control and technical vulnerability evidence for agent infrastructure.' },
+      { name: 'ISO/IEC 42001', how: 'Evidence of risk treatment for autonomous AI systems.' },
+      { name: 'SOC 2', how: 'Shows logical access and change controls cover agent actions.' },
+      { name: 'DPDP Act 2023', how: 'Safeguards for personal data agents can read and send.' },
+      { name: 'ISO 27001:2022', how: 'Access control and technical vulnerability evidence for agent infrastructure.' },
       { name: 'EU AI Act', how: 'Human oversight and robustness expectations, depending on your use case.' },
     ],
   },

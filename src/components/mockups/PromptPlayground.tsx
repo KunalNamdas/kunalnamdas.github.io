@@ -193,7 +193,7 @@ export function PromptPlayground({ compact = false, className }: { compact?: boo
           )}
         >
           <span>
-            <span className="block text-sm font-semibold text-text-0">Zenforce fix applied</span>
+            <span className="block text-sm font-semibold text-text-0">Fix applied</span>
             <span className="block text-xs text-text-2">{fixed ? 'Guardrails on' : 'Vulnerable configuration'}</span>
           </span>
           <span aria-hidden className={cn('relative h-6 w-11 rounded-full transition-colors', fixed ? 'bg-success' : 'bg-line-strong')}>

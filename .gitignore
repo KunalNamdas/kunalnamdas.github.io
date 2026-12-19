@@ -18,3 +18,8 @@ npm-debug.log*
 .vercel
 .env*
 !.env.example
+!.env.production
+
+# Personal photo from the old static site: kept locally, never published
+docs/archive/static-v1/assets/img/kunal-namdas*
+docs/archive/static-v1/assets/img/og-home.jpg

@@ -12,7 +12,7 @@ export const penetrationTesting: ServiceContent = {
     { name: 'Penetration testing', path: '/cybersecurity/penetration-testing' },
   ],
   meta: {
-    title: 'Penetration Testing Services | Manual-First | Zenforce',
+    title: 'Penetration Testing Services | Manual-First | Kunal Namdas',
     description: 'Manual-first penetration testing services for web apps, APIs, mobile, cloud and networks, with developer-ready reports and a free retest. Get a fixed quote.',
   },
   ctaLabel: 'Get a penetration testing quote',
@@ -39,7 +39,7 @@ export const penetrationTesting: ServiceContent = {
     body: [
       'Penetration testing is an authorised, simulated attack on your systems, carried out to find and prove the weaknesses a real adversary would use. The defining word is "prove". A pentest does not stop at listing what might be wrong; it demonstrates what can actually be done, how far it goes and what it would cost you.',
       'It is different from a vulnerability scan, which is automated and broad but shallow, and from a red team engagement, which tests your detection and response against a stealthy adversary over weeks. A penetration test sits in the middle: focused on a defined scope, thorough, time-boxed and designed to find as many meaningful weaknesses as possible.',
-      'At Zenforce, every test is manual-first. Automated tools give us coverage and speed, but the findings that matter, such as broken authorisation, business-logic abuse and chained attack paths, come from people who understand how your product and infrastructure are supposed to work and look for ways to make them do something else.',
+      'Every test I run is manual-first. Automated tools give us coverage and speed, but the findings that matter, such as broken authorisation, business-logic abuse and chained attack paths, come from people who understand how your product and infrastructure are supposed to work and look for ways to make them do something else.',
       'You get a named lead tester, same-day alerts for critical issues, a report written for both developers and executives, a walkthrough call and a free retest. That is the difference between a document you file and a test that makes you measurably harder to breach.',
     ],
     glance: [
@@ -74,7 +74,7 @@ export const penetrationTesting: ServiceContent = {
   },
 
   checklist: {
-    title: 'What every Zenforce pentest includes',
+    title: 'What every pentest includes',
     intro: 'Whatever the asset, these are the commitments behind every engagement.',
     groups: [
       { title: 'Before testing', items: ['NDA before we discuss details', 'Scoping call with a tester, not a salesperson', 'Written scope, rules of engagement and fixed quote', 'Test-account and access checklist', 'Named lead tester and shared channel'] },
@@ -162,12 +162,12 @@ export const penetrationTesting: ServiceContent = {
   compliance: {
     intro: 'Penetration testing is required or strongly expected by most frameworks. We map findings and evidence to the ones you care about.',
     items: [
-      { name: 'ISO 27001:2022', href: '/compliance/iso-27001', how: 'Technical vulnerability management and security testing controls in Annex A.' },
-      { name: 'SOC 2', href: '/compliance/soc-2', how: 'Monitoring and vulnerability management criteria (CC4, CC7).' },
-      { name: 'PCI DSS v4.0', href: '/compliance/pci-dss', how: 'Requirement 11.4 internal, external, application and segmentation testing.' },
-      { name: 'CERT-In, RBI, SEBI CSCRF', href: '/compliance/cert-in', how: 'Indian regulatory VAPT expectations. Where an empanelled auditor is mandatory, we tell you upfront.' },
-      { name: 'DPDP Act 2023', href: '/compliance/dpdp-act', how: 'Evidence of reasonable security safeguards for personal data.' },
-      { name: 'HIPAA & GDPR', href: '/compliance/hipaa', how: 'Regular evaluation and testing of safeguards for health and personal data.' },
+      { name: 'ISO 27001:2022', how: 'Technical vulnerability management and security testing controls in Annex A.' },
+      { name: 'SOC 2', how: 'Monitoring and vulnerability management criteria (CC4, CC7).' },
+      { name: 'PCI DSS v4.0', how: 'Requirement 11.4 internal, external, application and segmentation testing.' },
+      { name: 'CERT-In, RBI, SEBI CSCRF', how: 'Indian regulatory VAPT expectations. Where an empanelled auditor is mandatory, we tell you upfront.' },
+      { name: 'DPDP Act 2023', how: 'Evidence of reasonable security safeguards for personal data.' },
+      { name: 'HIPAA & GDPR', how: 'Regular evaluation and testing of safeguards for health and personal data.' },
     ],
   },
 
@@ -187,7 +187,7 @@ export const penetrationTesting: ServiceContent = {
   related: {
     services: ['/cybersecurity/vapt', '/cybersecurity/vulnerability-assessment', '/cybersecurity/red-teaming', '/cybersecurity/secure-code-review'],
     industries: [industries.fintech, industries.saas, industries.healthcare, industries.ecommerce],
-    posts: [posts.whatIsVapt, posts.vaptCost, posts.chooseVaptPune],
+    posts: [posts.whatIsVapt, posts.owaspLlm, posts.pentestChatbot],
   },
 
   cta: {

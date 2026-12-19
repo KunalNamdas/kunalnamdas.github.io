@@ -6,26 +6,25 @@ import { Hero } from '@/components/sections/Hero'
 import { ProofStrip } from '@/components/sections/ProofStrip'
 import { ServicesGrid } from '@/components/sections/ServicesGrid'
 import { AiSpotlight } from '@/components/sections/AiSpotlight'
-import { ComplianceSection } from '@/components/sections/ComplianceSection'
 import { ProcessTimeline } from '@/components/sections/ProcessTimeline'
 import { FindingSection } from '@/components/sections/FindingSection'
 import { AttackPath } from '@/components/sections/AttackPath'
-import { Industries } from '@/components/sections/Industries'
 import { CaseStudyCarousel } from '@/components/sections/CaseStudyCarousel'
-import { WhyZenforce } from '@/components/sections/WhyZenforce'
+import { WhyMe } from '@/components/sections/WhyMe'
 import { TrustProof } from '@/components/sections/TrustProof'
 import { ResourcesPreview } from '@/components/sections/ResourcesPreview'
 import { FaqSection } from '@/components/sections/FaqSection'
 import { FinalCta } from '@/components/sections/FinalCta'
 
 export const metadata: Metadata = pageMetadata({
-  title: 'VAPT Company in Pune | Penetration Testing | Zenforce',
+  title: 'Kunal Namdas | AI & LLM Security, Red Teaming & Pentesting',
   description:
-    'Manual-first VAPT and penetration testing from Pune for web apps, APIs, cloud and AI/LLM systems, with compliance-ready reports and a free retest. Get a quote.',
+    'Kunal Namdas is an offensive security specialist: AI and LLM security testing, AI red teaming, red teaming, and web, API, network and cloud penetration testing.',
   path: '/',
+  ogImage: '/og/home.png',
 })
 
-/** Homepage: spec section 8, in order. */
+/** Homepage. Full redesign lands in Phase 2 (docs/KUNAL-WEB-PLAN.md). */
 export default function HomePage() {
   return (
     <>
@@ -34,17 +33,15 @@ export default function HomePage() {
       <ProofStrip />
       <ServicesGrid />
       <AiSpotlight />
-      <ComplianceSection />
       <ProcessTimeline />
       {/* Below ProcessTimeline (the only ScrollTrigger user), so skipped rendering cannot shift its trigger positions */}
       <div className="cv-auto">
         <FindingSection />
         <AttackPath />
-        <Industries />
         <CaseStudyCarousel />
       </div>
       <div className="cv-auto">
-        <WhyZenforce />
+        <WhyMe />
         <TrustProof />
         <ResourcesPreview />
       </div>

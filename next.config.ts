@@ -1,36 +1,26 @@
 import type { NextConfig } from 'next'
 import createMDX from '@next/mdx'
-import { securityHeaders, crossOriginAssetPaths } from './src/lib/security-headers'
-import { legacyRedirects } from './src/lib/redirects'
 
+/**
+ * Static export for GitHub Pages (kunalnamdas.github.io).
+ * `next build` writes the whole site to ./out. Static export has no server, so
+ * there are no headers(), redirects(), API routes or on-demand image
+ * optimisation (see node_modules/next/dist/docs/app/guides/static-exports.md).
+ * GitHub Pages serves /about from out/about.html, so trailingSlash stays false.
+ */
 const nextConfig: NextConfig = {
+  output: 'export',
   pageExtensions: ['ts', 'tsx', 'md', 'mdx'],
   poweredByHeader: false,
   reactStrictMode: true,
   trailingSlash: false,
   experimental: {
-    // Tailwind CSS is small; inlining removes the render-blocking stylesheet round trip for first-time visitors (most B2B traffic)
+    // Tailwind CSS is small; inlining removes the render-blocking stylesheet round trip
     inlineCss: true,
   },
-  // Build-time PDFs (scripts/build-pdfs.mjs) released by the gated download route
-  outputFileTracingIncludes: {
-    '/api/download': ['./.generated/downloads/**/*'],
-  },
   images: {
-    formats: ['image/avif', 'image/webp'],
-    qualities: [60, 75, 90],
-  },
-  async headers() {
-    return [
-      { source: '/:path*', headers: securityHeaders },
-      ...crossOriginAssetPaths.map((source) => ({
-        source,
-        headers: [{ key: 'Cross-Origin-Resource-Policy', value: 'cross-origin' }],
-      })),
-    ]
-  },
-  async redirects() {
-    return legacyRedirects
+    // No image server on GitHub Pages: images ship as-is (pre-optimise them in /public)
+    unoptimized: true,
   },
 }
 

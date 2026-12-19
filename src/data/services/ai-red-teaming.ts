@@ -12,7 +12,7 @@ export const aiRedTeaming: ServiceContent = {
     { name: 'AI red teaming', path: '/ai-security/ai-red-teaming' },
   ],
   meta: {
-    title: 'AI Red Teaming Services: Jailbreaks & Guardrails | Zenforce',
+    title: 'AI Red Teaming Services: Jailbreaks & Guardrails',
     description: 'AI red teaming that stress-tests your guardrails: jailbreaks, multi-turn manipulation and harmful output, with measured attack success rates. Get a quote.',
   },
   ctaLabel: 'Plan your AI red team',
@@ -157,10 +157,10 @@ export const aiRedTeaming: ServiceContent = {
   compliance: {
     intro: 'Red-teaming evidence is increasingly expected by AI governance frameworks.',
     items: [
-      { name: 'ISO/IEC 42001', href: '/compliance/iso-42001', how: 'Evidence for AI risk assessment and verification of risk treatment.' },
+      { name: 'ISO/IEC 42001', how: 'Evidence for AI risk assessment and verification of risk treatment.' },
       { name: 'EU AI Act', how: 'Adversarial testing is expected for general-purpose models with systemic risk and supports robustness for high-risk systems.' },
       { name: 'NIST AI RMF & AI 600-1', how: 'Supports Measure and Manage functions for GenAI risks.' },
-      { name: 'DPDP Act 2023', href: '/compliance/dpdp-act', how: 'Relevant where assistants handle personal or children’s data.' },
+      { name: 'DPDP Act 2023', how: 'Relevant where assistants handle personal or children’s data.' },
     ],
   },
 
@@ -179,7 +179,7 @@ export const aiRedTeaming: ServiceContent = {
   related: {
     services: ['/ai-security/llm-penetration-testing', '/ai-security/ai-governance', '/ai-security/agentic-ai-mcp-security', '/cybersecurity/red-teaming'],
     industries: [industries.edtech, industries.healthcare, industries.fintech, industries.saas],
-    posts: [posts.owaspLlm, posts.pentestChatbot, posts.dpdpChecklist],
+    posts: [posts.owaspLlm, posts.pentestChatbot, posts.apiChecklist],
   },
 
   cta: {

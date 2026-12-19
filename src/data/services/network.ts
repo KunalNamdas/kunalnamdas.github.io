@@ -13,7 +13,7 @@ export const network: ServiceContent = {
     { name: 'Network', path: '/cybersecurity/penetration-testing/network' },
   ],
   meta: {
-    title: 'Network Penetration Testing Services | Zenforce',
+    title: 'Network Penetration Testing Services | Kunal Namdas',
     description: 'Network penetration testing for internal and external infrastructure: Active Directory, VPNs, firewalls, segmentation and OT boundaries. Get a fixed quote.',
   },
   ctaLabel: 'Get your network pentest quote',
@@ -187,12 +187,12 @@ export const network: ServiceContent = {
   compliance: {
     intro: 'Network testing is a standard requirement or strong expectation in most security frameworks.',
     items: [
-      { name: 'ISO 27001:2022', href: '/compliance/iso-27001', how: 'Evidence for Annex A 8.8 (technical vulnerabilities), 8.20 (network security) and 8.22 (segregation of networks).' },
-      { name: 'PCI DSS v4.0', href: '/compliance/pci-dss', how: 'Internal and external penetration testing and segmentation testing under Requirement 11.4.' },
-      { name: 'CERT-In directions', href: '/compliance/cert-in', how: 'Supports vulnerability management and incident-readiness expectations. If an empanelled auditor is required, we flag it at scoping.' },
-      { name: 'RBI & SEBI CSCRF', href: '/compliance/rbi', how: 'Infrastructure VAPT expectations for regulated entities.' },
-      { name: 'NIST CSF 2.0', href: '/compliance/nist-csf', how: 'Informs the Identify (risk assessment) and Protect functions with tested evidence.' },
-      { name: 'SOC 2', href: '/compliance/soc-2', how: 'Supports vulnerability management criteria for in-scope infrastructure.' },
+      { name: 'ISO 27001:2022', how: 'Evidence for Annex A 8.8 (technical vulnerabilities), 8.20 (network security) and 8.22 (segregation of networks).' },
+      { name: 'PCI DSS v4.0', how: 'Internal and external penetration testing and segmentation testing under Requirement 11.4.' },
+      { name: 'CERT-In directions', how: 'Supports vulnerability management and incident-readiness expectations. If an empanelled auditor is required, we flag it at scoping.' },
+      { name: 'RBI & SEBI CSCRF', how: 'Infrastructure VAPT expectations for regulated entities.' },
+      { name: 'NIST CSF 2.0', how: 'Informs the Identify (risk assessment) and Protect functions with tested evidence.' },
+      { name: 'SOC 2', how: 'Supports vulnerability management criteria for in-scope infrastructure.' },
     ],
   },
 
@@ -211,7 +211,7 @@ export const network: ServiceContent = {
   related: {
     services: ['/cybersecurity/penetration-testing/network/internal', '/cybersecurity/penetration-testing/network/external', '/cybersecurity/vulnerability-assessment', '/cybersecurity/red-teaming'],
     industries: [industries.manufacturing, industries.banking, industries.healthcare, industries.government],
-    posts: [posts.internalVsExternal, posts.whatIsVapt, posts.chooseVaptPune],
+    posts: [posts.internalVsExternal, posts.whatIsVapt, posts.pentestChatbot],
   },
 
   cta: {

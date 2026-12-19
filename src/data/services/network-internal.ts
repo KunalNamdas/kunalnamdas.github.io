@@ -14,7 +14,7 @@ export const networkInternal: ServiceContent = {
     { name: 'Internal', path: '/cybersecurity/penetration-testing/network/internal' },
   ],
   meta: {
-    title: 'Internal Network Penetration Testing | Zenforce',
+    title: 'Internal Network Penetration Testing | Kunal Namdas',
     description: 'Internal network penetration testing from an assumed-breach foothold: Active Directory attack paths, lateral movement and segmentation, remote or on-site.',
   },
   ctaLabel: 'Get your internal pentest quote',
@@ -180,11 +180,11 @@ export const networkInternal: ServiceContent = {
   compliance: {
     intro: 'Internal testing provides evidence that is hard to obtain any other way.',
     items: [
-      { name: 'PCI DSS v4.0', href: '/compliance/pci-dss', how: 'Internal penetration testing and segmentation testing of the cardholder data environment under Requirement 11.4.' },
-      { name: 'ISO 27001:2022', href: '/compliance/iso-27001', how: 'Evidence for Annex A 8.2 (privileged access), 8.8, 8.20 and 8.22.' },
-      { name: 'RBI & SEBI CSCRF', href: '/compliance/rbi', how: 'Infrastructure VAPT for regulated entities. Where an empanelled auditor is required, we flag it at scoping.' },
-      { name: 'NIST CSF 2.0', href: '/compliance/nist-csf', how: 'Tests Protect and Detect outcomes with real attack techniques.' },
-      { name: 'CERT-In directions', href: '/compliance/cert-in', how: 'Supports incident readiness and logging expectations with evidence of what is detected.' },
+      { name: 'PCI DSS v4.0', how: 'Internal penetration testing and segmentation testing of the cardholder data environment under Requirement 11.4.' },
+      { name: 'ISO 27001:2022', how: 'Evidence for Annex A 8.2 (privileged access), 8.8, 8.20 and 8.22.' },
+      { name: 'RBI & SEBI CSCRF', how: 'Infrastructure VAPT for regulated entities. Where an empanelled auditor is required, we flag it at scoping.' },
+      { name: 'NIST CSF 2.0', how: 'Tests Protect and Detect outcomes with real attack techniques.' },
+      { name: 'CERT-In directions', how: 'Supports incident readiness and logging expectations with evidence of what is detected.' },
       { name: 'Cyber insurance', how: 'Many insurers now ask about AD hardening, MFA on admin access and recent internal testing.' },
     ],
   },
@@ -203,7 +203,7 @@ export const networkInternal: ServiceContent = {
   related: {
     services: ['/cybersecurity/penetration-testing/network/external', '/cybersecurity/penetration-testing/network', '/cybersecurity/red-teaming', '/cybersecurity/vulnerability-assessment'],
     industries: [industries.manufacturing, industries.banking, industries.insurance, industries.government],
-    posts: [posts.internalVsExternal, posts.chooseVaptPune, posts.whatIsVapt],
+    posts: [posts.internalVsExternal, posts.pentestChatbot, posts.whatIsVapt],
   },
 
   cta: {

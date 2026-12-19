@@ -77,7 +77,7 @@ export const fieldNoteMetaSchema = z.object({
 export type FieldNoteMeta = z.infer<typeof fieldNoteMetaSchema>
 
 /** Blog categories (slugs); names, icons and SEO copy live in src/data/blog.ts. */
-export const blogCategorySlugs = ['vapt-pentesting', 'ai-security', 'compliance', 'cloud-security', 'buyer-guides'] as const
+export const blogCategorySlugs = ['ai-security', 'vapt-pentesting', 'cloud-security'] as const
 
 export const blogPostMetaSchema = z.object({
   slug: z.string().regex(/^[a-z0-9-]+$/),
@@ -89,7 +89,7 @@ export const blogPostMetaSchema = z.object({
   category: z.enum(blogCategorySlugs),
   tags: z.array(z.string()).min(2).max(6),
   /** Author slug from src/data/blog.ts (a real team member, or the team fallback) */
-  author: z.string().default('zenforce-team'),
+  author: z.string().default('kunal-namdas'),
   /** "Reviewed by" line: only a real team member's slug, never invented */
   reviewer: z.string().optional(),
   published: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),

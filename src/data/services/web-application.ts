@@ -13,7 +13,7 @@ export const webApplication: ServiceContent = {
     { name: 'Web application', path: '/cybersecurity/penetration-testing/web-application' },
   ],
   meta: {
-    title: 'Web Application Penetration Testing Services | Zenforce',
+    title: 'Web Application Penetration Testing Services | Kunal Namdas',
     description: 'Manual-first web application penetration testing for business logic, auth and injection flaws, mapped to OWASP WSTG and ASVS. Free retest. Get a quote.',
   },
   ctaLabel: 'Get your web app pentest quote',
@@ -155,7 +155,7 @@ export const webApplication: ServiceContent = {
     ],
     mockup: {
       kind: 'request',
-      title: 'proxy · checkout · finding ZF-WEB-03',
+      title: 'proxy · checkout · finding KN-WEB-03',
       request: ['POST /api/cart/checkout HTTP/2', 'Host: shop.example', 'Cookie: session=6f1c…', 'Content-Type: application/json', '', '{"items":[{"sku":"A-114","qty":2,', ' "unit_price":1}],"coupon":"WELCOME10"}'],
       response: ['HTTP/2 200 OK', 'Content-Type: application/json', '', '{"order_id":"ORD-88412",', ' "total":2.00, "currency":"INR",', ' "status":"payment_captured"}'],
       mark: ['"unit_price":1', '"total":2.00'],
@@ -187,12 +187,12 @@ export const webApplication: ServiceContent = {
   compliance: {
     intro: 'A web application pentest is one of the most frequently requested pieces of evidence in audits and customer reviews. Here is where it fits.',
     items: [
-      { name: 'ISO 27001:2022', href: '/compliance/iso-27001', how: 'Supports Annex A 8.8 (technical vulnerabilities) and 8.29 (security testing in development and acceptance).' },
-      { name: 'SOC 2', href: '/compliance/soc-2', how: 'Evidence for CC4.1 and CC7.1 monitoring and vulnerability management criteria.' },
-      { name: 'PCI DSS v4.0', href: '/compliance/pci-dss', how: 'Covers application-layer testing under Requirement 11.4 for apps in or connected to the cardholder data environment.' },
-      { name: 'DPDP Act 2023', href: '/compliance/dpdp-act', how: 'Demonstrates the reasonable security safeguards the Act expects for personal data.' },
-      { name: 'RBI & SEBI CSCRF', href: '/compliance/rbi', how: 'Application security testing for regulated entities. Where an empanelled auditor is mandatory, we tell you at scoping.' },
-      { name: 'GDPR', href: '/compliance/gdpr', how: 'Article 32 asks for regular testing of the effectiveness of security measures.' },
+      { name: 'ISO 27001:2022', how: 'Supports Annex A 8.8 (technical vulnerabilities) and 8.29 (security testing in development and acceptance).' },
+      { name: 'SOC 2', how: 'Evidence for CC4.1 and CC7.1 monitoring and vulnerability management criteria.' },
+      { name: 'PCI DSS v4.0', how: 'Covers application-layer testing under Requirement 11.4 for apps in or connected to the cardholder data environment.' },
+      { name: 'DPDP Act 2023', how: 'Demonstrates the reasonable security safeguards the Act expects for personal data.' },
+      { name: 'RBI & SEBI CSCRF', how: 'Application security testing for regulated entities. Where an empanelled auditor is mandatory, we tell you at scoping.' },
+      { name: 'GDPR', how: 'Article 32 asks for regular testing of the effectiveness of security measures.' },
     ],
   },
 
@@ -212,7 +212,7 @@ export const webApplication: ServiceContent = {
   related: {
     services: ['/cybersecurity/penetration-testing/api', '/cybersecurity/secure-code-review', '/cybersecurity/vapt', '/cybersecurity/penetration-testing/cloud'],
     industries: [industries.saas, industries.fintech, industries.ecommerce, industries.healthcare],
-    posts: [posts.whatIsVapt, posts.apiChecklist, posts.vaptCost],
+    posts: [posts.whatIsVapt, posts.apiChecklist, posts.owaspLlm],
   },
 
   cta: {

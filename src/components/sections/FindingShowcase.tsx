@@ -110,7 +110,7 @@ export function FindingShowcase() {
       <div className="[perspective:1400px]">
         <div className="rounded-2xl border border-line bg-bg-2 shadow-[0_40px_100px_-40px_rgb(225_6_0/0.5)]">
           <div className="flex flex-wrap items-center gap-3 border-b border-line px-5 py-4">
-            <span className="font-mono text-xs text-text-2">ZF-DEMO-014</span>
+            <span className="font-mono text-xs text-text-2">KN-DEMO-014</span>
             <SeverityBadge severity="critical" />
             <span className="text-sm font-semibold text-text-0">Broken object-level authorisation (IDOR) in KYC endpoint</span>
             <Badge variant={face === 'Retest' ? 'success' : 'red'} className="ml-auto">{face === 'Retest' ? 'Closed' : 'Open'}</Badge>

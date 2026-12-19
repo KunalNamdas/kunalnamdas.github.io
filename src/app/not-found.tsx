@@ -5,13 +5,13 @@ import { GridBackground, RedGlow } from '@/components/backgrounds/Backgrounds'
 import { TerminalSearch } from '@/components/errors/TerminalSearch'
 import { Icon } from '@/components/ui/Icon'
 
-export const metadata: Metadata = { title: { absolute: 'Access denied: 404 | Zenforce' }, robots: { index: false, follow: true } }
+export const metadata: Metadata = { title: { absolute: 'Access denied: 404 | Kunal Namdas' }, robots: { index: false, follow: true } }
 
 const popular = [
   { href: '/cybersecurity/vapt', label: 'VAPT services' },
   { href: '/cybersecurity/penetration-testing', label: 'Penetration testing' },
   { href: '/ai-security', label: 'AI / LLM security' },
-  { href: '/compliance', label: 'Compliance readiness' },
+  { href: '/cybersecurity/red-teaming', label: 'Red teaming' },
   { href: '/resources/sample-security-report', label: 'Sample VAPT report' },
   { href: '/blog', label: 'Blog' },
 ]

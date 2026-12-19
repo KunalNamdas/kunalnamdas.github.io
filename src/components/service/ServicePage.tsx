@@ -360,7 +360,7 @@ export function ServicePage({ s }: { s: ServiceContent }) {
           <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-text-2">
             {site.promises.ndaBeforeScoping && <li>✓ NDA before scoping</li>}
             {site.promises.freeRetest && <li>✓ One retest of reported findings included</li>}
-            <li>✓ Fixed quote within {site.promises.quoteTurnaroundHours} hours of scoping</li>
+            <li>✓ Fixed quote within {site.promises.replyWithinBusinessHours} hours of scoping</li>
           </ul>
         </div>
       </section>
@@ -426,19 +426,12 @@ export function ServicePage({ s }: { s: ServiceContent }) {
                       </Link>
                     </li>
                   ))}
-                  <li>
-                    <Link href="/locations/pune" className="text-text-0 underline-offset-4 hover:text-red-400 hover:underline">
-                      Penetration testing company in Pune
-                    </Link>
-                  </li>
                 </ul>
                 <p className="mt-6 font-mono text-[0.65rem] tracking-[0.2em] text-text-2 uppercase">Industries</p>
                 <ul className="mt-3 flex flex-wrap gap-2">
                   {s.related.industries.map((i) => (
-                    <li key={i.href}>
-                      <Link href={i.href} className="block rounded-full border border-line px-3 py-1 text-xs text-text-1 hover:border-red-400/60 hover:text-text-0">
-                        {i.name}
-                      </Link>
+                    <li key={i.href} className="rounded-full border border-line px-3 py-1 text-xs text-text-1">
+                      {i.name}
                     </li>
                   ))}
                 </ul>

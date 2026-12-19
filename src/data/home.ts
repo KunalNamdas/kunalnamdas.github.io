@@ -112,7 +112,7 @@ export const frameworks: Framework[] = [
       { phase: 'Stage 1 & Stage 2 audit by an accredited certification body', weeks: 'Wk 13+' },
     ],
     help: 'We build the ISMS with you, run the VAPT and internal audit, and support you through both audit stages.',
-    note: 'Certificates are issued by accredited certification bodies, not by Zenforce.',
+    note: 'Certificates are issued by accredited certification bodies, not by any tester.',
   },
   {
     id: 'soc-1',
@@ -263,15 +263,15 @@ export const industries = [
 
 /* ───────── Comparison table (8.13) ───────── */
 export type Cell = 'yes' | 'no' | 'partial' | string
-export const comparison: { feature: string; scanner: Cell; vendor: Cell; zenforce: Cell }[] = [
-  { feature: 'Manual business-logic testing', scanner: 'no', vendor: 'partial', zenforce: 'yes' },
-  { feature: 'Every finding manually verified', scanner: 'no', vendor: 'partial', zenforce: 'yes' },
-  { feature: 'Free retest of reported findings', scanner: 'n/a', vendor: 'Often extra', zenforce: 'yes' },
-  { feature: 'Findings mapped to compliance controls', scanner: 'no', vendor: 'partial', zenforce: 'yes' },
-  { feature: 'Developer-ready fixes with code examples', scanner: 'Generic', vendor: 'partial', zenforce: 'yes' },
-  { feature: 'Executive summary for leadership', scanner: 'no', vendor: 'yes', zenforce: 'yes' },
-  { feature: 'AI / LLM application testing', scanner: 'no', vendor: 'Rare', zenforce: 'yes' },
-  { feature: 'Engineer access during remediation', scanner: 'no', vendor: 'Limited', zenforce: 'yes' },
+export const comparison: { feature: string; scanner: Cell; vendor: Cell; kunal: Cell }[] = [
+  { feature: 'Manual business-logic testing', scanner: 'no', vendor: 'partial', kunal: 'yes' },
+  { feature: 'Every finding manually verified', scanner: 'no', vendor: 'partial', kunal: 'yes' },
+  { feature: 'Free retest of reported findings', scanner: 'n/a', vendor: 'Often extra', kunal: 'yes' },
+  { feature: 'Findings mapped to compliance controls', scanner: 'no', vendor: 'partial', kunal: 'yes' },
+  { feature: 'Developer-ready fixes with code examples', scanner: 'Generic', vendor: 'partial', kunal: 'yes' },
+  { feature: 'Executive summary for leadership', scanner: 'no', vendor: 'yes', kunal: 'yes' },
+  { feature: 'AI / LLM application testing', scanner: 'no', vendor: 'Rare', kunal: 'yes' },
+  { feature: 'Engineer access during remediation', scanner: 'no', vendor: 'Limited', kunal: 'yes' },
 ]
 
 /* ───────── FAQ (8.17): plain strings, reused for FAQPage schema ───────── */

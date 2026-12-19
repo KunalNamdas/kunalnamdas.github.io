@@ -8,21 +8,19 @@ import { GridBackground } from '@/components/backgrounds/Backgrounds'
 import { getPosts } from '@/lib/blog'
 
 export const metadata: Metadata = pageMetadata({
-  title: 'Sitemap: Every Page on gozenforce.com | Zenforce',
-  description: 'The full HTML sitemap of gozenforce.com: penetration testing and AI security services, compliance, industries, locations, case studies, blog and company.',
+  title: 'Sitemap: Every Page | Kunal Namdas',
+  description: 'The full HTML sitemap of Kunal Namdas: AI & LLM security, AI red teaming, red teaming and pentesting services, case studies, research, blog and about pages.',
   path: '/sitemap',
-  ogImage: '/og/sitemap',
+  ogImage: '/og/sitemap.png',
 })
 
 const groupNames: Record<SitemapGroup, string> = {
-  services: 'Services and solutions',
-  compliance: 'Compliance',
-  locations: 'Locations',
+  services: 'AI security and offensive security',
   'case-studies': 'Case studies',
   blog: 'Blog',
-  pages: 'Company, resources and legal',
+  pages: 'About, research and legal',
 }
-const order: SitemapGroup[] = ['services', 'compliance', 'locations', 'pages', 'case-studies', 'blog']
+const order: SitemapGroup[] = ['services', 'case-studies', 'blog', 'pages']
 
 const humanize = (path: string) => {
   const last = path.split('/').filter(Boolean).at(-1) ?? 'Home'
@@ -46,7 +44,7 @@ export default async function Page() {
             Sitemap
           </h1>
           <p className="mt-5 max-w-2xl text-text-1">
-            Every page on gozenforce.com, grouped by section. Search engines can use the <a href="/sitemap.xml" className="text-red-400 underline decoration-red-400/40 underline-offset-2 hover:decoration-red-400">XML sitemap</a>.
+            Every page on this site, grouped by section. Search engines can use the <a href="/sitemap.xml" className="text-red-400 underline decoration-red-400/40 underline-offset-2 hover:decoration-red-400">XML sitemap</a>.
           </p>
         </div>
       </section>

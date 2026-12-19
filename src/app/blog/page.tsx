@@ -15,18 +15,18 @@ import { ORG_ID } from '@/lib/schema'
 import { absoluteUrl } from '@/lib/utils'
 
 export const metadata: Metadata = withFeed(pageMetadata({
-  title: 'Cybersecurity Blog: VAPT, AI & Compliance Guides | Zenforce',
+  title: 'Cybersecurity Blog: VAPT, AI & Compliance Guides',
   description: 'Cybersecurity blog from a Pune testing team: VAPT and pentest guides, LLM security, ISO 27001, SOC 2, DPDP and PCI DSS explained with sources you can check.',
   path: '/blog',
-  ogImage: '/og/blog',
+  ogImage: '/og/blog.png',
 }))
 
 function withFeed(m: Metadata): Metadata {
-  return { ...m, alternates: { ...m.alternates, types: { 'application/rss+xml': [{ url: '/blog/rss.xml', title: 'Zenforce cybersecurity blog' }] } } }
+  return { ...m, alternates: { ...m.alternates, types: { 'application/rss+xml': [{ url: '/blog/rss.xml', title: 'Kunal Namdas security blog' }] } } }
 }
 
 const faqs = [
-  { question: 'Who writes the Zenforce cybersecurity blog?', answer: 'The people who run our penetration tests and compliance projects. Each post lists its sources, and we update posts when a standard or regulation changes.' },
+  { question: 'Who writes the Kunal Namdas security blog?', answer: 'The people who run our penetration tests and compliance projects. Each post lists its sources, and we update posts when a standard or regulation changes.' },
   { question: 'How often do you publish?', answer: 'Roughly every two weeks. The content calendar favours questions we hear from clients, such as testing scope, audit preparation and new rules in India.' },
   { question: 'Can I suggest a topic?', answer: 'Yes. Send it through the contact page. If it is a question many teams share, we will write about it.' },
 ]
@@ -102,7 +102,7 @@ export default async function Page() {
           '@context': 'https://schema.org',
           '@type': 'Blog',
           '@id': absoluteUrl('/blog#blog'),
-          name: 'Zenforce cybersecurity blog',
+          name: 'Kunal Namdas security blog',
           url: absoluteUrl('/blog'),
           publisher: { '@id': ORG_ID },
           inLanguage: 'en-IN',

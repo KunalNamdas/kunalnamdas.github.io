@@ -48,8 +48,8 @@ export function WordmarkShape({ color, accent }: { color: string; accent: string
 
 type LogoProps = { className?: string; tone?: Tone; title?: string }
 
-/** Shield + Z mark only. */
-export function LogoMark({ className, tone = 'brand', title = 'Zenforce' }: LogoProps) {
+/** Shield + KN mark only. */
+export function LogoMark({ className, tone = 'brand', title = 'Kunal Namdas' }: LogoProps) {
   const id = useId().replace(/:/g, '')
   return (
     <svg viewBox={mark.viewBox} className={cn('h-8 w-8', className)} role="img" aria-label={title}>
@@ -58,8 +58,8 @@ export function LogoMark({ className, tone = 'brand', title = 'Zenforce' }: Logo
   )
 }
 
-/** Mark + "ZENFORCE" wordmark. */
-export function Logo({ className, tone = 'brand', title = 'Zenforce' }: LogoProps) {
+/** Mark + "KUNAL NAMDAS" wordmark. */
+export function Logo({ className, tone = 'brand', title = 'Kunal Namdas' }: LogoProps) {
   const id = useId().replace(/:/g, '')
   const c = toneColors[tone]
   return (

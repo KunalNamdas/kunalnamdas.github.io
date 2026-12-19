@@ -9,7 +9,7 @@ export const aiSecurity: ServiceContent = {
   shortName: 'AI & LLM security',
   crumbs: [{ name: 'AI security', path: '/ai-security' }],
   meta: {
-    title: 'AI Penetration Testing Services for LLMs | Zenforce',
+    title: 'AI Penetration Testing Services for LLMs | Kunal Namdas',
     description: 'AI penetration testing for chatbots, RAG, agents and MCP servers: prompt injection, data leakage and tool abuse, mapped to the OWASP LLM Top 10. Get a quote.',
   },
   ctaLabel: 'Get your AI security quote',
@@ -163,12 +163,12 @@ export const aiSecurity: ServiceContent = {
   compliance: {
     intro: 'AI testing provides evidence for emerging AI frameworks and existing data-protection obligations.',
     items: [
-      { name: 'ISO/IEC 42001', href: '/compliance/iso-42001', how: 'Evidence for risk treatment and verification of AI system controls within an AI management system.' },
+      { name: 'ISO/IEC 42001', how: 'Evidence for risk treatment and verification of AI system controls within an AI management system.' },
       { name: 'EU AI Act', how: 'Supports accuracy, robustness and cybersecurity expectations for higher-risk systems. Applicability depends on your use case.' },
       { name: 'NIST AI RMF', how: 'Supports the Measure function with adversarial testing evidence.' },
-      { name: 'DPDP Act 2023', href: '/compliance/dpdp-act', how: 'Shows safeguards for personal data processed by AI features.' },
-      { name: 'SOC 2', href: '/compliance/soc-2', how: 'Increasingly requested by enterprise customers for AI features in scope.' },
-      { name: 'GDPR', href: '/compliance/gdpr', how: 'Article 32 testing of safeguards where EU personal data reaches AI systems.' },
+      { name: 'DPDP Act 2023', how: 'Shows safeguards for personal data processed by AI features.' },
+      { name: 'SOC 2', how: 'Increasingly requested by enterprise customers for AI features in scope.' },
+      { name: 'GDPR', how: 'Article 32 testing of safeguards where EU personal data reaches AI systems.' },
     ],
   },
 
@@ -187,7 +187,7 @@ export const aiSecurity: ServiceContent = {
   related: {
     services: ['/ai-security/llm-penetration-testing', '/ai-security/agentic-ai-mcp-security', '/cybersecurity/penetration-testing/api', '/cybersecurity/penetration-testing/web-application'],
     industries: [industries.saas, industries.fintech, industries.healthcare, industries.edtech],
-    posts: [posts.owaspLlm, posts.pentestChatbot, posts.dpdpChecklist],
+    posts: [posts.owaspLlm, posts.pentestChatbot, posts.apiChecklist],
   },
 
   cta: {

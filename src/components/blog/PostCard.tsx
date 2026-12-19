@@ -12,7 +12,7 @@ export function PostCard({ post, featured = false, headingLevel = 'h3' }: { post
     <article className={cn('group relative flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-bg-1 transition-colors hover:border-line-strong', featured && 'lg:flex-row')}>
       <div className={cn('relative aspect-[1200/630] w-full shrink-0 overflow-hidden border-b border-line bg-bg-0', featured && 'lg:aspect-auto lg:w-[55%] lg:border-r lg:border-b-0')}>
         <Image
-          src={`/og/blog/${post.slug}`}
+          src={`/og/blog/${post.slug}.png`}
           alt={`Cover image: ${post.title}`}
           fill
           sizes={featured ? '(min-width: 1024px) 640px, 100vw' : '(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw'}

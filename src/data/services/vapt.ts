@@ -12,7 +12,7 @@ export const vapt: ServiceContent = {
     { name: 'VAPT', path: '/cybersecurity/vapt' },
   ],
   meta: {
-    title: 'VAPT Services in India | Manual Testing & Retest | Zenforce',
+    title: 'VAPT Services in India | Manual Testing & Retest',
     description: 'VAPT services in India from a Pune team: vulnerability assessment plus manual penetration testing for apps, APIs, cloud and networks, with a free retest.',
   },
   ctaLabel: 'Get your VAPT quote',
@@ -74,7 +74,7 @@ export const vapt: ServiceContent = {
   },
 
   checklist: {
-    title: 'What a Zenforce VAPT covers',
+    title: 'What every VAPT covers',
     intro: 'Scope is built from your assets and obligations. Each asset type has its own detailed methodology, summarised here.',
     groups: [
       { title: 'Web applications', items: ['Authentication, sessions and access control', 'Business-logic and payment flows', 'Injection, XSS, SSRF and file uploads', 'Security headers and configuration', 'Mapped to OWASP WSTG and Top 10'] },
@@ -168,12 +168,12 @@ export const vapt: ServiceContent = {
   compliance: {
     intro: 'VAPT evidence supports almost every framework Indian businesses deal with.',
     items: [
-      { name: 'CERT-In directions', href: '/compliance/cert-in', how: 'Supports vulnerability management expectations. Some contexts, such as government work, require a CERT-In empanelled auditor; we tell you at scoping if that applies.' },
-      { name: 'SEBI CSCRF', href: '/compliance/sebi-cscrf', how: 'Periodic VAPT for SEBI-regulated entities. We confirm whether your category requires an empanelled auditor.' },
-      { name: 'RBI cybersecurity', href: '/compliance/rbi', how: 'VAPT of critical systems and digital channels for regulated entities and their vendors.' },
-      { name: 'ISO 27001:2022', href: '/compliance/iso-27001', how: 'Technical vulnerability management and testing evidence.' },
-      { name: 'PCI DSS v4.0', href: '/compliance/pci-dss', how: 'Requirement 11 scanning and penetration testing (ASV scans are separate).' },
-      { name: 'DPDP Act 2023', href: '/compliance/dpdp-act', how: 'Evidence of reasonable security safeguards for personal data.' },
+      { name: 'CERT-In directions', how: 'Supports vulnerability management expectations. Some contexts, such as government work, require a CERT-In empanelled auditor; we tell you at scoping if that applies.' },
+      { name: 'SEBI CSCRF', how: 'Periodic VAPT for SEBI-regulated entities. We confirm whether your category requires an empanelled auditor.' },
+      { name: 'RBI cybersecurity', how: 'VAPT of critical systems and digital channels for regulated entities and their vendors.' },
+      { name: 'ISO 27001:2022', how: 'Technical vulnerability management and testing evidence.' },
+      { name: 'PCI DSS v4.0', how: 'Requirement 11 scanning and penetration testing (ASV scans are separate).' },
+      { name: 'DPDP Act 2023', how: 'Evidence of reasonable security safeguards for personal data.' },
     ],
   },
 
@@ -192,7 +192,7 @@ export const vapt: ServiceContent = {
   related: {
     services: ['/cybersecurity/penetration-testing', '/cybersecurity/vulnerability-assessment', '/cybersecurity/penetration-testing/web-application', '/cybersecurity/penetration-testing/network'],
     industries: [industries.fintech, industries.banking, industries.brokers, industries.manufacturing],
-    posts: [posts.whatIsVapt, posts.vaptCost, posts.chooseVaptPune],
+    posts: [posts.whatIsVapt, posts.owaspLlm, posts.pentestChatbot],
   },
 
   cta: {

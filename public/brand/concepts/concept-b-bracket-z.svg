@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="256" height="256" role="img" aria-labelledby="t">
-  <title id="t">Concept B: Bracket Z. Two interlocking code brackets form the letter Z.</title>
-  <rect width="64" height="64" fill="#050505"/>
-  <g fill="none" stroke-width="5" stroke-linecap="square" stroke-linejoin="miter">
-    <path d="M14 16 H46 L28 34" stroke="#E10600"/>
-    <path d="M36 30 L18 48 H50" stroke="#F5F5F7"/>
-  </g>
-</svg>

@@ -1,6 +1,8 @@
 import { routes, sitemapGroups, type SitemapGroup } from '@/config/routes'
 import { absoluteUrl } from '@/lib/utils'
 
+export const dynamic = 'force-static'
+
 export const dynamicParams = false
 
 export function generateStaticParams() {

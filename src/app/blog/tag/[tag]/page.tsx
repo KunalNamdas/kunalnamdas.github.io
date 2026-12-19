@@ -26,12 +26,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const t = (await tags()).find((x) => x.slug === slug)
   if (!t) return {}
   return pageMetadata({
-    title: `${t.name}: Posts Tagged on the Blog | Zenforce`.slice(0, 60),
-    description: `Every Zenforce blog post tagged “${t.name}”: practical security guides with cited sources on testing, AI security, cloud and compliance for Indian teams.`.slice(0, 160),
+    title: `${t.name}: Posts Tagged on the Blog | Kunal Namdas`.slice(0, 60),
+    description: `Every blog post tagged “${t.name}”: practical security guides with cited sources on testing, AI security, cloud and compliance for Indian teams.`.slice(0, 160),
     path: `/blog/tag/${t.slug}`,
     noindex: true,
     follow: true,
-    ogImage: '/og/blog',
+    ogImage: '/og/blog.png',
   })
 }
 

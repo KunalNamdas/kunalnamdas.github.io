@@ -29,7 +29,7 @@ export function renderOg({ title, category = 'Offensive security · Practical co
         <div style={{ display: 'flex', alignItems: 'center', gap: 20 }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={markSrc} width={72} height={72} alt="" />
-          <div style={{ fontSize: 34, fontWeight: 700, letterSpacing: 8 }}>ZENFORCE</div>
+          <div style={{ fontSize: 34, fontWeight: 700, letterSpacing: 8 }}>KUNAL NAMDAS</div>
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
           <div style={{ display: 'flex', fontSize: 24, color: '#FF2E2E', letterSpacing: 4, textTransform: 'uppercase' }}>
@@ -40,7 +40,7 @@ export function renderOg({ title, category = 'Offensive security · Practical co
           </div>
         </div>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 22, color: '#A1A1AA' }}>
-          <div style={{ display: 'flex' }}>gozenforce.com</div>
+          <div style={{ display: 'flex' }}>kunalnamdas.github.io</div>
           <div style={{ display: 'flex', height: 4, width: 220, background: 'linear-gradient(90deg, #8B0000, #E10600, #FF2E2E)' }} />
         </div>
       </div>
@@ -93,7 +93,7 @@ export function renderCover({ title, category, icon, accent, meta }: { title: st
           <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={markSrc} width={52} height={52} alt="" />
-            <div style={{ fontSize: 26, fontWeight: 700, letterSpacing: 6 }}>ZENFORCE</div>
+            <div style={{ fontSize: 26, fontWeight: 700, letterSpacing: 6 }}>KUNAL NAMDAS</div>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: 120, height: 120, borderRadius: 28, border: '2px solid rgba(255,255,255,0.18)', background: 'rgba(5,5,5,0.55)' }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}

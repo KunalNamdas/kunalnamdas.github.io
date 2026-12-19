@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const c = getCategory((await params).category)
   if (!c) return {}
   const path = `/blog/category/${c.slug}`
-  return pageMetadata({ title: c.seoTitle, description: c.description, path, ogImage: `/og${path}` })
+  return pageMetadata({ title: c.seoTitle, description: c.description, path, ogImage: `/og${path}.png` })
 }
 
 export default async function Page({ params }: Props) {

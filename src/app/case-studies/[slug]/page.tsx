@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const c = await getCaseStudy((await params).slug)
   if (!c) return {}
   const path = `/case-studies/${c.meta.slug}`
-  return pageMetadata({ title: c.meta.seoTitle, description: c.meta.description, path, ogType: 'article', ogImage: `/og${path}` })
+  return pageMetadata({ title: c.meta.seoTitle, description: c.meta.description, path, ogType: 'article', ogImage: `/og${path}.png` })
 }
 
 const sevOrder = { critical: 0, high: 1, medium: 2, low: 3, info: 4 }
@@ -208,7 +208,7 @@ export default async function Page({ params }: Props) {
         caseStudy={next ? { slug: next.slug, title: next.title, industry: next.industry, summary: next.description, result: next.result } : undefined}
         groups={[
           { label: 'Related services', links: meta.related },
-          { label: 'Resources', links: [{ href: '/case-studies', label: 'All case studies' }, { href: '/resources/security-checklists', label: 'Security checklists' }, { href: '/tools/vapt-cost-estimator', label: 'VAPT cost estimator' }, { href: '/glossary', label: 'Security glossary' }] },
+          { label: 'Resources', links: [{ href: '/case-studies', label: 'All case studies' }, { href: '/resources/security-checklists', label: 'Security checklists' }, { href: '/resources/sample-security-report', label: 'Sample report' }, { href: '/glossary', label: 'Security glossary' }] },
         ]}
       />
       <FaqSection faqs={faqs} title="About this case study" />

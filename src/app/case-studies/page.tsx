@@ -11,10 +11,10 @@ import { JsonLd } from '@/components/seo/JsonLd'
 import { absoluteUrl } from '@/lib/utils'
 
 export const metadata: Metadata = pageMetadata({
-  title: 'Cybersecurity Case Studies: Pentest & Compliance | Zenforce',
+  title: 'Cybersecurity Case Studies: Pentest & Compliance',
   description: 'Cybersecurity case studies with attack chains, severity charts and fixes: API BOLA, cloud privilege escalation, prompt injection, SOC 2 and DPDP readiness.',
   path: '/case-studies',
-  ogImage: '/og/case-studies',
+  ogImage: '/og/case-studies.png',
 })
 
 const faqs = [

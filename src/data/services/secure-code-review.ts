@@ -12,7 +12,7 @@ export const secureCodeReview: ServiceContent = {
     { name: 'Secure code review', path: '/cybersecurity/secure-code-review' },
   ],
   meta: {
-    title: 'Secure Code Review Services | Source Code Audit | Zenforce',
+    title: 'Secure Code Review Services | Source Code Audit',
     description: 'Secure code review combining SAST with manual review of auth, crypto, data flows and business logic, with fixes as pull-request-ready suggestions.',
   },
   ctaLabel: 'Get your code review quote',
@@ -159,12 +159,12 @@ export const secureCodeReview: ServiceContent = {
   compliance: {
     intro: 'Code review supports secure development requirements in major frameworks.',
     items: [
-      { name: 'ISO 27001:2022', href: '/compliance/iso-27001', how: 'Evidence for Annex A 8.25 (secure development life cycle), 8.28 (secure coding) and 8.29.' },
-      { name: 'PCI DSS v4.0', href: '/compliance/pci-dss', how: 'Supports Requirement 6 on secure development and review of bespoke software.' },
-      { name: 'SOC 2', href: '/compliance/soc-2', how: 'Supports change management (CC8.1) and vulnerability management.' },
-      { name: 'RBI & SEBI CSCRF', href: '/compliance/rbi', how: 'Application security assurance for regulated entities and their technology providers.' },
+      { name: 'ISO 27001:2022', how: 'Evidence for Annex A 8.25 (secure development life cycle), 8.28 (secure coding) and 8.29.' },
+      { name: 'PCI DSS v4.0', how: 'Supports Requirement 6 on secure development and review of bespoke software.' },
+      { name: 'SOC 2', how: 'Supports change management (CC8.1) and vulnerability management.' },
+      { name: 'RBI & SEBI CSCRF', how: 'Application security assurance for regulated entities and their technology providers.' },
       { name: 'NIST SSDF', how: 'Aligns with the Secure Software Development Framework practices (SP 800-218).' },
-      { name: 'DPDP Act 2023', href: '/compliance/dpdp-act', how: 'Shows safeguards built into software that processes personal data.' },
+      { name: 'DPDP Act 2023', how: 'Shows safeguards built into software that processes personal data.' },
     ],
   },
 
@@ -182,7 +182,7 @@ export const secureCodeReview: ServiceContent = {
   related: {
     services: ['/cybersecurity/penetration-testing/web-application', '/cybersecurity/penetration-testing/api', '/cybersecurity/penetration-testing/mobile-application', '/cybersecurity/penetration-testing/cloud'],
     industries: [industries.fintech, industries.saas, industries.healthcare, industries.ecommerce],
-    posts: [posts.apiChecklist, posts.whatIsVapt, posts.pciV4],
+    posts: [posts.apiChecklist, posts.whatIsVapt, posts.owaspLlm],
   },
 
   cta: {

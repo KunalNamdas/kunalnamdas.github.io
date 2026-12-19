@@ -13,10 +13,10 @@ import { caseStudySlugs, fieldNoteSlugs } from '@/lib/content'
 const path = '/resources'
 
 export const metadata: Metadata = pageMetadata({
-  title: 'Cybersecurity Resources: Reports & Tools | Zenforce',
+  title: 'Cybersecurity Resources: Reports & Tools | Kunal Namdas',
   description: 'Free cybersecurity resources: a sample VAPT report, security checklists, case studies, breach analyses, a glossary and tools for engineering and security teams.',
   path,
-  ogImage: '/og/resources',
+  ogImage: '/og/resources.png',
 })
 
 const groups: { title: string; items: { href: string; title: string; body: string; icon: IconName; tag: string }[] }[] = [
@@ -31,8 +31,6 @@ const groups: { title: string; items: { href: string; title: string; body: strin
     title: 'Use it today',
     items: [
       { href: '/resources/security-checklists', title: 'Security checklists', body: `${checklists.length} printable checklists: web app, API, cloud, ISO 27001, SOC 2, DPDP and LLM applications.`, icon: 'check', tag: 'PDF' },
-      { href: '/tools/vapt-cost-estimator', title: 'VAPT cost estimator', body: 'Six questions, an effort range in testing days, then an exact quote in 24 hours if you want one.', icon: 'tool', tag: 'Tool' },
-      { href: '/tools/framework-finder', title: 'Compliance framework finder', body: 'Find which of ISO 27001, SOC 2, DPDP, CERT-In, SEBI, RBI, PCI DSS or HIPAA likely apply to you.', icon: 'scale', tag: 'Tool' },
     ],
   },
   {
@@ -65,7 +63,7 @@ export default function Page() {
           { label: 'Glossary', value: `${glossary.length} terms` },
         ]}
         primary={{ href: '/resources/sample-security-report', label: 'Read the sample report' }}
-        secondary={{ href: '/tools/vapt-cost-estimator', label: 'Estimate your VAPT' }}
+        secondary={{ href: '/blog', label: 'Read the blog' }}
         visual={
           <div className="grid grid-cols-2 gap-3">
             {groups.flatMap((g) => g.items).slice(0, 4).map((r) => (

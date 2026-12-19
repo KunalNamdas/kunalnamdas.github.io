@@ -12,7 +12,7 @@ export function MatrixRain({ className, fontSize = 14, fade = 0.08 }: { classNam
     if (!canvas || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const ctx = canvas.getContext('2d')
     if (!ctx) return
-    const chars = 'ZENFORCE0123456789<>/{}[]#$'.split('')
+    const chars = 'KUNALNAMDAS0123456789<>/{}[]#$'.split('')
     let w = 0, h = 0, drops: number[] = [], raf = 0, last = 0, visible = true
 
     const resize = () => {

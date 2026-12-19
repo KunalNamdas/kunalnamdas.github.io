@@ -3,7 +3,7 @@ import { site } from '@/config/site'
 import { absoluteUrl } from '@/lib/utils'
 
 type PageMetaInput = {
-  /** ≤ 60 chars, keyword first, brand last, e.g. "VAPT Company in Pune | Zenforce" */
+  /** ≤ 60 chars, keyword first, brand last, e.g. "AI Red Teaming Services | Kunal Namdas" */
   title: string
   /** 140–160 chars, includes a call to action */
   description: string

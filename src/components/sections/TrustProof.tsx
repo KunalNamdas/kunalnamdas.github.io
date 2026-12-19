@@ -8,7 +8,7 @@ import { DevPlaceholder } from '@/components/ui/DevPlaceholder'
  * placeholder marks the slot; in production nothing renders.
  */
 export function TrustProof() {
-  const certs = [...site.certifications.company, ...site.certifications.team]
+  const certs = [...site.certifications]
   const hasCerts = has(certs)
   const hasTestimonials = has(site.testimonials)
 

@@ -19,7 +19,6 @@ for (const m of mainNav) {
 for (const g of footerNav) for (const l of g.links) add({ title: l.label, href: l.href, hint: g.title })
 for (const p of Object.values(posts)) add({ title: p.title, href: p.href, hint: 'Blog' })
 for (const l of legalNav) add({ title: l.label, href: l.href, hint: 'Legal' })
-add({ title: 'Pricing and engagement models', href: '/pricing', hint: 'Company' })
 add({ title: 'Contact and quote request', href: '/contact', hint: 'Company' })
 
 export const searchIndex = [...items.values()]

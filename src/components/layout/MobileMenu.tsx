@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence } from 'motion/react'
 import * as m from 'motion/react-m'
 import { mainNav } from '@/config/nav'
-import { site, telLink, whatsappLink } from '@/config/site'
+import { mailtoLink, site } from '@/config/site'
 import { Logo } from '@/components/brand/Logo'
 import { Button } from '@/components/ui/Button'
 import { Icon } from '@/components/ui/Icon'
@@ -16,8 +16,6 @@ import { cn } from '@/lib/utils'
 export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
   const ref = useRef<HTMLDialogElement>(null)
   const [expanded, setExpanded] = useState<number | null>(null)
-  const tel = telLink()
-  const wa = whatsappLink('Hi Zenforce, I would like to discuss a security assessment.')
 
   useEffect(() => {
     const d = ref.current
@@ -41,7 +39,7 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
     >
       <div className="flex h-full flex-col">
         <div className="container-site flex h-[var(--header-h)] shrink-0 items-center justify-between border-b border-line">
-          <Link href="/" onClick={onClose} aria-label="Zenforce home">
+          <Link href="/" onClick={onClose} aria-label={`${site.name} home`}>
             <Logo className="h-7" />
           </Link>
           <button
@@ -121,22 +119,18 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
 
         <div className="container-site shrink-0 space-y-3 border-t border-line py-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
           <Button href="/contact" className="w-full" arrow>
-            Get a Quote
+            Let&rsquo;s Talk
           </Button>
-          {(tel || wa) && (
-            <div className="grid grid-cols-2 gap-3">
-              {tel && site.phone && (
-                <Button href={tel} variant="ghost" size="sm">
-                  <Icon name="phone" className="h-4 w-4" /> Call
-                </Button>
-              )}
-              {wa && (
-                <Button href={wa} variant="ghost" size="sm">
-                  <Icon name="whatsapp" className="h-4 w-4" /> WhatsApp
-                </Button>
-              )}
-            </div>
-          )}
+          <div className="grid grid-cols-2 gap-3">
+            <Button href={mailtoLink('Security engagement enquiry')} variant="ghost" size="sm">
+              <Icon name="mail" className="h-4 w-4" /> Email
+            </Button>
+            {site.socials.linkedin && (
+              <Button href={site.socials.linkedin} variant="ghost" size="sm">
+                <Icon name="linkedin" className="h-4 w-4" /> LinkedIn
+              </Button>
+            )}
+          </div>
         </div>
       </div>
     </dialog>

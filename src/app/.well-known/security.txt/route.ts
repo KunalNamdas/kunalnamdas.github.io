@@ -20,7 +20,6 @@ export function GET() {
     'Preferred-Languages: en',
     `Canonical: ${absoluteUrl('/.well-known/security.txt')}`,
     `Policy: ${absoluteUrl('/responsible-disclosure')}`,
-    `Hiring: ${absoluteUrl('/careers')}`,
   ]
   return new Response(lines.join('\n') + '\n', {
     headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'public, max-age=86400' },

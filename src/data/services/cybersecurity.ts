@@ -9,7 +9,7 @@ export const cybersecurity: ServiceContent = {
   shortName: 'Cybersecurity services',
   crumbs: [{ name: 'Services', path: '/cybersecurity' }],
   meta: {
-    title: 'Cybersecurity Services: VAPT, Pentesting & vCISO | Zenforce',
+    title: 'Cybersecurity Services: VAPT, Pentesting & vCISO',
     description: 'Cybersecurity services from Pune: VAPT, penetration testing, vulnerability assessment, cloud reviews, red teaming, code review and vCISO, matched to your stage.',
   },
   ctaLabel: 'Find the right service',
@@ -162,18 +162,18 @@ export const cybersecurity: ServiceContent = {
   compliance: {
     intro: 'Our testing and advisory work supports the frameworks your customers and regulators ask about.',
     items: [
-      { name: 'ISO 27001:2022', href: '/compliance/iso-27001', how: 'Technical vulnerability management and testing evidence.' },
-      { name: 'SOC 2', href: '/compliance/soc-2', how: 'Penetration testing and risk assessment evidence for your auditor.' },
-      { name: 'PCI DSS v4.0', href: '/compliance/pci-dss', how: 'Internal, external and segmentation testing under Requirement 11.' },
-      { name: 'DPDP Act 2023', href: '/compliance/dpdp-act', how: 'Evidence of reasonable security safeguards for personal data.' },
-      { name: 'RBI, SEBI & IRDAI', href: '/compliance/rbi', how: 'Testing and governance aligned to sector cybersecurity expectations.' },
+      { name: 'ISO 27001:2022', how: 'Technical vulnerability management and testing evidence.' },
+      { name: 'SOC 2', how: 'Penetration testing and risk assessment evidence for your auditor.' },
+      { name: 'PCI DSS v4.0', how: 'Internal, external and segmentation testing under Requirement 11.' },
+      { name: 'DPDP Act 2023', how: 'Evidence of reasonable security safeguards for personal data.' },
+      { name: 'RBI, SEBI & IRDAI', how: 'Testing and governance aligned to sector cybersecurity expectations.' },
     ],
   },
 
   caseStudy: cases.puneOt,
 
   faqs: [
-    { question: 'What cybersecurity services does Zenforce offer?', answer: 'VAPT, penetration testing (web, API, mobile, network and cloud), vulnerability assessment, cloud security assessment, red teaming, secure code review, virtual CISO, and AI and LLM security testing, plus compliance readiness support.' },
+    { question: 'What security services does Kunal Namdas offer?', answer: 'VAPT, penetration testing (web, API, mobile, network and cloud), vulnerability assessment, cloud security assessment, red teaming, secure code review, virtual CISO, and AI and LLM security testing, plus compliance readiness support.' },
     { question: 'What is the difference between VAPT and penetration testing?', answer: 'VAPT combines a broad vulnerability assessment with deeper penetration testing in one engagement. Penetration testing on its own focuses on manually exploiting and chaining weaknesses. In India, "VAPT" is the term most customers and auditors use.' },
     { question: 'Which service should we start with?', answer: 'It depends on your trigger. For a customer or audit requirement, VAPT of your main application is usually first. For a fast-changing estate, regular vulnerability assessment. If you have no security owner, a vCISO helps decide the rest.' },
     { question: 'Do you work with companies outside Pune?', answer: 'Yes. Most testing is performed remotely for clients across India and abroad. On-site work, such as internal network testing, can be arranged where needed.' },
@@ -185,7 +185,7 @@ export const cybersecurity: ServiceContent = {
   related: {
     services: ['/cybersecurity/vapt', '/cybersecurity/penetration-testing', '/cybersecurity/virtual-ciso', '/ai-security'],
     industries: [industries.fintech, industries.saas, industries.banking, industries.manufacturing],
-    posts: [posts.whatIsVapt, posts.vaptCost, posts.chooseVaptPune],
+    posts: [posts.whatIsVapt, posts.owaspLlm, posts.pentestChatbot],
   },
 
   cta: {

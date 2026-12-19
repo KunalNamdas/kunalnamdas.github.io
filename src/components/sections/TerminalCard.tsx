@@ -15,7 +15,7 @@ export function TerminalCard({ className }: { className?: string }) {
         <span className="h-2.5 w-2.5 rounded-full bg-red-500" />
         <span className="h-2.5 w-2.5 rounded-full bg-line-strong" />
         <span className="h-2.5 w-2.5 rounded-full bg-line-strong" />
-        <span className="ml-2 truncate font-mono text-[0.7rem] text-text-2">zenforce · engagement ZF-DEMO</span>
+        <span className="ml-2 truncate font-mono text-[0.7rem] text-text-2">kunal · engagement KN-DEMO</span>
         <LiveBadge className="ml-auto px-2 text-[0.6rem]" label="Live" />
       </div>
       <Typewriter
@@ -23,7 +23,7 @@ export function TerminalCard({ className }: { className?: string }) {
         speed={34}
         loop
         lines={[
-          { text: '$ zenforce scan --target api.client.com', className: 'text-text-0' },
+          { text: '$ kn-recon --target api.client.com', className: 'text-text-0' },
           { text: '› mapping 52 endpoints · 4 user roles', className: 'text-text-2', instant: true, pause: 450 },
           { text: '[CRITICAL] BOLA  GET /v2/loans/{id}', className: 'text-[#ff4d4d]', instant: true, pause: 380 },
           { text: '[HIGH]     JWT signature not verified', className: 'text-sev-high', instant: true, pause: 380 },

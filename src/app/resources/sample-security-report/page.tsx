@@ -11,7 +11,6 @@ import { SeverityChart } from '@/components/case-study/SeverityChart'
 import { HeatMap } from '@/components/report/HeatMap'
 import { PocMockup } from '@/components/report/Mockups'
 import { SeverityFilter } from '@/components/report/SeverityFilter'
-import { GatedDownload } from '@/components/forms/GatedDownload'
 import { FaqSection } from '@/components/sections/FaqSection'
 import { FinalCta } from '@/components/sections/FinalCta'
 import { JsonLd } from '@/components/seo/JsonLd'
@@ -21,10 +20,10 @@ import { absoluteUrl, cn } from '@/lib/utils'
 const path = '/resources/sample-security-report'
 
 export const metadata: Metadata = pageMetadata({
-  title: 'Sample VAPT Report (PDF) | Pentest Report Example | Zenforce',
+  title: 'Sample Pentest Report: Full VAPT Report Example',
   description: 'Read a full sample VAPT report for a fictional fintech: executive summary, CVSS v4.0 findings with PoC, fixes, roadmap and retest letter. Download the PDF free.',
   path,
-  ogImage: '/og/resources/sample-security-report',
+  ogImage: '/og/resources/sample-security-report.png',
 })
 
 const toc: [string, string][] = [
@@ -37,12 +36,11 @@ const toc: [string, string][] = [
   ['findings', 'Findings'],
   ['roadmap', 'Remediation roadmap'],
   ['retest', 'Retest letter'],
-  ['download', 'Download PDF'],
 ]
 
 const faqs = [
   { question: 'Is Northwind Pay a real company?', answer: 'No. Northwind Pay is fictional and every host uses the reserved .example domain. The findings are representative of what a web and API test of a payments platform typically uncovers, written in exactly the format our real reports use.' },
-  { question: 'What does a real Zenforce VAPT report include?', answer: 'The same sections you see here: document control, an executive summary for leadership, scope and rules of engagement, methodology, a risk rating model, every finding with CVSS v4.0 vector, proof of concept, impact and fix, a remediation roadmap and a retest letter after fixes are verified.' },
+  { question: 'What does a real report from Kunal include?', answer: 'The same sections you see here: document control, an executive summary for leadership, scope and rules of engagement, methodology, a risk rating model, every finding with CVSS v4.0 vector, proof of concept, impact and fix, a remediation roadmap and a retest letter after fixes are verified.' },
   { question: 'Why do some findings have a different risk than their CVSS score?', answer: 'CVSS measures technical severity in a standard way. Our risk rating also weighs business impact: the data involved, financial exposure and regulatory duties. Each finding explains any adjustment so your team and auditors can follow the reasoning.' },
   { question: 'Can auditors and customers accept this format?', answer: 'The structure supports common evidence needs for ISO 27001, SOC 2, PCI DSS, RBI and SEBI reviews: defined scope, methodology, dated findings and verified retest results. Whether a specific report meets a specific requirement is decided by your auditor or regulator.' },
   { question: 'Why do you ask for details before the PDF?', answer: 'So we know who finds it useful and can follow up once if you want a test of your own. The full web version on this page stays open to everyone, no form needed.' },
@@ -142,7 +140,7 @@ function FindingDetail({ f }: { f: Finding }) {
             </dd>
           </div>
           <div className="min-w-0">
-            <dt className="font-mono text-[0.6rem] tracking-[0.18em] text-text-2 uppercase">Zenforce risk</dt>
+            <dt className="font-mono text-[0.6rem] tracking-[0.18em] text-text-2 uppercase">Risk rating</dt>
             <dd className="mt-1 text-text-0">
               {sevLabel[f.risk]}
               {adjusted && <span className="text-text-2"> (adjusted)</span>}
@@ -242,14 +240,14 @@ export default function Page() {
         eyebrow="Free resource · fictional company"
         title="Sample VAPT report: see exactly what you get"
         highlight="Sample VAPT report"
-        intro="This sample VAPT report shows our full reporting format for a fictional payments company, Northwind Pay. Read it here or download the branded PDF: an executive summary with a risk heat-map, scope, methodology, ten findings with CVSS v4.0 vectors and proof of concept, a remediation roadmap and the retest letter."
+        intro="This sample VAPT report shows my full reporting format for a fictional payments company, Northwind Pay. Read it end to end: an executive summary with a risk heat-map, scope, methodology, ten findings with CVSS v4.0 vectors and proof of concept, a remediation roadmap and the retest letter."
         facts={[
           { label: 'Findings', value: String(findings.length) },
           { label: 'Scoring', value: 'CVSS v4.0 + business' },
           { label: 'Fixed at retest', value: `${fixed} of ${findings.length}` },
           { label: 'Company', value: 'Fictional' },
         ]}
-        primary={{ href: '#download', label: 'Download the PDF' }}
+        primary={{ href: '#findings', label: 'Jump to findings' }}
         secondary={{ href: '#findings', label: 'Jump to findings' }}
         visual={<Cover compact />}
       />
@@ -528,7 +526,7 @@ export default function Page() {
                 </div>
                 <p className="mt-8 font-display text-2xl font-bold text-text-0">Retest letter</p>
                 <p className="mt-4 text-sm leading-relaxed text-text-1">
-                  Zenforce retested the findings reported in {report.reportId} for {report.client} on {report.retestDate}, using the original proof-of-concept steps against the remediated staging and production environments. Results:
+                  Kunal Namdas retested the findings reported in {report.reportId} for {report.client} on {report.retestDate}, using the original proof-of-concept steps against the remediated staging and production environments. Results:
                 </p>
                 <ul className="mt-5 grid gap-2 text-sm sm:grid-cols-2">
                   {findings.map((f) => (
@@ -543,31 +541,11 @@ export default function Page() {
                 <p className="mt-6 text-sm leading-relaxed text-text-1">
                   All critical and high-risk findings are verified as remediated. This letter confirms retest results at the date above only; it is not a certification of overall security, and new issues may arise as systems change.
                 </p>
-                <p className="mt-6 font-mono text-xs text-text-2">Signed: Engagement lead, Zenforce · SAMPLE — not a real attestation</p>
+                <p className="mt-6 font-mono text-xs text-text-2">Signed: Kunal Namdas, engagement lead · SAMPLE — not a real attestation</p>
               </div>
             </div>
           </Section>
 
-          <section id="download" aria-labelledby="download-h" className="scroll-mt-32 pt-14">
-            <div className="grid gap-8 rounded-2xl border border-red-500/30 bg-gradient-to-br from-red-500/[0.08] to-transparent p-6 md:p-10 lg:grid-cols-2">
-              <div>
-                <Eyebrow>Free PDF · 20+ pages</Eyebrow>
-                <h2 id="download-h" className="mt-4 text-2xl font-bold md:text-3xl">
-                  Download the sample VAPT report PDF
-                </h2>
-                <p className="mt-4 text-text-1">The branded PDF has everything on this page, laid out for printing and sharing with your team or auditor, with a SAMPLE watermark on every page.</p>
-                <ul className="mt-5 space-y-2 text-sm text-text-1">
-                  {['Executive summary and heat-map for leadership', 'All 10 findings with PoC, impact and fixes', 'Remediation roadmap and retest letter'].map((x) => (
-                    <li key={x} className="flex gap-2">
-                      <Icon name="check" className="mt-0.5 h-4 w-4 shrink-0 text-success" />
-                      {x}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <GatedDownload asset="sample-vapt-report" cta="Download the sample report" />
-            </div>
-          </section>
         </div>
       </div>
 

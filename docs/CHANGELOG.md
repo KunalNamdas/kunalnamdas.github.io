@@ -1,0 +1,90 @@
+# Changelog
+
+Phase plan: [KUNAL-WEB-PLAN.md](KUNAL-WEB-PLAN.md) · Facts to confirm: [FACTS.md](FACTS.md)
+
+## Phase 1: Foundation, rebrand and static export (2026-12-19)
+
+Branch `phase-1/rebrand-static-export`. The Zenforce company site becomes Kunal Namdas's
+personal site, and the site now builds as a static export for GitHub Pages
+(`kunalnamdas.github.io`). Nothing is deployed yet; launch is Phase 8.
+
+### Result
+
+- `npm run build` writes the full site to `out/`: 72 HTML pages, sitemaps, `robots.txt`,
+  RSS, `security.txt` and 1200×630 OG images as `.png` files.
+- `tsc` clean, ESLint 0 errors. No "Zenforce" left in `src/`, `public/` or the build output.
+- Previewed from `out/` at `http://localhost:3001` (launch config `kunal-web-static`).
+
+### Identity and SEO
+
+- `src/config/site.ts`: personal identity (name, job title, tagline, email, socials,
+  education). Certifications, stats, testimonials and experience stay **empty** until
+  confirmed in `docs/FACTS.md`. Nothing unverified is published.
+- `src/lib/schema.ts`: Organization/LocalBusiness replaced by **Person**, WebSite and ProfilePage
+  JSON-LD. `ORG_ID` is kept as an alias of `PERSON_ID` for older imports.
+- `src/app/layout.tsx`: title template `%s | Kunal Namdas`, `profile` Open Graph, default OG
+  image `/og/home.png`, Person + WebSite JSON-LD on every page.
+- Page titles are rewritten to keep "| Kunal Namdas" where the title stays ≤ 60 characters.
+- `robots.txt` allows crawling only when `SITE_ENV=production` (set in `.env.production`).
+- OG images are served as `/og/<path>.png`. This fixes a file-vs-folder clash in the export,
+  and crawlers get a real `image/png`.
+
+### Brand
+
+- New **KN shield** mark: the K and N are cut out of the shield. The wordmark now reads
+  **KUNAL NAMDAS**. The source of truth is `src/components/brand/geometry.json`.
+- `scripts/build-brand.py` regenerates `public/brand/*.svg`, `src/app/icon.svg`,
+  `favicon.ico`, `apple-icon.png` and `public/icons/*.png` (`npm run brand:assets`).
+- The photo is **not used**, as requested. The old site's photos are git-ignored and never published.
+
+### Pages
+
+- **New / rewritten:** `/about` (personal; experience and certificates render only once
+  confirmed), `/contact` (email, LinkedIn, GitHub, optional booking link; no forms),
+  `/privacy` (no cookies, no tracking), `/disclaimer`, `/responsible-disclosure`,
+  `/resources/security-checklists` (LLM checklist first, every check open on the page),
+  `/resources/sample-security-report` (gated PDF removed).
+- **Moved:** `/company/about` to `/about`, and `/company/methodology` to `/methodology`.
+- **Home:** hero copy, title and description are personal. Compliance and Industries
+  sections are removed. The full redesign is Phase 2.
+- **Header, footer, mobile menu, mobile bottom bar:** the phone/WhatsApp/quote CTAs are replaced
+  by **Let's Talk**, Email and LinkedIn.
+- **Blog:** the only author is `kunal-namdas`. Categories are now AI security, VAPT &
+  pentesting and Cloud security.
+
+### Removed (company-only or needs a server)
+
+- Routes: careers, compliance (all), industries, locations, `/in/*`, partners, pricing,
+  solutions, tools (estimator, framework finder), `/api/*`, company/trust, thank-you,
+  cookies, terms, styleguide.
+- Data: compliance, industries, locations, solutions, vCISO and AI-governance services.
+  Also the six compliance or Pune blog posts and two compliance case studies.
+- Components: forms, analytics, cookie consent, WhatsApp float, exit intent, and the
+  compliance, industry, location and map sections.
+- Server code: mail, rate limiting, Turnstile, gated downloads, the PDF build, security headers
+  and redirects (not supported by static export).
+- Packages: `@react-pdf/renderer`, `nodemailer`, `react-hook-form`, `@hookform/resolvers`,
+  `esbuild`.
+- Every internal link to a removed route is either dropped or repointed to a live page.
+
+### Build and config
+
+- `next.config.ts`: `output: 'export'` and `images.unoptimized`. No headers or redirects.
+- Static route handlers (`robots`, `manifest`, sitemaps, RSS, OG, `security.txt`) are marked
+  `force-static`.
+- `scripts/fix-export-segments.mjs` runs as `postbuild`. It works around a Next.js 16.5 bug on
+  **Windows only**: segment prefetch files were written as folders, so client navigation
+  prefetches returned 404. It does nothing on Linux (GitHub Actions).
+- `.env.production` holds public build values (`SITE_ENV`, `NEXT_PUBLIC_SITE_URL`).
+  `.env.example` is trimmed to what the static site uses.
+- `public/google4e7921fab3c248c2.html` keeps the existing Google Search Console
+  verification.
+
+### Still open (later phases)
+
+- **Phase 2:** home redesign. Hero, services grid and the remaining home sections still use
+  the base copy (VAPT/compliance wording in `src/data/home.ts`).
+- **Phases 3–4:** service pages still use "we" in places and Indian-regulator references. These
+  will be rewritten to first person, with AI security first.
+- `docs/FACTS.md`: experience dates, certifications and any impact numbers need your
+  confirmation before they appear.

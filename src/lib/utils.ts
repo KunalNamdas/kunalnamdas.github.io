@@ -6,6 +6,6 @@ export function cn(...inputs: ClassValue[]) {
 }
 
 export function absoluteUrl(path = '/'): string {
-  const base = (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://gozenforce.com').replace(/\/$/, '')
+  const base = (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://kunalnamdas.github.io').replace(/\/$/, '')
   return path === '/' ? base : `${base}${path.startsWith('/') ? path : `/${path}`}`
 }

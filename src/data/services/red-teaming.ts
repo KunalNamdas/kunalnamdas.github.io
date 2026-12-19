@@ -12,7 +12,7 @@ export const redTeaming: ServiceContent = {
     { name: 'Red teaming', path: '/cybersecurity/red-teaming' },
   ],
   meta: {
-    title: 'Red Team Assessment India | Adversary Simulation | Zenforce',
+    title: 'Red Team Assessment India | Adversary Simulation',
     description: 'Red team assessment in India: objective-driven adversary simulation across phishing, external access and lateral movement, with a purple-team debrief.',
   },
   ctaLabel: 'Discuss a red team engagement',
@@ -158,11 +158,11 @@ export const redTeaming: ServiceContent = {
   compliance: {
     intro: 'Red teaming is not required by most frameworks, but it provides strong evidence for detection and response controls.',
     items: [
-      { name: 'ISO 27001:2022', href: '/compliance/iso-27001', how: 'Evidence for Annex A 5.24–5.27 incident management and 8.16 monitoring activities.' },
-      { name: 'RBI & SEBI CSCRF', href: '/compliance/sebi-cscrf', how: 'Supports cyber resilience and red-teaming expectations for larger regulated entities.' },
-      { name: 'NIST CSF 2.0', href: '/compliance/nist-csf', how: 'Tests Detect and Respond functions directly.' },
-      { name: 'SOC 2', href: '/compliance/soc-2', how: 'Supports CC7.2–CC7.4 monitoring and incident response criteria.' },
-      { name: 'CERT-In directions', href: '/compliance/cert-in', how: 'Validates logging and incident-reporting readiness under the April 2022 directions.' },
+      { name: 'ISO 27001:2022', how: 'Evidence for Annex A 5.24–5.27 incident management and 8.16 monitoring activities.' },
+      { name: 'RBI & SEBI CSCRF', how: 'Supports cyber resilience and red-teaming expectations for larger regulated entities.' },
+      { name: 'NIST CSF 2.0', how: 'Tests Detect and Respond functions directly.' },
+      { name: 'SOC 2', how: 'Supports CC7.2–CC7.4 monitoring and incident response criteria.' },
+      { name: 'CERT-In directions', how: 'Validates logging and incident-reporting readiness under the April 2022 directions.' },
       { name: 'Cyber insurance', how: 'Demonstrates tested detection and response capability to underwriters.' },
     ],
   },
@@ -182,7 +182,7 @@ export const redTeaming: ServiceContent = {
   related: {
     services: ['/cybersecurity/penetration-testing/network/internal', '/cybersecurity/penetration-testing/network/external', '/ai-security/ai-red-teaming', '/cybersecurity/virtual-ciso'],
     industries: [industries.banking, industries.brokers, industries.insurance, industries.manufacturing],
-    posts: [posts.internalVsExternal, posts.whatIsVapt, posts.chooseVaptPune],
+    posts: [posts.internalVsExternal, posts.whatIsVapt, posts.pentestChatbot],
   },
 
   cta: {

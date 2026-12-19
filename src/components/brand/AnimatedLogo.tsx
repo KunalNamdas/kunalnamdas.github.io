@@ -6,7 +6,7 @@ import { WordmarkShape } from './Logo'
 import { cn } from '@/lib/utils'
 
 const { mark, full } = geometry
-const SEEN_KEY = 'zf-logo-drawn'
+const SEEN_KEY = 'kn-logo-drawn'
 
 type Props = {
   className?: string
@@ -19,10 +19,10 @@ type Props = {
 
 /**
  * Animated logo. First load of a session: shield outline draws in, fills,
- * then the Z is "cut" out and the strike slices through. Hover: red glow pulse.
+ * then the K and the N are "cut" out of it. Hover: red glow pulse.
  * Reduced motion: renders the final state instantly (CSS rule in globals.css).
  */
-export function AnimatedLogo({ className, withWordmark = true, forceDraw = false, title = 'Zenforce' }: Props) {
+export function AnimatedLogo({ className, withWordmark = true, forceDraw = false, title = 'Kunal Namdas' }: Props) {
   const id = useId().replace(/:/g, '')
   const [draw, setDraw] = useState(forceDraw)
 

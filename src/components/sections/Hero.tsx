@@ -6,7 +6,7 @@ import { GlobeSvg } from '@/components/three/GlobeSvg'
 import { HeroVisual } from '@/components/three/HeroVisual'
 import { TerminalCard } from './TerminalCard'
 
-const trust = ['Manual-first testing', 'Free retest', 'Compliance-ready reports', 'NDA by default']
+const trust = ['AI & LLM security first', 'Manual-first testing', 'Free retest', 'NDA by default']
 
 /**
  * Homepage hero (spec 8.2). The <h1> is server-rendered, static and visible
@@ -23,23 +23,23 @@ export function Hero() {
         <div className="lg:col-span-7">
           <h1 id="hero-title">
             <span className="block font-mono text-[0.7rem] leading-5 font-medium tracking-[0.16em] text-red-400 uppercase sm:text-xs md:text-sm md:tracking-[0.2em]">
-              VAPT &amp; Penetration Testing Company in Pune: Offensive Security, Practical Compliance
+              Kunal Namdas · AI &amp; LLM Security · Red Teaming · Penetration Testing
             </span>
             <span className="mt-5 block text-[2.6rem] leading-[1.02] font-bold tracking-[-0.03em] sm:text-6xl md:mt-6 lg:text-7xl xl:text-[5.25rem]">
-              Built for trust.{' '}
-              <span className="text-gradient-red">Tested against real attacks.</span>
+              Securing AI.{' '}
+              <span className="text-gradient-red">Simulating adversaries.</span>
             </span>
           </h1>
 
           <p className="mt-6 max-w-xl text-base leading-relaxed text-text-1 md:text-lg">
-            Manual-first penetration testing for web apps, APIs, cloud and AI systems. Developers get findings they can fix,
-            and auditors get evidence they can accept, from a Pune team that retests every fix.
+            Offensive security for LLM apps, AI agents, RAG pipelines and MCP integrations, plus red teaming and web, API,
+            network and cloud penetration testing. You get proof of impact, fixes your engineers can ship, and a retest.
           </p>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <Magnetic className="block sm:inline-block">
               <Button href="/contact" size="lg" arrow className="w-full sm:w-auto" data-event="cta_click">
-                Get a Free Scoping Call
+                Let&rsquo;s Talk
               </Button>
             </Magnetic>
             <Button href="/resources/sample-security-report" size="lg" variant="ghost" className="w-full sm:w-auto">

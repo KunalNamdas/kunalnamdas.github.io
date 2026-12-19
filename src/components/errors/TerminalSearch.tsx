@@ -4,7 +4,6 @@ import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from '@/components/ui/SiteLink'
 import { searchSite } from '@/lib/site-search'
-import { track } from '@/lib/analytics'
 import { cn } from '@/lib/utils'
 
 /**
@@ -29,7 +28,6 @@ export function TerminalSearch() {
   const results = useMemo(() => searchSite(q), [q])
 
   const go = (href: string) => {
-    track('search_404', { query: q.slice(0, 80), result: href })
     router.push(href)
   }
 
@@ -41,11 +39,11 @@ export function TerminalSearch() {
           <span className="h-2.5 w-2.5 rounded-full bg-line-strong" />
           <span className="h-2.5 w-2.5 rounded-full bg-line-strong" />
         </span>
-        <span className="truncate text-[0.7rem] text-text-2">zenforce@gozenforce:~</span>
+        <span className="truncate text-[0.7rem] text-text-2">kunal@kunalnamdas:~</span>
       </div>
       <div className="space-y-1.5 p-4 text-[0.8rem] leading-relaxed">
         <p className="text-text-2">
-          <span className="text-success">$</span> curl -I gozenforce.com{path || '/…'}
+          <span className="text-success">$</span> curl -I kunalnamdas.github.io{path || '/…'}
         </p>
         <p className="text-red-400">HTTP/2 404 · resource not found</p>
         <p className="text-text-2">
@@ -58,7 +56,6 @@ export function TerminalSearch() {
           e.preventDefault()
           const r = results[active]
           if (r) go(r.href)
-          else track('search_404', { query: q.slice(0, 80), result: 'none' })
         }}
         className="border-t border-line"
       >
@@ -86,7 +83,7 @@ export function TerminalSearch() {
                 setActive((a) => Math.max(a - 1, 0))
               }
             }}
-            placeholder="search: vapt, api, iso 27001, pricing…"
+            placeholder="search: llm, prompt injection, red team, api…"
             autoComplete="off"
             spellCheck={false}
             role="combobox"
@@ -102,7 +99,6 @@ export function TerminalSearch() {
             <li key={r.href} id={`${id}-r${i}`} role="option" aria-selected={i === active}>
               <Link
                 href={r.href}
-                onClick={() => track('search_404', { query: q.slice(0, 80), result: r.href })}
                 onMouseEnter={() => setActive(i)}
                 className={cn('flex items-center justify-between gap-4 px-4 py-2.5 text-[0.8rem]', i === active ? 'bg-red-500/10 text-text-0' : 'text-text-1')}
               >

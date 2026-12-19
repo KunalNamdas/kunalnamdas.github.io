@@ -12,15 +12,15 @@ import { absoluteUrl } from '@/lib/utils'
 const path = '/resources/field-notes'
 
 export const metadata: Metadata = pageMetadata({
-  title: 'Breach Analysis Field Notes: Real Attacks | Zenforce',
+  title: 'Breach Analysis Field Notes: Real Attacks | Kunal Namdas',
   description: 'Breach analysis field notes: how major real-world attacks such as Bybit and Snowflake happened, with timelines, cited sources and lessons for your team.',
   path,
-  ogImage: '/og/resources/field-notes',
+  ogImage: '/og/resources/field-notes.png',
 })
 
 const faqs = [
   { question: 'Where do the facts come from?', answer: 'Official statements, regulator and law-enforcement notices, and investigators’ published findings, plus reputable reporting. Every field note lists its sources with dates so you can check them.' },
-  { question: 'Were you involved in these incidents?', answer: 'No. Field notes analyse public incidents. They are not based on Zenforce engagements, and we never imply otherwise.' },
+  { question: 'Were you involved in these incidents?', answer: 'No. Field notes analyse public incidents. They are not based on my engagements, and I never imply otherwise.' },
   { question: 'Why read breach analyses?', answer: 'Real incidents show which controls actually fail under pressure. Each note ends with concrete lessons and the tests we would run to check your exposure to the same pattern.' },
 ]
 
