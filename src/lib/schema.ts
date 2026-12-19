@@ -24,7 +24,11 @@ export function personSchema() {
     description: site.description,
     email: `mailto:${site.email.general}`,
     knowsAbout: site.knowsAbout,
-    address: { '@type': 'PostalAddress', addressRegion: site.location.region, addressCountry: site.location.country },
+    address: {
+      '@type': 'PostalAddress',
+      addressRegion: site.location.region,
+      addressCountry: site.location.country,
+    },
     nationality: { '@type': 'Country', name: site.location.countryName },
     ...(has(site.education) && {
       alumniOf: site.education.map((e) => ({ '@type': 'EducationalOrganization', name: e.school })),
@@ -73,6 +77,31 @@ export function profilePageSchema() {
 
 export type Crumb = { name: string; path: string }
 
+/** ItemList of public repositories for /projects. */
+export function projectsSchema(
+  items: { name: string; repo: string; summary: string; language: string; created: string }[],
+) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: `${site.name}: open-source security projects`,
+    itemListElement: items.map((p, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      item: {
+        '@type': 'SoftwareSourceCode',
+        name: p.name,
+        description: p.summary,
+        codeRepository: p.repo,
+        url: p.repo,
+        programmingLanguage: p.language === 'Markdown' ? undefined : p.language,
+        dateCreated: p.created,
+        author: { '@id': PERSON_ID },
+      },
+    })),
+  }
+}
+
 export function breadcrumbSchema(crumbs: Crumb[]) {
   return {
     '@context': 'https://schema.org',
@@ -98,7 +127,19 @@ export function faqSchema(items: { question: string; answer: string }[]) {
   }
 }
 
-export function serviceSchema({ name, serviceType, description, path, category }: { name: string; serviceType: string; description: string; path: string; category: string }) {
+export function serviceSchema({
+  name,
+  serviceType,
+  description,
+  path,
+  category,
+}: {
+  name: string
+  serviceType: string
+  description: string
+  path: string
+  category: string
+}) {
   return {
     '@context': 'https://schema.org',
     '@type': 'Service',

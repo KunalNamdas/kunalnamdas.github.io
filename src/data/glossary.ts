@@ -27,7 +27,7 @@ export const glossary: Term[] = [
   t('Common Weakness Enumeration', 'A list of software weakness types maintained by MITRE, such as CWE-79 for cross-site scripting. Findings often reference a CWE to describe the underlying class of bug.', { abbr: 'CWE' }),
   t('Data Protection Board of India', 'The body set up under the DPDP Act to inquire into personal data breaches and non-compliance and to impose penalties.', { aka: 'DPBI' }),
   t('Digital Personal Data Protection Act', 'India’s data protection law, passed in 2023, with Rules notified in 2025. It covers notice and consent, children’s data, security safeguards, breach notification and the rights of individuals.', { abbr: 'DPDP Act' }),
-  t('Domain admin', 'The highest privilege level in a Windows Active Directory domain. An attacker with domain admin can control every joined computer, which is why internal tests aim to show the path to it.', { href: '/case-studies/pune-manufacturing-network-domain-admin' }),
+  t('Domain admin', 'The highest privilege level in a Windows Active Directory domain. An attacker with domain admin can control every joined computer, which is why internal tests aim to show the path to it.', { href: '/case-studies/manufacturing-network-domain-admin' }),
   t('Exploit', 'Code or a technique that takes advantage of a vulnerability. Ethical testers use exploits carefully to prove impact without causing damage.'),
   t('False positive', 'A reported vulnerability that is not real. Automated scanners produce many; manual verification removes them before they waste developers’ time.'),
   t('Gap assessment', 'A review that compares current practices with a standard such as ISO 27001 or SOC 2 and lists what is missing, with a plan to close each gap.'),

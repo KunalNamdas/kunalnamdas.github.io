@@ -8,11 +8,11 @@ import { caseStudyMetaSchema, fieldNoteMetaSchema, type CaseStudyMeta, type Fiel
  */
 
 export const caseStudySlugs = [
+  'llm-chatbot-indirect-prompt-injection',
   'fintech-lending-api-bola',
   'healthcare-saas-s3-phi-exposure',
-  'llm-chatbot-indirect-prompt-injection',
   'aws-ci-token-to-admin',
-  'pune-manufacturing-network-domain-admin',
+  'manufacturing-network-domain-admin',
   'ecommerce-checkout-price-manipulation',
 ] as const
 

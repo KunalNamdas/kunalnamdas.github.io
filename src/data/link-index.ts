@@ -58,8 +58,8 @@ export const cases = {
     summary: 'A long-lived CI credential in build logs plus an over-permissive deploy role allowed escalation to full account administrator.',
     result: 'OIDC short-lived credentials, least-privilege roles and permission boundaries.',
   }),
-  puneOt: illustrative({
-    slug: 'pune-manufacturing-network-domain-admin',
+  manufacturingAd: illustrative({
+    slug: 'manufacturing-network-domain-admin',
     title: 'Exposed RDP to domain admin at a manufacturer',
     industry: 'Manufacturing',
     summary: 'An internet-facing RDP host with a reused password opened a flat network; Kerberoasting delivered domain admin within a day.',

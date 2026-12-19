@@ -1,5 +1,5 @@
 export const meta = {
-  slug: 'pune-manufacturing-network-domain-admin',
+  slug: 'manufacturing-network-domain-admin',
   title: 'Network penetration testing case study: exposed RDP to domain admin at a manufacturer',
   highlight: 'Network penetration testing case study',
   seoTitle: 'Network Pentest Case Study: Manufacturer | Kunal Namdas',
@@ -8,7 +8,7 @@ export const meta = {
   industry: 'Manufacturing',
   services: ['Network pentest'],
   updated: '2026-12-09',
-  summary: 'This network penetration testing case study covers an external and internal test for a manufacturer in India. An internet-facing RDP server with a reused password gave us a foothold. Because office IT and plant systems shared one flat network, Kerberoasting took us to domain admin in under a day, with a clear line of sight to plant-floor systems.',
+  summary: 'This network penetration testing case study covers an external and internal test for a manufacturer in India. An internet-facing RDP server with a reused password gave the tester a foothold. Because office IT and plant systems shared one flat network, Kerberoasting led to domain admin in under a day, with a clear line of sight to plant-floor systems.',
   result: 'Remote access behind MFA VPN, IT/OT segmentation and tiered admin accounts.',
   client: {
     profile: 'Auto-components manufacturer with two plants in India, an ERP and SCADA-connected production lines.',
@@ -47,7 +47,7 @@ export const meta = {
 
 ## Safety first on a plant network
 
-OT systems can misbehave when scanned, so we agreed rules of engagement with the plant head before starting. We did not scan or interact with PLCs and HMIs; we only proved they were reachable from the corporate side. Testing near production lines ran outside shift hours, with an IT contact on call.
+OT systems can misbehave when scanned, so rules of engagement were agreed with the plant head before starting. The tester did not scan or interact with PLCs and HMIs, and only proved they were reachable from the corporate side. Testing near production lines ran outside shift hours, with an IT contact on call.
 
 ## Remediation, in the order that cut risk fastest
 

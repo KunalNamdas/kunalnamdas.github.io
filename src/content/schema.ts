@@ -7,8 +7,8 @@ import { z } from 'zod'
  * fails the build instead of shipping.
  */
 
-export const caseIndustries = ['Fintech', 'Healthcare', 'SaaS', 'Manufacturing', 'E-commerce', 'EdTech'] as const
-export const caseServices = ['API pentest', 'Web app pentest', 'Cloud security', 'Network pentest', 'AI / LLM security', 'Compliance readiness'] as const
+export const caseIndustries = ['SaaS', 'Fintech', 'Healthcare', 'Manufacturing', 'E-commerce'] as const
+export const caseServices = ['AI / LLM security', 'API pentest', 'Web app pentest', 'Cloud security', 'Network pentest'] as const
 export const severities = ['critical', 'high', 'medium', 'low', 'info'] as const
 
 const seoTitle = z.string().max(60)

@@ -373,7 +373,7 @@ export const vapt: ServiceContent = {
     ],
   },
 
-  caseStudy: cases.puneOt,
+  caseStudy: cases.manufacturingAd,
 
   faqs: [
     {

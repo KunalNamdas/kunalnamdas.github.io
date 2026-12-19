@@ -349,7 +349,7 @@ export const cybersecurity: ServiceContent = {
     ],
   },
 
-  caseStudy: cases.puneOt,
+  caseStudy: cases.manufacturingAd,
 
   faqs: [
     {

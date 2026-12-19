@@ -391,7 +391,7 @@ export const networkExternal: ServiceContent = {
     ],
   },
 
-  caseStudy: cases.puneOt,
+  caseStudy: cases.manufacturingAd,
 
   faqs: [
     {

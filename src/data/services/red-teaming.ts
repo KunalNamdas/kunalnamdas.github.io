@@ -414,7 +414,7 @@ export const redTeaming: ServiceContent = {
     ],
   },
 
-  caseStudy: cases.puneOt,
+  caseStudy: cases.manufacturingAd,
 
   faqs: [
     {

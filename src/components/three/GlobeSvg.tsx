@@ -114,7 +114,7 @@ export function GlobeSvg({ className }: { className?: string }) {
         <circle r={SHIELD_R} fill="none" stroke="#ff2e2e" strokeWidth="1" className="globe-shield" />
         <circle r="5" fill="#ff2e2e" />
         <circle r="5" fill="none" stroke="#fff" strokeWidth="1.2" />
-        <text x="12" y="-10" fill="#f5f5f7" fontSize="11" fontFamily="var(--font-jetbrains), monospace" letterSpacing="1">PUNE</text>
+        <text x="12" y="-10" fill="#f5f5f7" fontSize="11" fontFamily="var(--font-jetbrains), monospace" letterSpacing="1">INDIA</text>
       </g>
 
       <style>{`

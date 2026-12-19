@@ -8,7 +8,7 @@ export const meta = {
   industry: 'SaaS',
   services: ['Cloud security'],
   updated: '2026-12-09',
-  summary: 'This AWS privilege escalation case study covers an assumed-breach cloud penetration test. Starting from read access to the CI system, we found a long-lived AWS access key printed in old build logs. An over-permissive deploy role let that key create a new IAM policy version, and within an hour we held full administrator access to the production account.',
+  summary: 'This AWS privilege escalation case study covers an assumed-breach cloud penetration test. Starting from read access to the CI system, the tester found a long-lived AWS access key printed in old build logs. An over-permissive deploy role let that key create a new IAM policy version, and within an hour the tester held full administrator access to the production account.',
   result: 'OIDC short-lived credentials, least-privilege roles and permission boundaries.',
   client: {
     profile: 'Cloud-native SaaS running on AWS (ECS, RDS, S3) with GitHub Actions and a self-hosted runner.',
@@ -23,7 +23,7 @@ export const meta = {
     { phase: 'Foothold', title: 'Secrets in build logs', detail: 'A debug step in a two-year-old workflow printed environment variables. The logs were still retained and included an access key for a deploy IAM user.', evidence: 'AWS_ACCESS_KEY_ID=AKIA…7Q2M (redacted)' },
     { phase: 'Enumerate', title: 'Who am I, what can I do?', detail: 'The key was still active. Policy enumeration showed iam:CreatePolicyVersion on the user’s own managed policy, a well-known escalation path.', evidence: 'aws sts get-caller-identity → arn:aws:iam::…:user/ci-deploy' },
     { phase: 'Escalate', title: 'Rewrote its own policy', detail: 'Created a new default version of the attached policy granting "Action": "*" on "Resource": "*". No permission boundary prevented it.' },
-    { phase: 'Persist', title: 'Could have stayed hidden', detail: 'With admin rights an attacker could create users, disable logging or read every secret. We demonstrated read access to Secrets Manager and stopped there.' },
+    { phase: 'Persist', title: 'Could have stayed hidden', detail: 'With admin rights an attacker could create users, disable logging or read every secret. The tester demonstrated read access to Secrets Manager and stopped there.' },
     { phase: 'Impact', title: 'Full production compromise', detail: 'Database credentials, customer data in S3 and the ability to change the deployed application.' },
   ],
   findings: [

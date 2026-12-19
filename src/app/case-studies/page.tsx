@@ -11,17 +11,17 @@ import { JsonLd } from '@/components/seo/JsonLd'
 import { absoluteUrl } from '@/lib/utils'
 
 export const metadata: Metadata = pageMetadata({
-  title: 'Cybersecurity Case Studies: Pentest & Compliance',
-  description: 'Cybersecurity case studies with attack chains, severity charts and fixes: API BOLA, cloud privilege escalation, prompt injection, SOC 2 and DPDP readiness.',
+  title: 'Security Case Studies: AI, API, Cloud | Kunal Namdas',
+  description: 'Security case studies with attack chains, severity charts and fixes: LLM prompt injection, API BOLA, AWS privilege escalation, S3 exposure and AD takeover.',
   path: '/case-studies',
   ogImage: '/og/case-studies.png',
 })
 
 const faqs = [
-  { question: 'Are these real client engagements?', answer: 'They are illustrative engagements: anonymised and representative of the findings this kind of test typically produces. Details are changed or combined, and no client is named. We will add real, approved case studies as clients give written permission.' },
-  { question: 'Why publish illustrative case studies at all?', answer: 'They show how we work: how an attack chain is built, how findings are rated, what a good fix looks like and what the retest proves. That is the same structure you get in a real report.' },
-  { question: 'Can I see a full report?', answer: 'Yes. Our sample VAPT report for a fictional fintech shows the complete format, from the executive summary to the retest letter. You can read it online or download the PDF.' },
-  { question: 'Do you sign an NDA before testing?', answer: 'Yes. We sign an NDA before scoping, and every report stays confidential to you. We never publish client details without written approval.' },
+  { question: 'Are these real client engagements?', answer: 'They are illustrative engagements: anonymised and representative of the findings this kind of test typically produces. Details are changed or combined, and no client is named. Real, approved case studies will be added only with a client’s written permission.' },
+  { question: 'Why publish illustrative case studies at all?', answer: 'They show how I work: how an attack chain is built, how findings are rated, what a good fix looks like and what the retest proves. That is the same structure you get in a real report.' },
+  { question: 'Can I see a full report?', answer: 'Yes. My sample security report for a fictional fintech shows the complete format, from the executive summary to the retest letter. You can read it online or download the PDF.' },
+  { question: 'Do you sign an NDA before testing?', answer: 'Yes. I sign an NDA before scoping, and every report stays confidential to you. I never publish client details without written approval.' },
 ]
 
 export default async function Page() {
@@ -39,11 +39,14 @@ export default async function Page() {
   return (
     <>
       <PageHero
-        crumbs={[{ name: 'Case studies', path: '/case-studies' }]}
+        crumbs={[
+          { name: 'Research', path: '/research' },
+          { name: 'Case studies', path: '/case-studies' },
+        ]}
         eyebrow="Illustrative engagements · anonymised"
-        title="Cybersecurity case studies from the attacker’s side"
-        highlight="Cybersecurity case studies"
-        intro="These cybersecurity case studies walk through eight typical engagements, from API and cloud pentests to LLM security and compliance readiness. Each one shows the attack chain step by step, the findings by severity, the fix and what the retest proved. They are anonymised and representative of typical findings, not named clients."
+        title="Security case studies from the attacker’s side"
+        highlight="Security case studies"
+        intro={`These security case studies walk through ${all.length} typical engagements, led by LLM prompt injection and followed by API, cloud, web and Active Directory attacks. Each one shows the attack chain step by step, the findings by severity, the fix and what the retest proved. They are anonymised and representative of typical findings, not named clients.`}
         facts={[
           { label: 'Case studies', value: String(all.length) },
           { label: 'Findings shown', value: String(allFindings.length) },
@@ -61,7 +64,7 @@ export default async function Page() {
       />
       <Band id="all">
         <H2 id="all" eyebrow="Filter" description="Filter by the service you are considering or the industry you work in.">
-          Browse cybersecurity case studies by service and industry
+          Browse security case studies by service and industry
         </H2>
         <div className="mt-10">
           <CaseStudyHub cases={cases} services={caseServices} industries={caseIndustries} />
@@ -71,12 +74,12 @@ export default async function Page() {
         <IssuerNote>Every case study here is an illustrative engagement: anonymised and representative of typical findings. I do not name clients, show logos or quote testimonials without written permission.</IssuerNote>
       </div>
       <FaqSection faqs={faqs} title="Case study FAQs" />
-      <FinalCta title="Want to know your own" highlight="attack chain" suffix="?" description="Tell us what you’re building. You’ll get a scoped plan and a fixed quote, usually within 24 hours." />
+      <FinalCta title="Want to know your own" highlight="attack chain" suffix="?" description="Tell me what you’re building. You’ll get a scoped plan and a fixed quote, usually within 24 hours." />
       <JsonLd
         data={{
           '@context': 'https://schema.org',
           '@type': 'CollectionPage',
-          name: 'Cybersecurity case studies',
+          name: 'Security case studies by Kunal Namdas',
           url: absoluteUrl('/case-studies'),
           hasPart: all.map((c) => ({ '@type': 'Article', headline: c.title, url: absoluteUrl(`/case-studies/${c.slug}`) })),
         }}

@@ -50,7 +50,7 @@ The team had a classifier that blocked obvious jailbreak phrases typed by users.
 
 ## Remediation: assume the model will be fooled
 
-We recommended controls that hold even when injection succeeds:
+The recommended controls hold even when injection succeeds:
 
 ```python
 # Tools run with the end user's identity, not a service account
@@ -72,7 +72,7 @@ Uploaded content is now wrapped and labelled as untrusted in the prompt, markdow
 
 ## Retest result
 
-We replayed the original PDF plus 40 variants: different encodings, languages and hiding techniques. The model sometimes followed the instructions in tone, but tool calls stayed within the customer’s own data and allowlisted hosts. Every attempt was logged with full context.
+The retest replayed the original PDF plus 40 variants: different encodings, languages and hiding techniques. The model sometimes followed the instructions in tone, but tool calls stayed within the customer’s own data and allowlisted hosts. Every attempt was logged with full context.
 
 ## Business outcome
 

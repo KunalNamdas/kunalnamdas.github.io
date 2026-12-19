@@ -44,6 +44,8 @@ Exact roles + dates chahiye (company, title, month/year se month/year tak).
 ## Open-source ✅ (GitHub se)
 - 49 public repos
 - Featured: DorkHunter, DomainInspector, AI-APPLICATION-ATTACK-MAPS, ATTACK-MAPS-FOR-EVERY-INDUSTRY, OWASP-TOP-10-MASTER-GUIDE, CORSExploit-POC, JarScanner, MalwareAnalyzer, SubHunter
+- On /projects (Phase 5): 14 repos in `src/data/projects.ts`, incl. AI-LLM-Application and Cloud-Pentest. Left out on purpose: Keylogger, IPShifter, EmailScraper, AGAPI, course notes and web demos.
+- Location on site: Maharashtra, India only (Pune removed everywhere).
 
 ## Pending from user
 - [ ] LinkedIn data export ZIP (posts, positions, certifications, recommendations)

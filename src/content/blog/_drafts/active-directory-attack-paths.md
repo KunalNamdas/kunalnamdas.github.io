@@ -49,7 +49,7 @@ target_length: 1500-2500 words
 
 - /cybersecurity/penetration-testing/network/internal
 - /cybersecurity/red-teaming
-- /case-studies/pune-manufacturing-network-domain-admin
+- /case-studies/manufacturing-network-domain-admin
 
 ## Sources to cite
 

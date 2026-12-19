@@ -393,7 +393,7 @@ export const networkInternal: ServiceContent = {
     ],
   },
 
-  caseStudy: cases.puneOt,
+  caseStudy: cases.manufacturingAd,
 
   faqs: [
     {

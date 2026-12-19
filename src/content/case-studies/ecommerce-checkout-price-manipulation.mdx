@@ -6,7 +6,7 @@ export const meta = {
   description: 'Price manipulation vulnerability case study: an e-commerce checkout trusted client prices and accepted negative quantities. See the chain and PCI DSS fixes.',
   keyword: 'price manipulation vulnerability case study',
   industry: 'E-commerce',
-  services: ['Web app pentest', 'API pentest', 'Compliance readiness'],
+  services: ['Web app pentest', 'API pentest'],
   updated: '2026-12-09',
   summary: 'This price manipulation vulnerability case study follows a web application pentest of a direct-to-consumer e-commerce brand. The checkout API trusted the price sent by the browser and accepted negative line quantities. An attacker could pay a fraction of the real price, or build an order whose total triggered a refund to their card.',
   result: 'Server-side price recomputation and order-integrity checks before payment capture.',
@@ -66,7 +66,7 @@ export async function priceCart(lines: Line[]) {
 Coupons are redeemed in a database transaction with a unique constraint, so parallel requests cannot apply them twice. Before capture, the server compares the gateway amount with its own total and cancels on any mismatch.
 
 <Callout tone="note" title="PCI DSS context">
-  Requirement 11.4 asks for regular internal and external penetration testing, including application-layer testing. Requirement 6.4.3 covers scripts on payment pages. We provided test evidence; compliance is assessed through the brand’s SAQ or a QSA.
+  Requirement 11.4 asks for regular internal and external penetration testing, including application-layer testing. Requirement 6.4.3 covers scripts on payment pages. The test provided evidence; compliance is assessed through the brand’s SAQ or a QSA.
 </Callout>
 
 ## Retest result

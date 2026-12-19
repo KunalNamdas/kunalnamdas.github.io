@@ -8,7 +8,7 @@ export const meta = {
   industry: 'Fintech',
   services: ['API pentest', 'Web app pentest'],
   updated: '2026-12-09',
-  summary: 'This BOLA vulnerability case study follows an API penetration test of a digital lending platform. Any logged-in borrower could change one number in a request and download another borrower’s KYC documents and bank statements. We show the attack chain, the findings and how the team fixed the root cause rather than the single endpoint.',
+  summary: 'This BOLA vulnerability case study follows an API penetration test of a digital lending platform. Any logged-in borrower could change one number in a request and download another borrower’s KYC documents and bank statements. It shows the attack chain, the findings and how the team fixed the root cause rather than the single endpoint.',
   result: 'Object-level checks moved into the data layer; retest clean within nine days.',
   client: {
     profile: 'Digital lending platform (NBFC partner model) serving salaried borrowers through a mobile app and web portal.',
@@ -23,7 +23,7 @@ export const meta = {
     { phase: 'Recon', title: 'Mapped the API from the app', detail: 'Proxied the mobile app and portal to build a map of 64 endpoints, noting every path that carried a numeric object ID.', evidence: 'GET /api/v2/loans/{loanId}/documents' },
     { phase: 'Baseline', title: 'Two test borrowers, two loans', detail: 'Created borrower A and borrower B, each with a loan and uploaded KYC, so cross-account access could be proven without touching real data.' },
     { phase: 'Exploit', title: 'Swapped the loan ID', detail: 'With borrower A’s token, requested borrower B’s loan documents. The API checked that the token was valid, but never checked who owned the loan.', evidence: 'HTTP/1.1 200 OK · application/pdf (borrower B KYC)' },
-    { phase: 'Scale', title: 'IDs were sequential', detail: 'Loan IDs were incrementing integers, so every loan on the platform could be enumerated in minutes. We stopped at proof and did not enumerate.' },
+    { phase: 'Scale', title: 'IDs were sequential', detail: 'Loan IDs were incrementing integers, so every loan on the platform could be enumerated in minutes. Testing stopped at proof and did not enumerate.' },
     { phase: 'Impact', title: 'KYC and bank statements exposed', detail: 'Masked Aadhaar, PAN cards, salary slips and six months of bank statements were downloadable for any borrower: a reportable personal data breach under the DPDP Act.' },
   ],
   findings: [
@@ -46,11 +46,11 @@ export const meta = {
 
 ## Why scanners missed it
 
-The request that leaked data was well-formed, authenticated and returned a normal PDF. To an automated scanner it looked like a success. Spotting broken object-level authorisation (BOLA, number one in the OWASP API Security Top 10) takes two accounts and a person asking “should this user be allowed to see that object?” That is why we always test with at least two users per role.
+The request that leaked data was well-formed, authenticated and returned a normal PDF. To an automated scanner it looked like a success. Spotting broken object-level authorisation (BOLA, number one in the OWASP API Security Top 10) takes two accounts and a person asking “should this user be allowed to see that object?” That is why I always test with at least two users per role.
 
 ## Remediation: fix the pattern, not the endpoint
 
-The first proposed fix added an ownership check to the one documents endpoint. We recommended going further, because the same pattern existed on the repayment endpoint and was likely to reappear. The team scoped every loan query by the authenticated borrower in a single repository function:
+The first proposed fix added an ownership check to the one documents endpoint. The recommendation went further, because the same pattern existed on the repayment endpoint and was likely to reappear. The team scoped every loan query by the authenticated borrower in a single repository function:
 
 ```ts
 // Before: any valid token could read any loan
@@ -71,7 +71,7 @@ They also switched public identifiers to random UUIDs, shortened signed URL life
 
 ## Retest result
 
-We repeated every proof of concept against the fixed build. All cross-account requests returned 404, enumeration no longer worked and the support role was restricted as designed. The retest letter listed each finding with its closed status.
+The retest repeated every proof of concept against the fixed build. All cross-account requests returned 404, enumeration no longer worked and the support role was restricted as designed. The retest letter listed each finding with its closed status.
 
 ## Business outcome
 

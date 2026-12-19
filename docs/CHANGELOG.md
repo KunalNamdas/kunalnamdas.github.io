@@ -2,6 +2,59 @@
 
 Phase plan: [KUNAL-WEB-PLAN.md](KUNAL-WEB-PLAN.md) · Facts to confirm: [FACTS.md](FACTS.md)
 
+## Phase 5: About, experience, projects and research (2026-12-19)
+
+Branch `phase-5/profile-research`. Three new pages built only from checkable
+facts (education records and public GitHub repositories), a research hub that
+puts AI security first, and case studies cleaned of the last company and
+location claims. Nothing is deployed.
+
+### New pages
+
+| URL | What it shows |
+| --- | --- |
+| `/projects` | 14 curated GitHub repositories, filterable by AI & LLM security, attack maps & guides, offensive tools and cloud; animated filter and cards; `SoftwareSourceCode` JSON-LD |
+| `/experience` | Skills matrix (AI & LLM security first), a journey timeline built from repository and education dates, and role and certification sections that appear only once confirmed in `site.ts` |
+| `/research` | Research hub: AI research first (attack maps, methodology, prompt injection case study, AI articles), then case studies, articles, field notes and reference material |
+
+### Changed pages
+
+| URL | What changed |
+| --- | --- |
+| `/about` | Experience, certification and education blocks moved to `/experience`; new "Work you can read today" strip with featured repositories |
+| `/case-studies` | New title and description (AI, API, cloud), real count instead of "eight", first person, AI case study first, "Compliance readiness" and EdTech filters removed |
+| `/case-studies/manufacturing-network-domain-admin` | Renamed from `pune-manufacturing-network-domain-admin` (nothing is live yet, so no redirect is needed) |
+| All 6 case studies | Actions written as "the tester", since they are illustrative, not my named engagements |
+| Home | Globe label now reads INDIA instead of PUNE |
+| Header and footer | Research points to `/research`; Experience & skills and Projects added under About; Projects under Research |
+
+### New files
+
+| File | What it does |
+| --- | --- |
+| `src/data/projects.ts` | Curated repository data (no star counts, as they change) |
+| `src/components/projects/ProjectExplorer.tsx` | Client filter with animated layout; all cards are in the static HTML |
+| `src/components/sections/ExperienceBlocks.tsx` | Journey timeline, skill matrix, role list, certification list |
+| `src/app/projects/page.tsx`, `src/app/experience/page.tsx`, `src/app/research/page.tsx` | The three new pages |
+
+### Other changed files
+
+- `src/config/nav.ts`, `src/config/routes.ts`, `src/app/og/[...slug]/route.tsx`: new routes, sitemap and OG images
+- `src/lib/schema.ts`: `projectsSchema()`
+- `src/content/schema.ts`, `src/lib/content.ts`, `src/data/link-index.ts`, `src/data/glossary.ts`: case study services, order and slug
+- `src/content/case-studies/*.mdx`, `src/data/services/*` (7 files): case study key renamed to `manufacturingAd`
+- `src/components/three/GlobeSvg.tsx`
+
+### Checks
+
+- `npm run build` passes (76 HTML files), `tsc` clean, lint 0 errors, 0 broken internal links.
+- No "Pune", "Hinjewadi" or "vCISO" left in any built page.
+- Desktop 1440 and mobile 375: no horizontal overflow on the new and changed pages; project filter tested.
+
+### Still waiting on Kunal
+
+- Professional roles with dates, certifications with verify links, and impact numbers. The sections exist and render automatically once added to `src/config/site.ts`.
+
 ## Phase 4: Offensive services and methodology (2026-12-19)
 
 Branch `phase-4/offensive-services`. All 14 offensive service pages and

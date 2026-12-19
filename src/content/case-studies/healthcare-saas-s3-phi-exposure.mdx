@@ -6,7 +6,7 @@ export const meta = {
   description: 'S3 bucket misconfiguration case study: a stack trace leaked a bucket name that exposed patient reports. See the attack chain, HIPAA impact and the cloud fixes.',
   keyword: 'S3 bucket misconfiguration case study',
   industry: 'Healthcare',
-  services: ['Cloud security', 'API pentest', 'Compliance readiness'],
+  services: ['Cloud security', 'API pentest'],
   updated: '2026-12-09',
   summary: 'This S3 bucket misconfiguration case study covers a combined cloud and API assessment for a healthcare SaaS company selling to US clinics. A verbose error message revealed an internal bucket name, and the bucket allowed public listing. Exported patient reports containing protected health information (PHI) were one request away.',
   result: 'Bucket locked down, errors sanitised, access logging and alerting added.',
@@ -23,7 +23,7 @@ export const meta = {
     { phase: 'Probe', title: 'Malformed report request', detail: 'Sending an unexpected date format to the report export endpoint returned a full stack trace instead of a generic error.', evidence: 'NoSuchKey: s3://acme-prod-report-exports/2026/...' },
     { phase: 'Discover', title: 'Bucket name leaked', detail: 'The stack trace included the production export bucket name and the object key pattern.' },
     { phase: 'Exploit', title: 'Anonymous listing allowed', detail: 'A legacy bucket policy granted s3:ListBucket and s3:GetObject to everyone. An unauthenticated request listed thousands of exported PDF reports.', evidence: 'aws s3 ls s3://acme-prod-report-exports --no-sign-request' },
-    { phase: 'Verify', title: 'Proved access, minimised exposure', detail: 'We downloaded one object to confirm it contained PHI, recorded hashes only, deleted the copy and alerted the client the same day.' },
+    { phase: 'Verify', title: 'Proved access, minimised exposure', detail: 'The tester downloaded one object to confirm it contained PHI, recorded hashes only, deleted the copy and alerted the client the same day.' },
     { phase: 'Impact', title: 'PHI exposure and breach risk', detail: 'Names, dates of birth, visit reasons and clinician notes. Under HIPAA this would trigger a breach risk assessment and potential notification.' },
   ],
   findings: [
@@ -35,7 +35,7 @@ export const meta = {
     { title: 'Report export links never expire', severity: 'medium' },
     { title: 'RDS snapshots not encrypted with customer-managed key', severity: 'low' },
   ],
-  retest: 'Public access was removed within hours of our alert. All high and critical findings were verified fixed in the retest; RDS encryption was scheduled for the next maintenance window and accepted in writing.',
+  retest: 'Public access was removed within hours of the alert. All high and critical findings were verified fixed in the retest; RDS encryption was scheduled for the next maintenance window and accepted in writing.',
   outcomes: ['Same-day containment of the exposed bucket', 'Account-wide S3 Block Public Access and an SCP to keep it on', 'Evidence pack mapped to HIPAA Security Rule safeguards for the hospital questionnaire'],
   related: [
     { href: '/cybersecurity/penetration-testing/cloud', label: 'Cloud penetration testing' },

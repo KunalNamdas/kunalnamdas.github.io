@@ -26,7 +26,13 @@ export const routes: RouteEntry[] = [
     '/ai-security/ai-red-teaming',
     '/ai-security/agentic-ai-mcp-security',
     '/ai-security/rag-security',
-  ].map((path): RouteEntry => ({ path, group: 'services', lastModified: UPDATED, priority: path === '/ai-security' ? 0.95 : 0.9, changeFrequency: 'monthly' })),
+  ].map((path): RouteEntry => ({
+    path,
+    group: 'services',
+    lastModified: UPDATED,
+    priority: path === '/ai-security' ? 0.95 : 0.9,
+    changeFrequency: 'monthly',
+  })),
   // Offensive security services (content in src/data/services)
   ...[
     '/cybersecurity',
@@ -43,7 +49,13 @@ export const routes: RouteEntry[] = [
     '/cybersecurity/vulnerability-assessment',
     '/cybersecurity/cloud-security-assessment',
     '/cybersecurity/secure-code-review',
-  ].map((path): RouteEntry => ({ path, group: 'services', lastModified: UPDATED, priority: path === '/cybersecurity' || path === '/cybersecurity/red-teaming' ? 0.85 : 0.75, changeFrequency: 'monthly' })),
+  ].map((path): RouteEntry => ({
+    path,
+    group: 'services',
+    lastModified: UPDATED,
+    priority: path === '/cybersecurity' || path === '/cybersecurity/red-teaming' ? 0.85 : 0.75,
+    changeFrequency: 'monthly',
+  })),
   // Research: case studies (src/content/case-studies)
   ...[
     '/case-studies',
@@ -51,9 +63,15 @@ export const routes: RouteEntry[] = [
     '/case-studies/fintech-lending-api-bola',
     '/case-studies/aws-ci-token-to-admin',
     '/case-studies/healthcare-saas-s3-phi-exposure',
-    '/case-studies/pune-manufacturing-network-domain-admin',
+    '/case-studies/manufacturing-network-domain-admin',
     '/case-studies/ecommerce-checkout-price-manipulation',
-  ].map((path): RouteEntry => ({ path, group: 'case-studies', lastModified: UPDATED, priority: path === '/case-studies' ? 0.8 : 0.6, changeFrequency: 'monthly' })),
+  ].map((path): RouteEntry => ({
+    path,
+    group: 'case-studies',
+    lastModified: UPDATED,
+    priority: path === '/case-studies' ? 0.8 : 0.6,
+    changeFrequency: 'monthly',
+  })),
   // Resources, glossary
   ...[
     '/resources',
@@ -63,7 +81,13 @@ export const routes: RouteEntry[] = [
     '/resources/field-notes/bybit-hack-safe-wallet-supply-chain',
     '/resources/field-notes/snowflake-customer-breaches-infostealer-credentials',
     '/glossary',
-  ].map((path): RouteEntry => ({ path, group: 'pages', lastModified: UPDATED, priority: path === '/resources/sample-security-report' ? 0.7 : 0.6, changeFrequency: 'monthly' })),
+  ].map((path): RouteEntry => ({
+    path,
+    group: 'pages',
+    lastModified: UPDATED,
+    priority: path === '/resources/sample-security-report' ? 0.7 : 0.6,
+    changeFrequency: 'monthly',
+  })),
   // Blog (src/content/blog). Tag archives are noindex and stay out of the sitemap.
   ...[
     '/blog',
@@ -77,12 +101,35 @@ export const routes: RouteEntry[] = [
     '/blog/internal-vs-external-network-penetration-testing',
     '/blog/cloud-penetration-testing-aws',
     '/blog/what-is-vapt',
-  ].map((path): RouteEntry => ({ path, group: 'blog', lastModified: UPDATED, priority: path === '/blog' ? 0.8 : path.startsWith('/blog/category') || path.startsWith('/blog/authors') ? 0.5 : 0.7, changeFrequency: path === '/blog' ? 'weekly' : 'monthly' })),
+  ].map((path): RouteEntry => ({
+    path,
+    group: 'blog',
+    lastModified: UPDATED,
+    priority:
+      path === '/blog'
+        ? 0.8
+        : path.startsWith('/blog/category') || path.startsWith('/blog/authors')
+          ? 0.5
+          : 0.7,
+    changeFrequency: path === '/blog' ? 'weekly' : 'monthly',
+  })),
   // About, contact
-  ...['/about', '/methodology', '/contact'].map(
-    (path): RouteEntry => ({ path, group: 'pages', lastModified: UPDATED, priority: path === '/about' ? 0.9 : 0.7, changeFrequency: 'monthly' }),
+  ...['/about', '/experience', '/projects', '/research', '/methodology', '/contact'].map(
+    (path): RouteEntry => ({
+      path,
+      group: 'pages',
+      lastModified: UPDATED,
+      priority: path === '/about' ? 0.9 : path === '/research' ? 0.85 : 0.7,
+      changeFrequency: 'monthly',
+    }),
   ),
-  ...['/privacy', '/disclaimer', '/responsible-disclosure', '/sitemap'].map((path): RouteEntry => ({ path, group: 'pages', lastModified: UPDATED, priority: 0.3, changeFrequency: 'yearly' })),
+  ...['/privacy', '/disclaimer', '/responsible-disclosure', '/sitemap'].map((path): RouteEntry => ({
+    path,
+    group: 'pages',
+    lastModified: UPDATED,
+    priority: 0.3,
+    changeFrequency: 'yearly',
+  })),
 ]
 
 export const sitemapGroups: SitemapGroup[] = ['pages', 'services', 'blog', 'case-studies']
