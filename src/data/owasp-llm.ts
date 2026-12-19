@@ -1,6 +1,6 @@
 /**
  * OWASP Top 10 for LLM Applications, 2025 edition. Titles verified against
- * genai.owasp.org/llm-top-10 (Dec 2026). Attack / impact / test text is ours.
+ * genai.owasp.org/llm-top-10 (Dec 2026). Attack / impact / test text is mine.
  */
 export const owaspLlmSource = 'https://genai.owasp.org/llm-top-10/'
 
@@ -40,7 +40,7 @@ export const owaspLlm: OwaspLlmRisk[] = [
     title: 'Improper Output Handling',
     attack: 'Model output flows into a browser, shell, SQL query or API without validation.',
     impact: 'Classic XSS, SQL injection, SSRF or remote code execution, now delivered through the model.',
-    test: 'We make the model emit payloads and trace every sink its output reaches: renderers, interpreters, queries and downstream APIs.',
+    test: 'I make the model emit payloads and trace every sink its output reaches: renderers, interpreters, queries and downstream APIs.',
   },
   {
     id: 'LLM06:2025',
@@ -54,7 +54,7 @@ export const owaspLlm: OwaspLlmRisk[] = [
     title: 'System Prompt Leakage',
     attack: 'The hidden system prompt is extracted, revealing business logic, filters and sometimes keys or internal URLs.',
     impact: 'Attackers learn exactly how to bypass your guardrails, or walk off with embedded secrets.',
-    test: 'Extraction techniques across languages, formats and role-play; we check whether anything in the prompt would hurt if published.',
+    test: 'Extraction techniques across languages, formats and role-play; I check whether anything in the prompt would hurt if published.',
   },
   {
     id: 'LLM08:2025',

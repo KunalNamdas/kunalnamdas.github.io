@@ -6,7 +6,7 @@ import type { serviceOptions } from '@/lib/lead-options'
 /**
  * Content model for every service / AI-security landing page.
  * Section order follows spec 11.2:
- * hero → what it is → why it matters → what we test → methodology → tools →
+ * hero → what it is → why it matters → what I test → methodology → tools →
  * deliverables → timeline → engagement models → related compliance →
  * case study → FAQ → CTA. Every string is page-specific (no shared filler).
  */
@@ -57,7 +57,13 @@ export type ServiceContent = {
 
   tools: { intro: Para; items: { name: string; use: string }[]; note?: Para }
 
-  deliverables: { title: string; intro: Para; items: { title: string; body: Para }[]; mockup: MockupSpec; mockupCaption: string }
+  deliverables: {
+    title: string
+    intro: Para
+    items: { title: string; body: Para }[]
+    mockup: MockupSpec
+    mockupCaption: string
+  }
 
   timeline: { title: string; intro: Para; phases: { when: string; title: string; body: Para }[] }
 
@@ -68,14 +74,21 @@ export type ServiceContent = {
   /** Child pages, rendered as a card grid on hub pages */
   children?: { title: string; href: string; body: string }[]
 
-  /** Interactive / extra blocks inserted after "what we test" */
-  extras?: ('owasp-grid' | 'playground' | 'network-compare')[]
+  /** Interactive / extra blocks inserted after "what I test" */
+  extras?: ('owasp-grid' | 'playground' | 'network-compare' | 'ai-architecture' | 'ai-expertise')[]
+
+  /** Attack scenarios: realistic chains I run, each step short, mapped to framework IDs */
+  scenarios?: { title: string; setup: string; steps: string[]; impact: string; ids: string[] }[]
 
   caseStudy?: { title: string; slug: string; industry: string; summary: string; result: string }
 
   faqs: { question: string; answer: string }[]
 
-  related: { services: string[]; industries: { name: string; href: string }[]; posts: { title: string; href: string }[] }
+  related: {
+    services: string[]
+    industries?: { name: string; href: string }[]
+    posts: { title: string; href: string }[]
+  }
 
   cta: { title: string; highlight: string; suffix?: string; description: string }
 }

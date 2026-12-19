@@ -179,7 +179,7 @@ export const cloudSecurityAssessment: ServiceContent = {
   ],
 
   related: {
-    services: ['/cybersecurity/penetration-testing/cloud', '/cybersecurity/vulnerability-assessment', '/cybersecurity/virtual-ciso', '/cybersecurity/secure-code-review'],
+    services: ['/cybersecurity/penetration-testing/cloud', '/cybersecurity/vulnerability-assessment', '/cybersecurity/red-teaming', '/cybersecurity/secure-code-review'],
     industries: [industries.saas, industries.fintech, industries.healthcare, industries.edtech],
     posts: [posts.awsPentest, posts.internalVsExternal, posts.whatIsVapt],
   },

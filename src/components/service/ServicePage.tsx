@@ -17,6 +17,8 @@ import { FaqSection } from '@/components/sections/FaqSection'
 import { FinalCta } from '@/components/sections/FinalCta'
 import { OwaspLlmGrid } from '@/components/ai/OwaspLlmGrid'
 import { PlaygroundSection } from '@/components/ai/PlaygroundSection'
+import { AiArchitectureDiagram } from '@/components/ai/AiArchitectureDiagram'
+import { AiExpertise } from '@/components/sections/AiExpertise'
 import { NetworkCompare } from './NetworkCompare'
 
 /**
@@ -26,16 +28,20 @@ import { NetworkCompare } from './NetworkCompare'
  * playground, form) hydrate.
  */
 
-const toc = [
-  ['overview', 'Overview'],
-  ['risk', 'Why it matters'],
-  ['scope', 'What we test'],
-  ['method', 'Methodology'],
-  ['deliverables', 'Deliverables'],
-  ['timeline', 'Timeline'],
-  ['engage', 'Engagement'],
-  ['faq', 'FAQ'],
-] as const
+function tocFor(s: ServiceContent): [string, string][] {
+  return [
+    ['overview', 'Overview'],
+    ...(s.extras?.includes('ai-architecture') ? ([['architecture', 'Attack map']] as [string, string][]) : []),
+    ['risk', 'Why it matters'],
+    ['scope', 'What I test'],
+    ...(s.scenarios ? ([['scenarios', 'Attack scenarios']] as [string, string][]) : []),
+    ['method', 'Methodology'],
+    ['deliverables', 'Deliverables'],
+    ['timeline', 'Timeline'],
+    ['engage', 'Engagement'],
+    ['faq', 'FAQ'],
+  ]
+}
 
 function H2({ id, eyebrow, children, description }: { id: string; eyebrow: string; children: React.ReactNode; description?: string }) {
   return (
@@ -109,7 +115,7 @@ export function ServicePage({ s }: { s: ServiceContent }) {
       {/* ───────── On this page ───────── */}
       <nav aria-label="On this page" className="sticky top-[var(--header-h)] z-30 border-y border-line bg-bg-0/85 backdrop-blur-md">
         <ul className="container-site flex gap-1 overflow-x-auto py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          {toc.map(([id, label]) => (
+          {tocFor(s).map(([id, label]) => (
             <li key={id} className="shrink-0">
               <a href={`#${id}`} className="block rounded-full px-3.5 py-1.5 font-mono text-[0.7rem] tracking-wide text-text-2 transition-colors hover:bg-white/[0.04] hover:text-text-0">
                 {label}
@@ -177,6 +183,26 @@ export function ServicePage({ s }: { s: ServiceContent }) {
         </section>
       )}
 
+      {/* ───────── AI attack map + expertise (AI hub / LLM pages) ───────── */}
+      {s.extras?.includes('ai-architecture') && (
+        <section aria-labelledby="architecture" className="relative scroll-mt-32 overflow-hidden border-t border-line py-20 md:py-24">
+          <RedGlow className="top-1/4 right-[-15%] h-[34rem] w-[34rem]" intensity={0.14} />
+          <div className="container-site relative">
+            <H2
+              id="architecture"
+              eyebrow="AI architecture attack map"
+              description="A typical LLM product, from untrusted input to the systems that matter. Each number is a place I attack on every engagement. Pick one to see how I test it and what fixes it."
+            >
+              Where your AI system <span className="text-gradient-red">breaks</span>
+            </H2>
+            <div className="mt-12">
+              <AiArchitectureDiagram />
+            </div>
+          </div>
+        </section>
+      )}
+      {s.extras?.includes('ai-expertise') && <AiExpertise />}
+
       {/* ───────── Why it matters ───────── */}
       <section aria-labelledby="risk" className="scroll-mt-32 border-t border-line py-20 md:py-24">
         <div className="container-site">
@@ -197,10 +223,10 @@ export function ServicePage({ s }: { s: ServiceContent }) {
         </div>
       </section>
 
-      {/* ───────── What we test ───────── */}
+      {/* ───────── What I test ───────── */}
       <section aria-labelledby="scope" className="scroll-mt-32 border-t border-line bg-bg-1 py-20 md:py-24">
         <div className="container-site">
-          <H2 id="scope" eyebrow="What we test" description={s.checklist.intro}>
+          <H2 id="scope" eyebrow="What I test" description={s.checklist.intro}>
             {s.checklist.title}
           </H2>
           <div className="mt-12 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
@@ -221,6 +247,59 @@ export function ServicePage({ s }: { s: ServiceContent }) {
         </div>
       </section>
 
+      {/* ───────── Attack scenarios ───────── */}
+      {s.scenarios && (
+        <section aria-labelledby="scenarios" className="scroll-mt-32 border-t border-line py-20 md:py-24">
+          <div className="container-site">
+            <H2
+              id="scenarios"
+              eyebrow="Attack scenarios"
+              description="Realistic chains I run against systems like yours. Fictional targets, real techniques: each one starts small and ends in business impact."
+            >
+              Three attacks I would <span className="text-gradient-red">try first</span>
+            </H2>
+            <Stagger className="mt-12 grid gap-4 lg:grid-cols-3">
+              {s.scenarios.map((sc, i) => (
+                <StaggerItem key={sc.title} className="h-full">
+                  <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-bg-1">
+                    <div className="flex items-center gap-2 border-b border-line px-5 py-2.5 font-mono text-[0.65rem] text-text-2">
+                      <span className="h-2 w-2 rounded-full bg-red-500" />
+                      scenario-{String(i + 1).padStart(2, '0')}
+                      <span className="ml-auto flex gap-1">
+                        {sc.ids.map((id) => (
+                          <span key={id} className="rounded border border-red-500/40 px-1.5 py-0.5 text-red-400">
+                            {id}
+                          </span>
+                        ))}
+                      </span>
+                    </div>
+                    <div className="flex flex-1 flex-col p-5">
+                      <h3 className="font-display text-xl font-semibold text-text-0">{sc.title}</h3>
+                      <p className="mt-2 text-sm text-text-2">{sc.setup}</p>
+                      <ol className="mt-5 space-y-2.5 border-l border-red-500/30 pl-4">
+                        {sc.steps.map((st, j) => (
+                          <li key={st} className="relative font-mono text-[0.78rem] leading-relaxed text-text-1">
+                            <span aria-hidden className="absolute top-[0.55rem] -left-[1.34rem] h-2 w-2 rounded-full border border-red-500 bg-bg-1" />
+                            <span className="text-red-400">{j + 1}.</span> {st}
+                          </li>
+                        ))}
+                      </ol>
+                      <p className="mt-auto flex gap-2 border-t border-line pt-4 text-sm text-text-0">
+                        <Icon name="bolt" className="mt-0.5 h-4 w-4 shrink-0 text-red-400" />
+                        <span>
+                          <span className="font-mono text-[0.62rem] tracking-[0.18em] text-red-400 uppercase">Impact · </span>
+                          {sc.impact}
+                        </span>
+                      </p>
+                    </div>
+                  </article>
+                </StaggerItem>
+              ))}
+            </Stagger>
+          </div>
+        </section>
+      )}
+
       {s.extras?.includes('network-compare') && <NetworkCompare />}
       {s.extras?.includes('owasp-grid') && (
         <section aria-labelledby="owasp-title" className="border-t border-line py-20 md:py-24">
@@ -228,9 +307,9 @@ export function ServicePage({ s }: { s: ServiceContent }) {
             <H2
               id="owasp-title"
               eyebrow="OWASP Top 10 for LLM Applications (2025)"
-              description="Every LLM engagement is mapped to the ten OWASP risks. Hover or tap a card to see the attack, the impact and exactly how we test for it."
+              description="Every LLM engagement is mapped to the ten OWASP risks. Hover or tap a card to see the attack, the impact and exactly how I test for it."
             >
-              The ten risks we test, one by one
+              The ten risks I test, one by one
             </H2>
             <div className="mt-12">
               <OwaspLlmGrid />
@@ -247,7 +326,7 @@ export function ServicePage({ s }: { s: ServiceContent }) {
             <H2 id="method" eyebrow="Methodology" description={s.methodology.intro}>
               {s.methodology.title}
             </H2>
-            <p className="mt-10 font-mono text-[0.65rem] tracking-[0.2em] text-text-2 uppercase">Standards we follow</p>
+            <p className="mt-10 font-mono text-[0.65rem] tracking-[0.2em] text-text-2 uppercase">Standards I follow</p>
             <ul className="mt-4 space-y-3">
               {s.methodology.standards.map((st) => (
                 <li key={st.name} className="rounded-xl border border-line bg-bg-1 p-4">
@@ -281,7 +360,7 @@ export function ServicePage({ s }: { s: ServiceContent }) {
       <section aria-labelledby="tools-title" className="border-t border-line bg-bg-1 py-16 md:py-20">
         <div className="container-site">
           <H2 id="tools-title" eyebrow="Tooling" description={s.tools.intro}>
-            Tools are the start. Testers do the finding.
+            Tools are the start. I do the finding.
           </H2>
           <ul className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {s.tools.items.map((t) => (
@@ -368,8 +447,8 @@ export function ServicePage({ s }: { s: ServiceContent }) {
       {/* ───────── Compliance ───────── */}
       <section aria-labelledby="compliance-title" className="border-t border-line bg-bg-1 py-20 md:py-24">
         <div className="container-site">
-          <H2 id="compliance-title" eyebrow="Compliance" description={s.compliance.intro}>
-            Evidence your auditor will accept
+          <H2 id="compliance-title" eyebrow={s.category === 'AI security' ? 'Frameworks' : 'Compliance'} description={s.compliance.intro}>
+            {s.category === 'AI security' ? 'Frameworks this testing supports' : 'Evidence your auditor will accept'}
           </H2>
           <ul className="mt-10 grid gap-3 md:grid-cols-2">
             {s.compliance.items.map((c) => (
@@ -386,7 +465,7 @@ export function ServicePage({ s }: { s: ServiceContent }) {
             ))}
           </ul>
           <p className="mt-6 max-w-3xl text-xs text-text-2">
-            A penetration test supports compliance; it does not make you compliant on its own. Certifications are issued by accredited certification bodies, and SOC 1 / SOC 2 reports by licensed CPA firms. We get you audit-ready and stay with you through the audit.
+            A security test supports compliance; it does not make you compliant on its own. Certifications and attestations are issued by accredited bodies and auditors. I provide the testing evidence and fixes they look for.
           </p>
         </div>
       </section>
@@ -427,14 +506,18 @@ export function ServicePage({ s }: { s: ServiceContent }) {
                     </li>
                   ))}
                 </ul>
-                <p className="mt-6 font-mono text-[0.65rem] tracking-[0.2em] text-text-2 uppercase">Industries</p>
-                <ul className="mt-3 flex flex-wrap gap-2">
-                  {s.related.industries.map((i) => (
-                    <li key={i.href} className="rounded-full border border-line px-3 py-1 text-xs text-text-1">
-                      {i.name}
-                    </li>
-                  ))}
-                </ul>
+                {s.related.industries && s.related.industries.length > 0 && (
+                  <>
+                    <p className="mt-6 font-mono text-[0.65rem] tracking-[0.2em] text-text-2 uppercase">Industries</p>
+                    <ul className="mt-3 flex flex-wrap gap-2">
+                      {s.related.industries.map((i) => (
+                        <li key={i.href} className="rounded-full border border-line px-3 py-1 text-xs text-text-1">
+                          {i.name}
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                )}
               </div>
               <div>
                 <p className="font-mono text-[0.65rem] tracking-[0.2em] text-text-2 uppercase">Guides</p>

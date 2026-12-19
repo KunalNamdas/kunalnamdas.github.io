@@ -55,7 +55,6 @@ export const cybersecurity: ServiceContent = {
     { title: 'Cloud security assessment', href: '/cybersecurity/cloud-security-assessment', body: 'Configuration and posture review of AWS, Azure and GCP against CIS benchmarks.' },
     { title: 'Red teaming', href: '/cybersecurity/red-teaming', body: 'Objective-based adversary simulation that tests detection and response, not just defences.' },
     { title: 'Secure code review', href: '/cybersecurity/secure-code-review', body: 'Manual and tool-assisted source review that finds vulnerabilities at their root.' },
-    { title: 'Virtual CISO', href: '/cybersecurity/virtual-ciso', body: 'Part-time security leadership for strategy, compliance and board reporting.' },
     { title: 'AI & LLM security', href: '/ai-security', body: 'Testing for chatbots, RAG, agents and MCP servers, mapped to OWASP LLM Top 10.' },
   ],
 
@@ -183,7 +182,7 @@ export const cybersecurity: ServiceContent = {
   ],
 
   related: {
-    services: ['/cybersecurity/vapt', '/cybersecurity/penetration-testing', '/cybersecurity/virtual-ciso', '/ai-security'],
+    services: ['/cybersecurity/vapt', '/cybersecurity/penetration-testing', '/cybersecurity/red-teaming', '/ai-security'],
     industries: [industries.fintech, industries.saas, industries.banking, industries.manufacturing],
     posts: [posts.whatIsVapt, posts.owaspLlm, posts.pentestChatbot],
   },

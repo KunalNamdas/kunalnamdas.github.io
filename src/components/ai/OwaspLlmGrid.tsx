@@ -6,7 +6,7 @@ import { cn } from '@/lib/utils'
 
 /**
  * OWASP LLM Top 10 flip grid (spec 7.3). Hover (fine pointer) or tap / Enter
- * flips a card to show attack → impact → how we test. Both faces stay in the
+ * flips a card to show attack → impact → how I test. Both faces stay in the
  * DOM so the content is readable by screen readers and crawlers. Under
  * reduced motion the flip is instant (no rotation animation).
  */
@@ -47,7 +47,7 @@ export function OwaspLlmGrid() {
                     <span className="text-text-0">{r.impact}</span>
                   </p>
                   <p className="text-xs leading-relaxed">
-                    <span className="block font-mono text-[0.62rem] tracking-[0.2em] text-success uppercase">How we test</span>
+                    <span className="block font-mono text-[0.62rem] tracking-[0.2em] text-success uppercase">How I test</span>
                     <span className="text-text-1">{r.test}</span>
                   </p>
                 </div>
@@ -60,7 +60,7 @@ export function OwaspLlmGrid() {
                 className="absolute inset-0 cursor-pointer rounded-2xl"
               >
                 <span className="sr-only">
-                  {r.id} {r.title}: {on ? 'show front of card' : 'show impact and how we test'}
+                  {r.id} {r.title}: {on ? 'show front of card' : 'show impact and how I test'}
                 </span>
               </button>
             </li>

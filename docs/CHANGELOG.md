@@ -2,6 +2,49 @@
 
 Phase plan: [KUNAL-WEB-PLAN.md](KUNAL-WEB-PLAN.md) · Facts to confirm: [FACTS.md](FACTS.md)
 
+## Phase 3: AI & LLM security pages (2026-12-19)
+
+Branch `phase-3/ai-security`. The AI security hub and its four service pages are
+now first person, drop company-only content, and gain an interactive AI
+architecture attack map and real-world attack scenarios. Nothing is deployed.
+
+### Pages
+
+| URL | What changed |
+| --- | --- |
+| `/ai-security` | New attack map, AI expertise grid, 3 attack scenarios; playground and OWASP LLM Top 10 grid kept; broken AI governance card removed |
+| `/ai-security/llm-penetration-testing` | First person, 3 scenarios (prompt to API key, chat output to XSS, denial of wallet) |
+| `/ai-security/ai-red-teaming` | First person, 3 scenarios (slow-burn jailbreak, multilingual bypass, confidently wrong) |
+| `/ai-security/agentic-ai-mcp-security` | First person, 3 scenarios (email agent hijack, over-privileged MCP server, tool shadowing) |
+| `/ai-security/rag-security` | First person, 3 scenarios (late filtering, poisoned wiki, deleted but still answering) |
+
+### New files
+
+| File | What it does |
+| --- | --- |
+| `src/data/ai-architecture.ts` | Four zones, nine components and nine numbered attack points with OWASP LLM IDs, test approach and fix |
+| `src/components/ai/AiArchitectureDiagram.tsx` | Interactive attack map: markers light up their component, a panel shows how I test it and the fix; auto-cycles, reduced-motion safe, vertical on mobile |
+
+### Changed files
+
+| File | Change |
+| --- | --- |
+| `src/components/service/ServicePage.tsx` | Shared template: attack-map and AI-expertise blocks, attack-scenarios section, dynamic "on this page" nav, first-person headings, industries optional, AI pages show "Frameworks" instead of "Compliance" |
+| `src/data/services/types.ts` | `scenarios` field, `ai-architecture` and `ai-expertise` extras, `industries` optional |
+| `src/data/services/ai-security.ts`, `llm-penetration-testing.ts`, `ai-red-teaming.ts`, `agentic-ai-mcp-security.ts`, `rag-security.ts` | First person; scenarios added; SOC 2, DPDP and industry tags removed; frameworks kept (ISO/IEC 42001, NIST AI RMF, EU AI Act, ISO 27001, GDPR) |
+| `src/data/owasp-llm.ts`, `src/components/ai/OwaspLlmGrid.tsx` | "How I test" wording |
+| `src/data/glossary.ts`, 3 blog posts, `cybersecurity.ts`, `cloud-security-assessment.ts`, `red-teaming.ts` | Fixed 8 broken internal links left from Phase 1 (removed compliance, vCISO, cost-estimator and missing-post links) |
+
+### Checks
+
+- `npm run build` passes (73 HTML files), `tsc` clean, lint 0 errors.
+- Link check over `out/`: 0 broken internal links.
+- Desktop (1440) and mobile (375): no horizontal overflow.
+
+### Left for Phase 4
+
+- `/cybersecurity` hub still describes vCISO and "from Pune" company services; it is rewritten with the offensive service pages.
+
 ## Phase 2: Home page redesign, AI-first (2026-12-19)
 
 Branch `phase-2/home-redesign`. The home page now leads with AI and LLM security

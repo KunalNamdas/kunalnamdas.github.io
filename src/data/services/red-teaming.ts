@@ -180,7 +180,7 @@ export const redTeaming: ServiceContent = {
   ],
 
   related: {
-    services: ['/cybersecurity/penetration-testing/network/internal', '/cybersecurity/penetration-testing/network/external', '/ai-security/ai-red-teaming', '/cybersecurity/virtual-ciso'],
+    services: ['/cybersecurity/penetration-testing/network/internal', '/cybersecurity/penetration-testing/network/external', '/ai-security/ai-red-teaming', '/cybersecurity/penetration-testing/web-application'],
     industries: [industries.banking, industries.brokers, industries.insurance, industries.manufacturing],
     posts: [posts.internalVsExternal, posts.whatIsVapt, posts.pentestChatbot],
   },
