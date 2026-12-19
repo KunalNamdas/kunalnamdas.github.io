@@ -1,11 +1,10 @@
 import type { Metadata } from 'next'
 import { has, site } from '@/config/site'
 import { pageMetadata } from '@/lib/seo'
+import { Recognition } from '@/components/sections/Recognition'
 import { Band, H2, LinkCards, PageHero } from '@/components/landing/blocks'
 import { FlowVisual } from '@/components/company/visuals'
 import {
-  AchievementList,
-  CertificationList,
   JourneyTimeline,
   RoleList,
   SkillMatrix,
@@ -196,7 +195,6 @@ const faqs = [
 
 export default function Page() {
   const roles = has(site.experience)
-  const certs = has(site.certifications) || has(site.achievements)
   return (
     <>
       <PageHero
@@ -262,23 +260,11 @@ export default function Page() {
         <JourneyTimeline items={journey} />
       </Band>
 
-      {certs && (
-        <Band id="certifications">
-          <H2
-            id="certifications"
-            eyebrow="Credentials"
-            description="Each credential links to the issuer’s verification page where one exists."
-          >
-            Certifications and recognition
-          </H2>
-          <CertificationList />
-          <AchievementList />
-        </Band>
-      )}
+      <Recognition id="certifications" />
 
       <LinkCards
         id="next"
-        alt={certs}
+        alt={false}
         eyebrow="Keep exploring"
         title="See the work behind the skills"
         items={[

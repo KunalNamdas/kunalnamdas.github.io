@@ -7,6 +7,8 @@ import { Band, CardGrid, H2, LinkCards, PageHero, ProseSection } from '@/compone
 import { FactsVisual } from '@/components/company/visuals'
 import { FaqSection } from '@/components/sections/FaqSection'
 import { FinalCta } from '@/components/sections/FinalCta'
+import { ClientReviews } from '@/components/sections/ClientReviews'
+import { Recognition } from '@/components/sections/Recognition'
 import { Icon } from '@/components/ui/Icon'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { profilePageSchema } from '@/lib/schema'
@@ -163,6 +165,9 @@ export default function Page() {
           </Button>
         </div>
       </Band>
+
+      <Recognition />
+      <ClientReviews title="What clients say about working with me" />
 
       <LinkCards
         id="what-i-do"

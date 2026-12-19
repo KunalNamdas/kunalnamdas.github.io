@@ -37,9 +37,20 @@ Exact roles + dates chahiye (company, title, month/year se month/year tak).
 ## Certifications ⚠️ (exact naam + issuer + year + verify link)
 Source: Drive folder "TOP CERTIFICATE'S" (shared 2026-12-19), each file read.
 - ✅ CRTOM: Certified Red Team Operations Management, Red Team Leaders, 25 Dec 2025. Verify page checked: https://courses.redteamleaders.com/exam-completion/60bd777531e99c2b (on site)
-- ✅ NASA VDP letter of appreciation (undated letter, signed for NASA OCIO). On site as recognition, without the letter image and without a date.
+- ✅ NASA VDP letter of appreciation, January 27, 2025 (date read from the framed-letter photo). On site as recognition with the date, without the letter image.
 - ⚠️ CAPIE: "Certificate of Completion" for the online course "CAPIE - Certified API Hacking Expert", 22 May 2025, id aWBU1Ypp. Issuer name not printed on the PDF; need issuer + verify link. Not on site yet.
 - ⚠️ CEH and CEH Master (EC-Council), images dated 18 Oct 2025. Not on site until verified via EC-Council (Aspen verification or Credly badge): the CEH image's number format (EC + 11 digits) does not match the CEH Master one (ECC + 10 digits) and the layout differs from EC-Council's usual certificate.
+
+## Reviews, press and stats ✅ (2026-12-19, from D:\Client Review Images + LinkedIn post)
+- ✅ 7 client reviews in `src/data/reviews.ts`, quoted word for word, clients anonymous. 5 platform reviews are 5.0 (4 shown with stars + the AWS one from LinkedIn). Platform name not shown (not confirmed).
+- ✅ 2 thank-you emails (hospital API/web audit, company website pentest): quoted, anonymised. Screenshots and email addresses never published.
+- ✅ "350+ penetration tests and security assessments": Kunal's own claim on LinkedIn. Shown as a stat.
+- ✅ MCCIA Sampada, June 2026, pp. 36–38: "GCCs are India's Crown Jewels—and Attackers Know it". Linked to the public Drive PDF.
+- ✅ Police cybersecurity awareness sessions with NuageCX (incl. dark web session). Text only, no photos (Kunal's face is in them), no date.
+- ⚠️ Video testimonial (Alasdair Harris, LingoTeach.ai, NuageSEC-branded, 63 MB): NOT on site. Needs permission from Alasdair and NuageSEC, then a YouTube upload to embed.
+- ⚠️ NuageCX Consulting role ("Lead Penetration Tester & Offensive Security Specialist"): dates unknown, not in the experience list yet.
+- ⚠️ Red team toolkit (`src/data/red-team-tools.ts`): open-source tools listed as used; Cobalt Strike, Brute Ratel, AttackIQ, Cymulate, SCYTHE, PlexTrac listed only as "when the client provides the licence". Confirm.
+- 🚫 Never publish: photos with Kunal's face (Sampada promo, police workshop photos, Gmail avatar), client names/domains/emails, earnings.
 
 ## Education ✅ (purani site se)
 - B.E. Computer Engineering, Mauli Group of Institutions' College of Engineering & Technology, Shegaon (2020–2023)

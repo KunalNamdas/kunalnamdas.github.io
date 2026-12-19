@@ -275,6 +275,7 @@ export const redTeaming: ServiceContent = {
     ],
   },
 
+  extras: ['red-team-toolkit'],
   tools: {
     intro:
       'Red teaming relies on tradecraft more than tools. I use established frameworks and custom tooling, always within the agreed rules.',
@@ -417,6 +418,11 @@ export const redTeaming: ServiceContent = {
   caseStudy: cases.manufacturingAd,
 
   faqs: [
+    {
+      question: 'Which red team tools do you use?',
+      answer:
+        'BloodHound CE with SharpHound and AzureHound to map Active Directory and Entra ID attack paths; NetExec, Impacket, Certipy, Rubeus and Responder inside the domain; Sliver, Mythic or Havoc for command and control; Ligolo-ng for pivoting; GoPhish for phishing; and MITRE Caldera and Atomic Red Team for purple-team replays. Commercial platforms such as Cobalt Strike are used when the client provides the licence. The full list, by attack phase, is on this page.',
+    },
     {
       question: 'What is the difference between a red team and a penetration test?',
       answer:

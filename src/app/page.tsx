@@ -13,7 +13,8 @@ import { FindingSection } from '@/components/sections/FindingSection'
 import { AttackPath } from '@/components/sections/AttackPath'
 import { CaseStudyCarousel } from '@/components/sections/CaseStudyCarousel'
 import { WhyMe } from '@/components/sections/WhyMe'
-import { TrustProof } from '@/components/sections/TrustProof'
+import { ClientReviews } from '@/components/sections/ClientReviews'
+import { Recognition } from '@/components/sections/Recognition'
 import { ResourcesPreview } from '@/components/sections/ResourcesPreview'
 import { FaqSection } from '@/components/sections/FaqSection'
 import { FinalCta } from '@/components/sections/FinalCta'
@@ -48,8 +49,11 @@ export default function HomePage() {
         <CaseStudyCarousel />
       </div>
       <div className="cv-auto">
+        <ClientReviews />
+      </div>
+      <div className="cv-auto">
         <WhyMe />
-        <TrustProof />
+        <Recognition />
         <ResourcesPreview />
       </div>
       <div className="cv-auto">

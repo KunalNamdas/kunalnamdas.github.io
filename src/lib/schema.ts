@@ -42,7 +42,9 @@ export function personSchema() {
         ...(c.verifyUrl && { url: c.verifyUrl }),
       })),
     }),
-    ...(has(site.achievements) && { award: site.achievements.map((a) => `${a.title} (${a.issuer})`) }),
+    ...(site.achievements.some((a) => a.kind === 'recognition') && {
+      award: site.achievements.filter((a) => a.kind === 'recognition').map((a) => `${a.title} (${a.issuer}, ${a.date ?? ''})`.replace(', )', ')')),
+    }),
     ...(sameAs.length && { sameAs }),
   }
 }

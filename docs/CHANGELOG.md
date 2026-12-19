@@ -2,6 +2,22 @@
 
 Phase plan: [KUNAL-WEB-PLAN.md](KUNAL-WEB-PLAN.md) · Facts to confirm: [FACTS.md](FACTS.md)
 
+## Reviews, recognition and red team toolkit (2026-12-19)
+
+What changed and where:
+
+| What | Where (URL) | Files |
+| --- | --- | --- |
+| Client reviews: 7 quotes, 5.0 badge, featured review | `/`, `/about` | `src/data/reviews.ts`, `src/components/sections/ClientReviews.tsx` |
+| 3 matching reviews per service page (AI, API, cloud, web, network) | every service page | `src/components/service/ServicePage.tsx` |
+| Recognition: Sampada article, NASA letter (Jan 2025), CRTOM, police training, YouTube channel | `/`, `/about`, `/experience#certifications` | `src/config/site.ts`, `src/components/sections/Recognition.tsx` |
+| Real stats: 350+ tests, 5.0 rating, 14 open-source projects, 100% manually verified | `/` (strip under the hero) | `src/config/site.ts`, `src/components/sections/ProofStrip.tsx` |
+| Red team toolkit: 57 tools in 10 attack phases, tabbed; new FAQ "Which red team tools do you use?" | `/cybersecurity/red-teaming` | `src/data/red-team-tools.ts`, `src/components/service/RedTeamToolkit.tsx`, `src/data/services/red-teaming.ts` |
+
+SEO: no Review/AggregateRating schema (Google treats self-published reviews as self-serving). Person `award` now lists only recognition items, with dates. All toolkit tools are in the static HTML (inactive tabs are `hidden`, not removed).
+
+Privacy: no client names, no screenshots, no photos of Kunal. The video testimonial waits for permission.
+
 ## Phase 8: Launch (2026-12-19)
 
 The site is live at **https://kunalnamdas.github.io**.

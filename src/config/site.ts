@@ -26,12 +26,16 @@ export type Certification = {
 }
 
 export type Achievement = {
+  kind: 'press' | 'recognition' | 'training'
   title: string
   /** Who gave it, e.g. "NASA Vulnerability Disclosure Program" */
   issuer: string
   detail: string
+  /** e.g. "Jan 2025" */
+  date?: string
   /** Public proof, if any */
   url?: string
+  urlLabel?: string
 }
 
 export type Testimonial = {
@@ -46,6 +50,7 @@ export type Testimonial = {
 export type Stat = {
   value: number
   suffix?: string
+  decimals?: number
   label: string
   /** Where the number comes from, kept for audits */
   source: string
@@ -157,14 +162,58 @@ export const site = {
   ] as Certification[],
   achievements: [
     {
+      kind: 'press',
+      title: 'Featured article in MCCIA Sampada magazine',
+      issuer: 'MCCIA Sampada, June 2026 (pages 36–38)',
+      detail:
+        '“GCCs are India’s Crown Jewels, and Attackers Know it”: my article on why Global Capability Centres are prime targets, what penetration tests keep finding there (broken access control, legacy authentication, cloud misconfiguration) and why AI security has to become its own discipline.',
+      date: 'Jun 2026',
+      url: 'https://drive.google.com/file/d/1G_x0BeqG4FX1L_fygAmXy6LiP5I4K-0v/view',
+      urlLabel: 'Read the article (PDF)',
+    },
+    {
+      kind: 'recognition',
       title: 'Letter of appreciation from NASA',
       issuer: 'NASA Vulnerability Disclosure Program',
       detail:
         'Recognised by NASA’s Office of the Chief Information Officer for finding a vulnerability and reporting it responsibly through NASA’s Vulnerability Disclosure Policy, as an independent security researcher.',
+      date: 'Jan 2025',
+    },
+    {
+      kind: 'training',
+      title: 'Cybersecurity awareness training for police officers',
+      issuer: 'Police cybersecurity and awareness training sessions',
+      detail:
+        'Delivered interactive cybersecurity awareness sessions for police officers with NuageCX, including a session on the dark web.',
     },
   ] as Achievement[],
   testimonials: [] as Testimonial[],
-  stats: [] as Stat[],
+  stats: [
+    {
+      value: 350,
+      suffix: '+',
+      label: 'Penetration tests and security assessments',
+      source: 'Kunal’s own count, stated on LinkedIn (2026)',
+    },
+    {
+      value: 5,
+      decimals: 1,
+      suffix: '★',
+      label: 'Rating on every rated client review',
+      source: 'src/data/reviews.ts (platform reviews)',
+    },
+    {
+      value: 14,
+      label: 'Open-source security projects',
+      source: 'src/data/projects.ts (public GitHub repos)',
+    },
+    {
+      value: 100,
+      suffix: '%',
+      label: 'Findings manually verified',
+      source: 'Working practice (service promise)',
+    },
+  ] as Stat[],
   experience: [] as ExperienceItem[],
   education: [
     {
