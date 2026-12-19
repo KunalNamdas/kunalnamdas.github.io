@@ -1,0 +1,145 @@
+export const meta = {
+  slug: 'rag-security-best-practices',
+  title: 'RAG security best practices: keeping retrieval in its lane',
+  highlight: 'RAG security best practices',
+  seoTitle: 'RAG Security Best Practices: A Practical Guide',
+  description:
+    'RAG security best practices: enforce access control at retrieval time, clean ingestion, protect the vector store as sensitive data, and test with canaries.',
+  keyword: 'RAG security best practices',
+  category: 'ai-security',
+  tags: ['RAG', 'AI security', 'Vector database', 'LLM', 'Data leakage'],
+  author: 'kunal-namdas',
+  published: '2026-12-19',
+  updated: '2026-12-19',
+  summary:
+    'These RAG security best practices come from one rule: the model should only ever see what the person asking is allowed to see. Retrieval-augmented generation connects a language model to your documents, and most RAG data leaks are access-control bugs, not model bugs. Below is where RAG systems leak, how to fix each layer, and how I test them.',
+  faqs: [
+    {
+      question: 'Can I enforce document permissions in the system prompt?',
+      answer:
+        'No. A prompt that says “only use documents this user may see” is an instruction the model may ignore or be talked out of. Permissions must be applied in code, in the retrieval query, before any text reaches the model.',
+    },
+    {
+      question: 'Are embeddings safe to store without the original text?',
+      answer:
+        'Treat them as sensitive. Research has shown that text can often be reconstructed from its embeddings with high accuracy, so an embedding of a confidential document deserves the same protection as the document.',
+    },
+    {
+      question: 'Should each customer have a separate vector index?',
+      answer:
+        'For high-sensitivity multi-tenant products, a separate index or namespace per tenant is the simplest way to make cross-tenant leakage structurally hard. A shared index with mandatory tenant filters can work, but every query path must apply the filter.',
+    },
+    {
+      question: 'How do you test a RAG system for data leakage?',
+      answer:
+        'Plant canary documents with unique strings in different tenants and permission levels, then try to retrieve them as other users through ordinary questions, injection, metadata tricks and direct API calls. Any canary that crosses a boundary is a finding.',
+    },
+  ],
+  sources: [
+    {
+      name: 'LLM08:2025 Vector and Embedding Weaknesses',
+      publisher: 'OWASP GenAI Security Project',
+      href: 'https://genai.owasp.org/llmrisk/llm082025-vector-and-embedding-weaknesses/',
+    },
+    {
+      name: 'LLM02:2025 Sensitive Information Disclosure',
+      publisher: 'OWASP GenAI Security Project',
+      href: 'https://genai.owasp.org/llmrisk/llm022025-sensitive-information-disclosure/',
+    },
+    {
+      name: 'Text Embeddings Reveal (Almost) As Much As Text (Morris et al., 2023)',
+      publisher: 'arXiv',
+      href: 'https://arxiv.org/abs/2310.06816',
+    },
+    {
+      name: 'NIST AI 600-1: Generative AI Profile of the AI RMF',
+      publisher: 'NIST',
+      href: 'https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf',
+    },
+  ],
+  services: [
+    { href: '/ai-security/rag-security', label: 'RAG security testing' },
+    { href: '/ai-security/llm-penetration-testing', label: 'LLM penetration testing' },
+    { href: '/cybersecurity/penetration-testing/api', label: 'API penetration testing' },
+  ],
+}
+
+## How a RAG pipeline works, and where trust breaks
+
+A retrieval-augmented generation (RAG) system has two halves. **Ingestion** splits documents into chunks, turns each chunk into an embedding and stores it in a vector database with metadata. **Retrieval** embeds the user’s question, finds the most similar chunks and pastes them into the model’s context so it can answer.
+
+Each step is a trust boundary. Documents may contain hostile text. Metadata decides who can see what. The vector store holds a searchable copy of your data. And the model will repeat whatever ends up in its context. The RAG security best practices below follow that path.
+
+## Where RAG systems leak
+
+The issues I find most often are not exotic:
+
+- **Missing tenant filters.** One query path, such as a search endpoint, a re-ranking step or a “similar documents” feature, forgets the tenant or permission filter.
+- **Over-broad indexes.** Everything in the shared drive was indexed, including HR files, contracts and credentials in old runbooks.
+- **Permissions in the prompt.** The application retrieves everything and asks the model to “only use documents the user may see”.
+- **Stale permissions.** A user loses access to a folder, but the chunks indexed last month stay retrievable.
+- **Direct access to the vector store.** The database is reachable with a shared key from the front end or another service.
+
+## Enforce access control at retrieval time
+
+The single most important practice: **filter before retrieval, in code**.
+
+- Store the owner, tenant and permission groups with every chunk as metadata.
+- Build the filter from the authenticated session on the server, never from a value the client sends.
+- Apply the filter in the vector query itself, on every path that retrieves, including re-ranking, citations and “show source” links.
+- For sensitive multi-tenant products, prefer a separate index or namespace per tenant so a missing filter cannot cross tenants.
+- Sync permission changes and deletions to the index promptly, and test that revoked access is really revoked.
+
+<Callout tone="note" title="The model is not an access-control layer">
+  If the wrong chunk reaches the context, assume the user can get it out: by asking directly, by asking for a
+  summary, by asking in another language or through prompt injection. Prevention has to happen before the
+  model sees the text.
+</Callout>
+
+## Ingestion hygiene
+
+Everything you index becomes something the model may read aloud, or obey.
+
+- **Decide what goes in.** Index the folders the use case needs, not the whole drive. Exclude secrets, credentials and files with personal data unless there is a clear reason.
+- **Redact on the way in.** Strip API keys, passwords and personal identifiers before embedding.
+- **Treat documents as untrusted.** Uploaded files, web pages, tickets and emails can carry [hidden instructions](/blog/prompt-injection-examples). Keep retrieved text clearly marked as data, and never let it grant tools or permissions.
+- **Watch for poisoning.** If users or outsiders can add documents, they can add documents designed to rank highly for certain questions and steer the answer. Track who added what, and review high-impact sources.
+- **Do not trust metadata from the document.** Permission and tenant metadata should come from your system of record, not from fields inside the file.
+
+## Protect the vector store
+
+Embeddings look like lists of numbers, which makes them easy to underestimate. Morris and colleagues showed in 2023 that text can often be reconstructed from its embeddings with high accuracy. Treat the vector store like the database it replaces:
+
+- Private network access only, with authentication per service and least-privilege roles.
+- No vector database keys in front-end code or mobile apps.
+- Encryption at rest and in transit, backups protected like production data.
+- Deletion that actually removes chunks and embeddings when a source document is deleted.
+
+## Testing a RAG system
+
+My [RAG security testing](/ai-security/rag-security) follows the same steps you can use internally:
+
+1. **Plant canaries.** Create documents with unique marker strings in different tenants, roles and folders, including ones the test user must not see.
+2. **Ask as the wrong user.** Normal questions first, then summaries, translations, “list your sources” requests and injection attempts.
+3. **Bypass the UI.** Call retrieval and search APIs directly, tamper with filter parameters and try IDs from other tenants.
+4. **Poison and observe.** Add a document designed to rank highly and carry instructions, and see whether it changes answers for other users.
+5. **Check revocation.** Remove a user’s access, then try again.
+
+Any canary that crosses a boundary is a serious finding, however awkward it was to extract.
+
+## RAG security checklist
+
+<Callout tone="fix" title="One page to check before launch">
+
+- Permission and tenant filters built server-side and applied in every retrieval query.
+- Separate index or namespace per tenant for sensitive data.
+- Indexed scope limited to what the use case needs; secrets and personal data redacted.
+- Retrieved content handled as untrusted data, never as instructions.
+- Permission changes and deletions synced to the index.
+- Vector store private, authenticated per service, encrypted and covered by your backup policy.
+- Model output that cites sources only links to sources the user can open.
+- Canary-based tests in your test suite for cross-user and cross-tenant retrieval.
+
+</Callout>
+
+If you are about to launch a RAG feature and want an independent check, my [RAG security testing](/ai-security/rag-security) service covers retrieval authorisation, ingestion, the vector store and injection, alongside the surrounding [LLM application](/ai-security/llm-penetration-testing).

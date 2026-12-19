@@ -9,12 +9,12 @@ export const meta = {
   tags: ['VAPT', 'Penetration testing', 'Vulnerability assessment', 'CERT-In'],
   author: 'kunal-namdas',
   published: '2026-12-10',
-  updated: '2026-12-10',
+  updated: '2026-12-19',
   summary: 'What is VAPT, and why does every customer questionnaire, auditor and regulator in India seem to ask for it? This guide explains vulnerability assessment and penetration testing in plain English: what each half does, the main types, how an engagement runs, what a good report contains and how often you should test.',
   faqs: [
     { question: 'What is VAPT in simple words?', answer: 'VAPT is a security check with two parts. A vulnerability assessment finds known weaknesses across your systems, mostly with tools. A penetration test then has a skilled tester try to exploit weaknesses, including logic flaws tools cannot see, to show what an attacker could really do.' },
     { question: 'Is VAPT mandatory in India?', answer: 'There is no single law that requires VAPT for every company. It is required or expected by many frameworks that apply to Indian businesses, including SEBI CSCRF, RBI directions for regulated entities, PCI DSS, CERT-In audit guidelines for the entities they cover, and customer contracts. ISO 27001 and SOC 2 auditors also expect testing evidence.' },
-    { question: 'How long does a VAPT take?', answer: 'For a single web application or API, testing usually takes one to two weeks, followed by reporting and a retest after fixes. Larger scopes run in parallel. Our VAPT cost estimator shows typical testing days for your scope.' },
+    { question: 'How long does a VAPT take?', answer: 'For a single web application or API, testing usually takes one to two weeks, followed by reporting and a retest after fixes. Larger scopes run in parallel.' },
     { question: 'What is the difference between VAPT and a penetration test?', answer: 'A penetration test is the manual, exploit-driven half. VAPT combines it with a broader vulnerability assessment. In practice, most Indian buyers asking for VAPT expect both: breadth from scanning and depth from manual testing.' },
     { question: 'Do we get a VAPT certificate?', answer: 'You get a report and, after fixes are verified, a retest letter. Some government websites need a security audit clearance from a CERT-In empanelled auditor, sometimes called a safe-to-host certificate. Be wary of anyone selling a certificate without a real test.' },
   ],
@@ -53,7 +53,7 @@ The two halves answer different questions, and confusing them is the most common
 | Misses | Business logic and authorisation flaws | Breadth, if used alone on a large estate |
 | Typical cadence | Monthly or quarterly | Annually and after major changes |
 
-A vulnerability assessment on its own is useful hygiene. It is not enough to tell you whether your application is secure, because the most damaging flaws in modern products are logic problems. A scanner cannot know that user 1042 should not be able to download user 1043’s bank statement. A person testing with two accounts finds that in minutes. Our [BOLA case study](/case-studies/fintech-lending-api-bola) shows exactly that pattern.
+A vulnerability assessment on its own is useful hygiene. It is not enough to tell you whether your application is secure, because the most damaging flaws in modern products are logic problems. A scanner cannot know that user 1042 should not be able to download user 1043’s bank statement. A person testing with two accounts finds that in minutes. The illustrative [BOLA case study](/case-studies/fintech-lending-api-bola) shows exactly that pattern.
 
 A penetration test on its own can miss breadth on a large network. That is why the combination works: the assessment ensures nothing obvious is missed, and the penetration test proves which weaknesses matter.
 
@@ -61,8 +61,8 @@ A penetration test on its own can miss breadth on a large network. That is why t
 
 VAPT is always scoped to specific targets. The common types are:
 
-- **Web application VAPT.** Login and session handling, access control between users and roles, business logic, injection, file uploads and the admin panel. See our [web application penetration testing](/cybersecurity/penetration-testing/web-application) page for the full scope.
-- **API VAPT.** The endpoints behind your web and mobile apps, tested directly against the OWASP API Security Top 10. APIs are where most data leaks in modern products start. Our [API penetration testing checklist](/blog/api-penetration-testing-checklist) walks through it.
+- **Web application VAPT.** Login and session handling, access control between users and roles, business logic, injection, file uploads and the admin panel. See my [web application penetration testing](/cybersecurity/penetration-testing/web-application) page for the full scope.
+- **API VAPT.** The endpoints behind your web and mobile apps, tested directly against the OWASP API Security Top 10. APIs are where most data leaks in modern products start. My [API penetration testing checklist](/blog/api-penetration-testing-checklist) walks through it.
 - **Mobile application VAPT.** Android and iOS builds, local storage of tokens and personal data, certificate pinning and the traffic between app and server.
 - **Network VAPT.** External testing of everything you expose to the internet, and internal testing of what an attacker could reach from inside, such as a compromised laptop. The difference is covered in [internal vs external network penetration testing](/blog/internal-vs-external-network-penetration-testing).
 - **Cloud VAPT.** Configuration and identity in AWS, Azure or Google Cloud, and the escalation paths from a leaked key to administrator. See [cloud penetration testing on AWS](/blog/cloud-penetration-testing-aws).
@@ -105,7 +105,7 @@ The report is what you are really buying, because it is what your engineers, you
 - **A remediation roadmap** that groups fixes by priority and effort.
 - **A retest section or letter** confirming which findings were fixed and verified.
 
-Our [sample VAPT report](/resources/sample-security-report) shows every one of these sections for a fictional fintech company, including redacted proof-of-concept screenshots.
+My [sample VAPT report](/resources/sample-security-report) shows every one of these sections for a fictional fintech company, including redacted proof-of-concept screenshots.
 
 ## Why Indian businesses need VAPT
 
@@ -142,4 +142,4 @@ A few habits make the difference between a report that sits in a folder and one 
 5. **Book the retest at the start,** so fixes are verified while the context is fresh.
 6. **Track the trend.** The second and third tests should find fewer and less serious issues. If they do not, the problem is in how software is built, and the answer may be secure development training or code review, not more testing.
 
-VAPT is not a certificate or a one-off box to tick. Done well, it is the most direct way to find out how an attacker would get in, and to fix it before they try. If you would like to see what that looks like for your systems, start with our [VAPT services](/cybersecurity/vapt) page.
+VAPT is not a certificate or a one-off box to tick. Done well, it is the most direct way to find out how an attacker would get in, and to fix it before they try. If you would like to see what that looks like for your systems, start with my [VAPT services](/cybersecurity/vapt) page.

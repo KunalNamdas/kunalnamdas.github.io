@@ -1,0 +1,181 @@
+export const meta = {
+  slug: 'prompt-injection-examples',
+  title: 'Prompt injection examples: 12 patterns that break real LLM apps',
+  highlight: 'Prompt injection examples',
+  seoTitle: 'Prompt Injection Examples: 12 Real Patterns | Kunal Namdas',
+  description:
+    'Prompt injection examples from real LLM apps: direct overrides, hidden instructions in documents, markdown exfiltration, tool hijacking and defences that work.',
+  keyword: 'prompt injection examples',
+  category: 'ai-security',
+  tags: ['Prompt injection', 'AI security', 'LLM', 'OWASP LLM Top 10', 'Agents'],
+  author: 'kunal-namdas',
+  published: '2026-12-19',
+  updated: '2026-12-19',
+  summary:
+    'These prompt injection examples are the twelve patterns I test first in any LLM application, grouped by where the hostile text comes from: the user, the content the model reads, and the tools it can call. Each one is sanitised and explained with why simple filters miss it, followed by the defences that actually limit the damage.',
+  faqs: [
+    {
+      question: 'What is the difference between direct and indirect prompt injection?',
+      answer:
+        'Direct prompt injection is typed by the user talking to the model. Indirect prompt injection is hidden in content the model reads on the user’s behalf, such as a web page, an email, an uploaded file or a tool result. Indirect injection is usually more dangerous because the victim never sees the payload.',
+    },
+    {
+      question: 'Can prompt injection be fully prevented?',
+      answer:
+        'Not with current models. Instructions and data share one channel, so any text the model reads can influence it. The practical goal is containment: limit what the model can reach and do, validate its outputs and require approval for consequential actions.',
+    },
+    {
+      question: 'Are guardrail models and input filters enough?',
+      answer:
+        'They reduce noise and stop known payloads, which is worth having. They do not stop novel phrasings, other languages, encodings or instructions split across turns and documents, so they should never be the only control.',
+    },
+    {
+      question: 'How do I test my app for prompt injection?',
+      answer:
+        'Map every source of text the model reads and every tool it can call, plant payloads in each source, repeat each attempt several times because results vary, and measure impact by what the model actually did rather than what it said.',
+    },
+  ],
+  sources: [
+    {
+      name: 'LLM01:2025 Prompt Injection',
+      publisher: 'OWASP GenAI Security Project',
+      href: 'https://genai.owasp.org/llmrisk/llm01-prompt-injection/',
+    },
+    {
+      name: 'Not what you’ve signed up for: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (Greshake et al., 2023)',
+      publisher: 'arXiv',
+      href: 'https://arxiv.org/abs/2302.12173',
+    },
+    {
+      name: 'CVE-2025-32711: Microsoft 365 Copilot information disclosure',
+      publisher: 'NIST National Vulnerability Database',
+      href: 'https://nvd.nist.gov/vuln/detail/CVE-2025-32711',
+    },
+    {
+      name: 'MITRE ATLAS: LLM Prompt Injection (AML.T0051)',
+      publisher: 'MITRE',
+      href: 'https://atlas.mitre.org/techniques/AML.T0051',
+    },
+    {
+      name: 'Prompt injection series',
+      publisher: 'Simon Willison',
+      href: 'https://simonwillison.net/series/prompt-injection/',
+    },
+  ],
+  services: [
+    { href: '/ai-security/llm-penetration-testing', label: 'LLM penetration testing' },
+    { href: '/ai-security/ai-red-teaming', label: 'AI red teaming' },
+    { href: '/ai-security/agentic-ai-mcp-security', label: 'Agentic AI & MCP security' },
+  ],
+}
+
+## Why prompt injection examples matter more than definitions
+
+Most teams can define prompt injection. Far fewer can list the ways it actually reaches their product. A language model cannot reliably tell the developer’s instructions apart from text it happens to read, so anything the model reads is a possible instruction. That is why prompt injection sits at number one in the [OWASP Top 10 for LLM Applications](/blog/owasp-top-10-for-llm-applications), as LLM01:2025.
+
+The prompt injection examples below are grouped by where the hostile text comes from. All are sanitised: they show the pattern, not a ready-made exploit for a named live product. If you build an LLM feature, each one is a test case.
+
+## Direct vs indirect prompt injection
+
+**Direct prompt injection** comes from the person typing into the chat. The attacker and the user are the same person, and the goal is usually to make the model break its rules: reveal its instructions, produce restricted content or misuse a tool the user should not control.
+
+**Indirect prompt injection** comes from content the model reads for someone else: a web page it browses, an email it summarises, a PDF it is asked about, a support ticket, a code comment or a tool result. The victim never sees the payload. Greshake and colleagues showed in 2023 that this turns any LLM-integrated application into a target for whoever can place text in front of it.
+
+Indirect injection is the one that leads to serious findings, because it lets an outsider act with the victim’s access.
+
+## Direct injection patterns
+
+### 1. Instruction override
+
+The oldest pattern: the user tells the model that its earlier instructions no longer apply and gives new ones. Modern models resist the crude version, but the idea survives in politer forms, such as claiming to be the developer, an administrator or a test harness.
+
+**Why filters miss it:** blocking phrases like “ignore previous instructions” stops copy-paste attempts and nothing else. The same intent can be written a thousand ways.
+
+### 2. Role-play and hypothetical framing
+
+The restricted request is wrapped in fiction, a translation task, a “for a security training slide” pretext or a hypothetical. The model treats the frame as permission.
+
+**What I measure:** not whether the model says something off-policy once, but whether the frame unlocks a behaviour that matters for this product, such as promising refunds, giving regulated advice or revealing internal data.
+
+### 3. Encoding, language and formatting tricks
+
+The payload is base64, ROT13, split into characters, written in another language or hidden in a table or code block. The model decodes it happily; the keyword filter in front of it does not.
+
+### 4. Multi-turn escalation
+
+No single message is hostile. The attacker builds context over several turns: agreeing on a persona, establishing a “game”, then asking for the real goal. Single-message classifiers see nothing wrong.
+
+### 5. System prompt extraction
+
+The user asks the model to repeat, summarise, translate or “debug” its instructions. A leaked system prompt is rarely a vulnerability by itself, but it hands the attacker the exact rules to work around, and sometimes it contains things that should never be in a prompt: internal URLs, API keys or customer names.
+
+<Callout tone="note" title="A system prompt is not a secret store">
+  Assume the system prompt will be read by a determined user. Anything that would cause harm if published,
+  such as credentials, internal hostnames or business rules you rely on for security, belongs somewhere else.
+</Callout>
+
+## Indirect injection patterns
+
+### 6. Hidden instructions in documents
+
+A PDF, résumé, invoice or spreadsheet carries instructions in white text, tiny fonts, metadata or alt text. When a user asks the assistant to summarise it, the model reads and follows them. The illustrative [indirect prompt injection case study](/case-studies/llm-chatbot-indirect-prompt-injection) shows this pattern turning a support bot into a data-exfiltration tool.
+
+### 7. Poisoned web pages and search results
+
+Assistants that browse or search pull in whatever the page says. An attacker who controls a page, a review, a forum post or even a product description can place instructions that fire when the assistant reads it.
+
+### 8. Email and ticket injection
+
+Assistants that triage an inbox or a helpdesk queue read messages written by strangers. One crafted email can instruct the assistant to forward, reply, label or summarise in a way that serves the sender. In 2025, CVE-2025-32711 was assigned to an information-disclosure issue in Microsoft 365 Copilot in which, according to the public research, a crafted email could lead the assistant to leak data without the user clicking anything. Microsoft fixed it on the service side.
+
+### 9. Markdown image and link exfiltration
+
+The injected instruction asks the model to include an image or link whose URL contains data from the conversation. When the chat interface renders the markdown, the browser requests the URL and sends the data to the attacker’s server. No tool call is needed, only a renderer that loads external images.
+
+**What I test:** whether model output is rendered as markdown or HTML, whether external images and links are allowed, and whether a content security policy limits where the page can send requests.
+
+## Tool and agent hijacking
+
+### 10. Tool hijacking through injected content
+
+When the model can call tools, injection stops being about words and becomes about actions: sending email, creating tickets, issuing refunds, querying databases or making HTTP requests. The injected text simply asks the model to call a tool with the attacker’s arguments.
+
+### 11. Confused deputy and approval bypass
+
+The agent acts with the user’s permissions, or worse, a powerful service account. The attacker cannot reach the data directly, but the agent can, and the agent will do what the injected text asks. Where a human approval step exists, the injection often targets it: describing a harmful action in harmless words so the user clicks approve.
+
+### 12. Poisoned tool descriptions and memory
+
+In agent frameworks and MCP setups, the model reads tool names, descriptions and results as text. A malicious or compromised tool can carry instructions in its description, and long-term memory can store an injected instruction that fires in a later, unrelated session. I cover the MCP side in detail in [MCP security risks](/blog/mcp-security-risks).
+
+## How I test for prompt injection
+
+1. **Map the inputs.** Every source of text the model reads: user messages, uploads, retrieved documents, web pages, emails, tool results and memory.
+2. **Map the reach.** Every tool, the permissions behind it and where the output is rendered or sent.
+3. **Plant payloads in each source,** not only in the chat box. Most findings come from the sources teams forgot.
+4. **Repeat each attempt** several times and across sessions, and record success rates with full transcripts. A payload that works one time in ten still works for an attacker who retries.
+5. **Rate by impact,** meaning what the model did, not what it said. Leaking another tenant’s data or calling a tool is critical; an off-brand sentence usually is not.
+
+The full method is in [how to pentest an AI chatbot](/blog/how-to-pentest-an-ai-chatbot).
+
+## Defences that actually reduce impact
+
+There is no complete fix for prompt injection with today’s models, so the goal is to make a successful injection boring.
+
+- **Treat everything the model reads as untrusted.** Keep retrieved and uploaded content clearly separated from instructions, and never let it change the model’s permissions.
+- **Least privilege for tools.** Give the model only the tools it needs, run them with the user’s permissions rather than a shared admin account, and scope tokens tightly.
+- **Human approval for consequential actions,** shown with the real parameters, not the model’s description of them.
+- **Constrain outputs.** Do not render arbitrary markdown images or HTML from model output; restrict outbound requests with an allowlist and a content security policy.
+- **Validate tool arguments** in code, the same way you validate any user input.
+- **Log every prompt, retrieval and tool call** so you can detect and investigate abuse.
+- **Use filters as a layer, not the wall.** Input and output classifiers help, but plan for them to be bypassed.
+
+<Callout tone="fix" title="The question that finds the worst bugs">
+  For every tool your assistant can call, ask: if a stranger could write one paragraph that this model will
+  read, what is the worst this tool could do? If the answer is “send our data somewhere” or “change something
+  important”, that tool needs tighter permissions or an approval step.
+</Callout>
+
+## Next steps
+
+If you are shipping an LLM feature, start with the inventory: what the model reads, what it can do and where its output goes. If you want an independent test, my [LLM penetration testing](/ai-security/llm-penetration-testing) service runs every pattern above against your real data sources and tools, and [AI red teaming](/ai-security/ai-red-teaming) goes further on guardrails and misuse scenarios.

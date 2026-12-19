@@ -4,7 +4,8 @@ import { absoluteUrl } from '@/lib/utils'
 
 export const dynamic = 'force-static'
 
-const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+const esc = (s: string) =>
+  s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 
 /** RSS 2.0 feed of published posts. */
 export async function GET() {

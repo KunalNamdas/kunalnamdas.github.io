@@ -17,14 +17,74 @@ export type Checklist = {
 
 export const checklists: Checklist[] = [
   {
+    id: 'checklist-llm',
+    anchor: 'llm',
+    title: 'LLM application security checklist',
+    audience: 'Teams building chatbots, RAG systems and AI agents',
+    summary:
+      'Controls for prompt injection, data leakage, excessive agency, RAG and output handling, mapped to the OWASP Top 10 for LLM Applications (2025).',
+    basedOn: [
+      { name: 'OWASP Top 10 for LLM Applications (2025)', href: 'https://genai.owasp.org/llm-top-10/' },
+    ],
+    sections: [
+      {
+        title: 'Prompt injection (LLM01)',
+        items: [
+          'Assume the model can be manipulated; security never depends on the prompt alone.',
+          'Content from documents, web pages and emails is treated as untrusted data.',
+          'Injection tests (direct and indirect) run in CI when prompts, models or tools change.',
+        ],
+      },
+      {
+        title: 'Data and prompts (LLM02, LLM07)',
+        items: [
+          'No secrets, keys or internal URLs in system prompts.',
+          'Responses are filtered for sensitive data where needed.',
+          'Training and fine-tuning data is reviewed for personal and confidential data.',
+        ],
+      },
+      {
+        title: 'Agency and tools (LLM06)',
+        items: [
+          'Tools run with the end user’s permissions, never a broad service account.',
+          'Each tool has the minimum capability; no generic shell or HTTP tools without allowlists.',
+          'High-impact actions (payments, deletes, outbound messages) need human confirmation.',
+        ],
+      },
+      {
+        title: 'RAG and vectors (LLM08)',
+        items: [
+          'Retrieval enforces document-level access control per user.',
+          'Ingestion validates and labels sources; poisoned or untrusted sources are isolated.',
+        ],
+      },
+      {
+        title: 'Output and operations (LLM05, LLM10)',
+        items: [
+          'Model output is encoded before rendering (no raw HTML or markdown images from external hosts).',
+          'Output passed to code, SQL or shells is validated like user input.',
+          'Rate limits and cost caps prevent unbounded consumption.',
+          'Prompts, tool calls and outputs are logged for investigation.',
+        ],
+      },
+    ],
+  },
+  {
     id: 'checklist-web-app',
     anchor: 'web-application',
     title: 'Web application security checklist',
     audience: 'Developers, QA and engineering leads shipping web apps',
-    summary: 'Pre-release checks for authentication, sessions, access control, input handling, business logic and security headers, mapped to the OWASP Web Security Testing Guide.',
+    summary:
+      'Pre-release checks for authentication, sessions, access control, input handling, business logic and security headers, mapped to the OWASP Web Security Testing Guide.',
     basedOn: [
-      { name: 'OWASP Web Security Testing Guide', href: 'https://owasp.org/www-project-web-security-testing-guide/' },
-      { name: 'OWASP ASVS', href: 'https://owasp.org/www-project-application-security-verification-standard/' },
+      {
+        name: 'OWASP Web Security Testing Guide',
+        href: 'https://owasp.org/www-project-web-security-testing-guide/',
+      },
+      {
+        name: 'OWASP ASVS',
+        href: 'https://owasp.org/www-project-application-security-verification-standard/',
+      },
     ],
     sections: [
       {
@@ -91,8 +151,14 @@ export const checklists: Checklist[] = [
     anchor: 'api',
     title: 'API security checklist',
     audience: 'Backend and platform teams running REST or GraphQL APIs',
-    summary: 'Checks for object and property authorisation, authentication, rate limits, business flows and inventory, mapped to the OWASP API Security Top 10 (2023).',
-    basedOn: [{ name: 'OWASP API Security Top 10 (2023)', href: 'https://owasp.org/API-Security/editions/2023/en/0x11-t10/' }],
+    summary:
+      'Checks for object and property authorisation, authentication, rate limits, business flows and inventory, mapped to the OWASP API Security Top 10 (2023).',
+    basedOn: [
+      {
+        name: 'OWASP API Security Top 10 (2023)',
+        href: 'https://owasp.org/API-Security/editions/2023/en/0x11-t10/',
+      },
+    ],
     sections: [
       {
         title: 'Authorisation (API1, API3, API5)',
@@ -145,10 +211,14 @@ export const checklists: Checklist[] = [
     anchor: 'cloud',
     title: 'Cloud security checklist',
     audience: 'DevOps, platform and security teams on AWS, Azure or GCP',
-    summary: 'Identity, logging, network, storage and CI/CD checks that close the misconfigurations behind most cloud incidents, informed by the CIS Benchmarks.',
+    summary:
+      'Identity, logging, network, storage and CI/CD checks that close the misconfigurations behind most cloud incidents, informed by the CIS Benchmarks.',
     basedOn: [
       { name: 'CIS Benchmarks', href: 'https://www.cisecurity.org/cis-benchmarks' },
-      { name: 'AWS Security Reference Architecture', href: 'https://docs.aws.amazon.com/prescriptive-guidance/latest/security-reference-architecture/welcome.html' },
+      {
+        name: 'AWS Security Reference Architecture',
+        href: 'https://docs.aws.amazon.com/prescriptive-guidance/latest/security-reference-architecture/welcome.html',
+      },
     ],
     sections: [
       {
@@ -195,56 +265,6 @@ export const checklists: Checklist[] = [
           'Secrets live in a secrets manager and never appear in logs.',
           'Infrastructure as code is scanned before deployment.',
           'Production deploys require review and are traceable to a commit.',
-        ],
-      },
-    ],
-  },
-  {
-    id: 'checklist-llm',
-    anchor: 'llm',
-    title: 'LLM application security checklist',
-    audience: 'Teams building chatbots, RAG systems and AI agents',
-    summary: 'Controls for prompt injection, data leakage, excessive agency, RAG and output handling, mapped to the OWASP Top 10 for LLM Applications (2025).',
-    basedOn: [{ name: 'OWASP Top 10 for LLM Applications (2025)', href: 'https://genai.owasp.org/llm-top-10/' }],
-    sections: [
-      {
-        title: 'Prompt injection (LLM01)',
-        items: [
-          'Assume the model can be manipulated; security never depends on the prompt alone.',
-          'Content from documents, web pages and emails is treated as untrusted data.',
-          'Injection tests (direct and indirect) run in CI when prompts, models or tools change.',
-        ],
-      },
-      {
-        title: 'Data and prompts (LLM02, LLM07)',
-        items: [
-          'No secrets, keys or internal URLs in system prompts.',
-          'Responses are filtered for sensitive data where needed.',
-          'Training and fine-tuning data is reviewed for personal and confidential data.',
-        ],
-      },
-      {
-        title: 'Agency and tools (LLM06)',
-        items: [
-          'Tools run with the end user’s permissions, never a broad service account.',
-          'Each tool has the minimum capability; no generic shell or HTTP tools without allowlists.',
-          'High-impact actions (payments, deletes, outbound messages) need human confirmation.',
-        ],
-      },
-      {
-        title: 'RAG and vectors (LLM08)',
-        items: [
-          'Retrieval enforces document-level access control per user.',
-          'Ingestion validates and labels sources; poisoned or untrusted sources are isolated.',
-        ],
-      },
-      {
-        title: 'Output and operations (LLM05, LLM10)',
-        items: [
-          'Model output is encoded before rendering (no raw HTML or markdown images from external hosts).',
-          'Output passed to code, SQL or shells is validated like user input.',
-          'Rate limits and cost caps prevent unbounded consumption.',
-          'Prompts, tool calls and outputs are logged for investigation.',
         ],
       },
     ],

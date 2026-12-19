@@ -9,7 +9,7 @@ export const meta = {
   tags: ['API security', 'OWASP', 'Checklist', 'BOLA', 'Penetration testing'],
   author: 'kunal-namdas',
   published: '2026-12-10',
-  updated: '2026-12-10',
+  updated: '2026-12-19',
   summary: 'This API penetration testing checklist follows the OWASP API Security Top 10 (2023) and adds the preparation and reporting steps that make a test useful. Use it to plan an API test, check a vendor’s scope, or run a first pass on your own APIs before an independent test.',
   faqs: [
     { question: 'What should an API penetration testing checklist include?', answer: 'At minimum, every risk in the OWASP API Security Top 10: object and function-level authorisation, authentication, property-level authorisation, resource limits, sensitive business flows, SSRF, misconfiguration, inventory and unsafe consumption of third-party APIs, plus preparation and reporting steps.' },
@@ -37,7 +37,7 @@ export const meta = {
 
 APIs carry most of the data in modern products, and they are where most serious data exposures start. An API is also easier to attack than a user interface: there are no screens to hide behind, every parameter can be changed and every endpoint can be called directly.
 
-This API penetration testing checklist is organised around the OWASP API Security Top 10 (2023 edition), with preparation and reporting steps added. Each section lists what to check and the fix that usually works. For a printable version, see our [security checklists](/resources/security-checklists).
+This API penetration testing checklist is organised around the OWASP API Security Top 10 (2023 edition), with preparation and reporting steps added. Each section lists what to check and the fix that usually works. For a printable version, see my [security checklists](/resources/security-checklists).
 
 ## Before you start
 
@@ -56,7 +56,7 @@ The most common and damaging API flaw. The API checks that the caller is authent
 - Test both sequential IDs and UUIDs. Unguessable IDs reduce discovery, but they are not authorisation: IDs leak through logs, URLs and other endpoints.
 - Check nested objects, such as `/accounts/123/statements/456`, where the parent is checked but the child is not.
 
-**Fix.** Enforce ownership in one place, ideally in the data-access layer, so every query is scoped to the caller. Add automated tests that call each endpoint as the wrong user. Our [BOLA case study](/case-studies/fintech-lending-api-bola) shows an illustrative example.
+**Fix.** Enforce ownership in one place, ideally in the data-access layer, so every query is scoped to the caller. Add automated tests that call each endpoint as the wrong user. The illustrative [BOLA case study](/case-studies/fintech-lending-api-bola) shows an illustrative example.
 
 ```http
 GET /api/v2/loans/88213/documents HTTP/1.1
@@ -146,7 +146,7 @@ Your API probably trusts data from third-party APIs, such as payment gateways, K
 **Fix.** Verify signatures on every callback, confirm critical states such as payment success with a server-to-server call, validate third-party data like user input and set strict timeouts.
 
 <Callout tone="fix" title="Make authorisation testable">
-The single most effective improvement we see is an automated test that calls every endpoint as the wrong user and the wrong role, and fails the build if anything returns data. It catches BOLA and function-level flaws before they reach production.
+The single most effective improvement I see is an automated test that calls every endpoint as the wrong user and the wrong role, and fails the build if anything returns data. It catches BOLA and function-level flaws before they reach production.
 </Callout>
 
 ## Extra checks for GraphQL APIs
@@ -191,4 +191,4 @@ A thorough API test also covers:
 - Every URL-fetching feature tested for SSRF.
 - Configuration, old versions and third-party data handling reviewed.
 
-If you want an independent test against this checklist, our [API penetration testing](/cybersecurity/penetration-testing/api) service covers every item, with a retest included.
+If you want an independent test against this checklist, my [API penetration testing](/cybersecurity/penetration-testing/api) service covers every item, with a retest included.

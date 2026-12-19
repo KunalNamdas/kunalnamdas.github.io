@@ -2,6 +2,38 @@
 
 Phase plan: [KUNAL-WEB-PLAN.md](KUNAL-WEB-PLAN.md) · Facts to confirm: [FACTS.md](FACTS.md)
 
+## Phase 6: Blog and resources (2026-12-19)
+
+Branch `phase-6/blog-resources`. Five new long-form posts (three AI security,
+one red teaming, one API), a new Red teaming blog category, first person
+across the blog, and resources cleaned of claims the site cannot back up.
+Nothing is deployed.
+
+### New pages
+
+| URL | What it is |
+| --- | --- |
+| `/blog/prompt-injection-examples` | 12 prompt injection patterns (direct, indirect, tool hijacking) and defences |
+| `/blog/mcp-security-risks` | MCP risks: tool poisoning, over-permissive tools, token passthrough, injection via tool results; hardening checklist |
+| `/blog/rag-security-best-practices` | Retrieval-time access control, ingestion hygiene, vector store protection, canary testing |
+| `/blog/active-directory-attack-paths` | Credential reuse, Kerberoasting, AD CS, relay, ACL abuse, DCSync, with ATT&CK IDs and fixes |
+| `/blog/bola-vs-idor` | BOLA vs IDOR, why scanners miss it, data-layer fix, CI tests |
+| `/blog/category/red-teaming` | New category; categories now ordered AI security, Red teaming, Pentesting, Cloud |
+
+### Changed
+
+- `/blog`: new title, H1 and FAQs in first person; 6 existing posts first person, "updated" 2026-12-19, removed cost-estimator mention.
+- `/glossary`: AI-first title, description and featured terms; 8 new terms (AD CS, AS-REP roasting, DCSync, Excessive agency, MITRE ATLAS, MITRE ATT&CK, NTLM relay, Tool poisoning); Kerberoasting and IDOR link to the new posts.
+- `/resources`, `/resources/sample-security-report`, `/case-studies`: removed claims of a downloadable PDF and a details form (neither exists); checklists listed LLM first.
+- Blog author schema now points at the site's Person entity.
+- Drafts published or dropped: the five above moved out of `_drafts`; SOC 2 draft removed.
+- `.prettierignore`: `*.mdx`, because prettier merges lists inside `<Callout>` into one paragraph.
+
+### Checks
+
+- Build passes (97 HTML files), `tsc` clean, lint 0 errors, 0 broken internal links.
+- Mobile 375: no overflow on blog, new posts, glossary and resources; callout checklists render as lists.
+
 ## Phase 5: About, experience, projects and research (2026-12-19)
 
 Branch `phase-5/profile-research`. Three new pages built only from checkable

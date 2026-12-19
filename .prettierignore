@@ -2,3 +2,5 @@
 node_modules
 public
 *.md
+# MDX prose: prettier reflows lists inside JSX components into one paragraph
+*.mdx

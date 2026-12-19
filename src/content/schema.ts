@@ -77,7 +77,7 @@ export const fieldNoteMetaSchema = z.object({
 export type FieldNoteMeta = z.infer<typeof fieldNoteMetaSchema>
 
 /** Blog categories (slugs); names, icons and SEO copy live in src/data/blog.ts. */
-export const blogCategorySlugs = ['ai-security', 'vapt-pentesting', 'cloud-security'] as const
+export const blogCategorySlugs = ['ai-security', 'red-teaming', 'vapt-pentesting', 'cloud-security'] as const
 
 export const blogPostMetaSchema = z.object({
   slug: z.string().regex(/^[a-z0-9-]+$/),

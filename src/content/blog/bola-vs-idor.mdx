@@ -1,0 +1,141 @@
+export const meta = {
+  slug: 'bola-vs-idor',
+  title: 'BOLA vs IDOR: the access-control flaw behind most API data leaks',
+  highlight: 'BOLA vs IDOR',
+  seoTitle: 'BOLA vs IDOR: Differences, Testing and Fixes',
+  description:
+    'BOLA vs IDOR explained: same root cause, different names. How the attack works, why scanners miss it, how to fix it in the data layer and test it in CI.',
+  keyword: 'BOLA vs IDOR',
+  category: 'vapt-pentesting',
+  tags: ['API security', 'BOLA', 'IDOR', 'OWASP API Top 10', 'Access control'],
+  author: 'kunal-namdas',
+  published: '2026-12-19',
+  updated: '2026-12-19',
+  summary:
+    'BOLA vs IDOR is mostly a question of vocabulary: both describe an application that returns or changes an object without checking that the caller is allowed to. IDOR is the older web term; BOLA is the name the OWASP API Security Top 10 uses for its number one risk. This guide explains the attack, why automated tools miss it, and how to fix and test it for good.',
+  faqs: [
+    {
+      question: 'Is BOLA the same as IDOR?',
+      answer:
+        'They share a root cause: a missing or wrong authorisation check on a specific object. IDOR focuses on the direct reference, such as an ID in a URL. BOLA is the API-focused name and covers any way of pointing at an object the caller should not reach.',
+    },
+    {
+      question: 'Do random IDs or UUIDs fix BOLA?',
+      answer:
+        'No. They make guessing harder, but IDs leak through URLs, logs, shared links and other API responses. The fix is an ownership or permission check on every access; unpredictable IDs are a useful extra layer.',
+    },
+    {
+      question: 'Why do vulnerability scanners miss BOLA?',
+      answer:
+        'A successful BOLA attack returns a normal, well-formed response. Without knowing which user owns which object, a scanner cannot tell that the data belongs to someone else. Finding it needs at least two accounts and a tester or test that compares them.',
+    },
+    {
+      question: 'What is the difference between BOLA and BFLA?',
+      answer:
+        'BOLA is about objects: user A reads user B’s invoice. BFLA, broken function level authorisation, is about functions: an ordinary user calls an admin-only endpoint. Both are authorisation failures and both are in the OWASP API Security Top 10.',
+    },
+  ],
+  sources: [
+    {
+      name: 'API1:2023 Broken Object Level Authorization',
+      publisher: 'OWASP API Security Project',
+      href: 'https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/',
+    },
+    {
+      name: 'A01:2021 Broken Access Control',
+      publisher: 'OWASP Top 10',
+      href: 'https://owasp.org/Top10/A01_2021-Broken_Access_Control/',
+    },
+    {
+      name: 'Insecure Direct Object Reference Prevention Cheat Sheet',
+      publisher: 'OWASP Cheat Sheet Series',
+      href: 'https://cheatsheetseries.owasp.org/cheatsheets/Insecure_Direct_Object_Reference_Prevention_Cheat_Sheet.html',
+    },
+    {
+      name: 'CWE-639: Authorization Bypass Through User-Controlled Key',
+      publisher: 'MITRE CWE',
+      href: 'https://cwe.mitre.org/data/definitions/639.html',
+    },
+    {
+      name: 'Application Security Verification Standard',
+      publisher: 'OWASP',
+      href: 'https://owasp.org/www-project-application-security-verification-standard/',
+    },
+  ],
+  services: [
+    { href: '/cybersecurity/penetration-testing/api', label: 'API penetration testing' },
+    {
+      href: '/cybersecurity/penetration-testing/web-application',
+      label: 'Web application penetration testing',
+    },
+    { href: '/cybersecurity/secure-code-review', label: 'Secure code review' },
+  ],
+}
+
+## Same root cause, different names
+
+**IDOR**, insecure direct object reference, is the older term from web application testing. A page loads `/invoices/1042`, you change it to `/invoices/1043`, and you see someone else’s invoice. In the OWASP Top 10 it now sits inside A01:2021, Broken Access Control.
+
+**BOLA**, broken object level authorisation, is the name the OWASP API Security Top 10 uses for its number one risk, API1:2023. It describes the same failure in API terms: an endpoint receives an object identifier and acts on that object without checking that the caller is allowed to.
+
+So for BOLA vs IDOR, the practical answer is: treat them as one class of bug. The API name is broader, because the reference does not have to be a visible ID in a URL. It can be in a JSON body, a header, a GraphQL argument or a file name, and the object can be read, changed or deleted.
+
+## How the attack works
+
+The test needs two accounts and one swap:
+
+1. Log in as user A and perform a normal action: view an order, download a statement, update a profile.
+2. Capture the request and note the object identifier.
+3. Log in as user B, take a valid identifier belonging to B, and replay A’s request with B’s identifier, using A’s session.
+4. If the response contains B’s data, or B’s object changes, the endpoint is vulnerable.
+
+Then scale it:
+
+- **Sequential IDs** mean every object can be enumerated in minutes.
+- **Random IDs** are harder to guess, but they leak through shared links, notifications, logs, analytics and other endpoints that list objects.
+- **Nested resources** are a classic gap: `/accounts/{a}/statements/{s}` checks that you own account `a` but never that statement `s` belongs to it.
+- **Write operations** are often worse than reads: changing another user’s delivery address, bank details or email.
+
+My illustrative [BOLA case study](/case-studies/fintech-lending-api-bola) shows one changed number exposing other borrowers’ KYC documents and bank statements.
+
+## Why scanners miss it
+
+A vulnerable endpoint returns `200 OK` with a perfectly normal response. There is no error, no stack trace and no signature to match. To know the response is wrong, you need to know that the object belongs to someone else, which means the test needs identity context: multiple users, multiple roles and, in multi-tenant products, multiple tenants.
+
+That is why BOLA sits at number one in the OWASP API Security Top 10, and why I always test with at least two users per role.
+
+## Fixing it properly
+
+Fixing the one endpoint in the report is the start, not the end. The pattern that caused it usually exists elsewhere.
+
+- **Check ownership in one place.** Scope every query by the authenticated user or tenant in the data-access layer, for example a repository function that always adds `owner_id = current_user` or `tenant_id = current_tenant`. Endpoints then cannot forget.
+- **Derive identity from the session,** never from a user ID or tenant ID sent by the client.
+- **Use a policy engine** for complex rules, such as shared objects, delegated access or support roles, so decisions are consistent and testable.
+- **Return 404 for objects the caller cannot see,** so the response does not confirm the object exists.
+- **Use unpredictable identifiers** as an extra layer, never as the control.
+- **Log authorisation failures** and alert on one user hitting many denied objects.
+
+<Callout tone="fix" title="Fix the class, not the instance">
+  When a BOLA finding comes in, search the code base for every query on the same table or model. A fix applied
+  to one endpoint leaves the same pattern alive everywhere else it was copied; a fix in the data-access layer
+  closes the whole class.
+</Callout>
+
+## Testing for it in CI
+
+Authorisation is one of the few security properties that is easy to test automatically, once you have the fixtures:
+
+1. Create test users in at least two tenants and two roles, each owning some objects.
+2. For every endpoint that takes an object identifier, call it as the owner and as every other user.
+3. Assert that only the permitted users get data or make changes; everyone else gets 403 or 404.
+4. Fail the build when a new endpoint has no authorisation test.
+
+This catches regressions long before a pentest does. The OWASP Application Security Verification Standard’s access control requirements are a good checklist for what the tests should cover.
+
+## Related flaws
+
+- **BFLA (API5:2023), broken function level authorisation:** an ordinary user calls an admin function, such as `DELETE /users/{id}` or an internal reporting endpoint.
+- **Broken object property level authorisation (API3:2023):** the user may see the object, but not every field. Responses leak internal fields, or mass assignment lets a user set `role` or `balance`.
+- **Cross-tenant access:** BOLA at the tenant level, often in search, export and reporting features.
+
+My [API penetration testing checklist](/blog/api-penetration-testing-checklist) covers all of these. For an independent test with two-user and two-tenant coverage on every endpoint, see [API penetration testing](/cybersecurity/penetration-testing/api).

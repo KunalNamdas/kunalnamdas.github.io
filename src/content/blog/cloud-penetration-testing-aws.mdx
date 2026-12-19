@@ -9,7 +9,7 @@ export const meta = {
   tags: ['AWS', 'Cloud security', 'IAM', 'Penetration testing'],
   author: 'kunal-namdas',
   published: '2026-12-10',
-  updated: '2026-12-10',
+  updated: '2026-12-19',
   summary: 'AWS penetration testing is easier to arrange than many teams expect, because Amazon publishes a clear policy on what customers may test. This guide explains what that policy allows and prohibits, how the shared responsibility model sets the scope, and what a good test actually checks in IAM, storage, compute, Kubernetes and your deployment pipeline.',
   faqs: [
     { question: 'Do I need AWS approval for penetration testing?', answer: 'For the services AWS lists in its penetration testing policy, no prior approval is needed. Activities outside that list, and some event types such as simulated phishing or red team command-and-control, need approval through AWS. Check the current policy before testing.' },
@@ -113,7 +113,7 @@ Deployment pipelines usually hold the most powerful credentials in the organisat
 - Pipelines that run untrusted code, such as pull requests from forks, with access to secrets.
 - Terraform or CloudFormation state files containing secrets.
 
-Our illustrative [AWS privilege escalation case study](/case-studies/aws-ci-token-to-admin) shows how a leaked CI token and an over-permissive deploy role combined into full account administrator access.
+The illustrative [AWS privilege escalation case study](/case-studies/aws-ci-token-to-admin) shows how a leaked CI token and an over-permissive deploy role combined into full account administrator access.
 
 ## How an AWS penetration test runs
 
@@ -157,7 +157,7 @@ Both have value, and they work best together:
 | Weakness | Hundreds of findings, hard to prioritise | Narrower coverage per day |
 | Best for | Hygiene and continuous monitoring | Prioritisation, assurance and audit evidence |
 
-Our [cloud security assessment](/cybersecurity/cloud-security-assessment) covers the review, and [cloud penetration testing](/cybersecurity/penetration-testing/cloud) covers the attack paths. Most growing teams benefit from both.
+My [cloud security assessment](/cybersecurity/cloud-security-assessment) covers the review, and [cloud penetration testing](/cybersecurity/penetration-testing/cloud) covers the attack paths. Most growing teams benefit from both.
 
 ## Fixes that close the most AWS attack paths
 

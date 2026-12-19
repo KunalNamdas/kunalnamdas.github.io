@@ -1,0 +1,149 @@
+export const meta = {
+  slug: 'active-directory-attack-paths',
+  title: 'Active Directory attack paths that lead to domain admin',
+  highlight: 'Active Directory attack paths',
+  seoTitle: 'Active Directory Attack Paths to Domain Admin',
+  description:
+    'Active Directory attack paths from a red teamer: credential reuse, Kerberoasting, AD CS abuse, relay and ACL chains to domain admin, with ATT&CK IDs and fixes.',
+  keyword: 'Active Directory attack paths',
+  category: 'red-teaming',
+  tags: ['Active Directory', 'Red teaming', 'Kerberos', 'AD CS', 'MITRE ATT&CK'],
+  author: 'kunal-namdas',
+  published: '2026-12-19',
+  updated: '2026-12-19',
+  summary:
+    'Active Directory attack paths are the reason one phished laptop can become a company-wide ransomware incident. In internal tests and red team engagements, domain admin is rarely reached through one dramatic exploit. It comes from chaining ordinary weaknesses. This guide walks through the paths I see most, mapped to MITRE ATT&CK, with the fix and the detection for each.',
+  faqs: [
+    {
+      question: 'How long does it take an attacker to reach domain admin?',
+      answer:
+        'It depends entirely on the environment. Where credential reuse, weak service account passwords or vulnerable certificate templates exist, an internal test can reach domain admin in hours. Well-tiered environments can hold out for the whole engagement.',
+    },
+    {
+      question: 'What is the most effective single fix for Active Directory?',
+      answer:
+        'There is no single fix, but unique local administrator passwords (Windows LAPS) and strong, managed service account passwords (gMSA) remove two of the most common first steps. Tiered administration then stops the chain from reaching domain admin.',
+    },
+    {
+      question: 'Do I need a red team to find these paths?',
+      answer:
+        'No. An internal network penetration test with graph-based analysis finds most of them. A red team adds stealth and tests whether your monitoring detects the attacker along the way.',
+    },
+    {
+      question: 'Is Microsoft Entra ID affected by the same attacks?',
+      answer:
+        'Kerberoasting, AD CS and NTLM relay are on-premises Active Directory issues. Hybrid environments add their own paths, such as synchronisation accounts and on-premises admins who are also cloud admins, so both sides need review.',
+    },
+  ],
+  sources: [
+    {
+      name: 'MITRE ATT&CK: Steal or Forge Kerberos Tickets: Kerberoasting (T1558.003)',
+      publisher: 'MITRE',
+      href: 'https://attack.mitre.org/techniques/T1558/003/',
+    },
+    {
+      name: 'MITRE ATT&CK: Steal or Forge Authentication Certificates (T1649)',
+      publisher: 'MITRE',
+      href: 'https://attack.mitre.org/techniques/T1649/',
+    },
+    {
+      name: 'Certified Pre-Owned: Abusing Active Directory Certificate Services',
+      publisher: 'SpecterOps',
+      href: 'https://specterops.io/wp-content/uploads/sites/3/2022/06/Certified_Pre-Owned.pdf',
+    },
+    {
+      name: 'Windows LAPS overview',
+      publisher: 'Microsoft Learn',
+      href: 'https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-overview',
+    },
+    {
+      name: 'Group Managed Service Accounts overview',
+      publisher: 'Microsoft Learn',
+      href: 'https://learn.microsoft.com/en-us/windows-server/security/group-managed-service-accounts/group-managed-service-accounts-overview',
+    },
+    {
+      name: '#StopRansomware Guide',
+      publisher: 'CISA',
+      href: 'https://www.cisa.gov/stopransomware/ransomware-guide',
+    },
+  ],
+  services: [
+    {
+      href: '/cybersecurity/penetration-testing/network/internal',
+      label: 'Internal network penetration testing',
+    },
+    { href: '/cybersecurity/red-teaming', label: 'Red teaming' },
+    { href: '/cybersecurity/penetration-testing/network', label: 'Network penetration testing' },
+  ],
+}
+
+## Why Active Directory is the ransomware target
+
+Active Directory decides who can log in to what across most Windows networks. Whoever controls the domain controls every joined server and laptop, every group policy and usually the backups. That is why ransomware operators aim for domain admin before they encrypt anything, and why CISA’s ransomware guidance puts so much weight on securing privileged accounts.
+
+The good news is that Active Directory attack paths are predictable. The same handful of weaknesses appear again and again, and each has a known fix and a known detection.
+
+<Callout tone="note" title="Authorised testing only">
+  Everything below is described so defenders can find and close these paths. Run these techniques only in
+  environments you own or have written permission to test.
+</Callout>
+
+## Step zero: getting a foothold
+
+Most paths start with one ordinary domain user: a phished account, a password from a breach dump that still works, or a laptop the tester is given in an assumed-breach scenario. Any authenticated user can read most of the directory (ATT&CK T1087.002, domain account discovery), which is enough to plan the rest.
+
+Tools such as BloodHound turn that read access into a graph of who can reach what. Defenders should run the same analysis: the shortest path from “Domain Users” to “Domain Admins” is your real attack surface.
+
+## Credential reuse and local admin
+
+**The path:** the same local administrator password is set on every workstation by a gold image or an old script. Compromise one machine, extract the local admin hash, and it works everywhere (T1550.002, pass the hash). Somewhere on those machines, a privileged user has logged in recently and their credentials are in memory (T1003.001, LSASS memory).
+
+**The fix:** unique, rotated local admin passwords with Windows LAPS; privileged accounts that never log in to ordinary workstations; Credential Guard where supported.
+
+**The detection:** one account authenticating as local admin to many hosts in a short window; access to LSASS from unexpected processes.
+
+## Kerberoasting and service accounts
+
+**The path:** any domain user can request a Kerberos service ticket for an account with a service principal name. Part of that ticket is encrypted with the service account’s password hash, so it can be cracked offline (T1558.003, Kerberoasting). Service accounts are often old, rarely rotated and over-privileged, sometimes members of Domain Admins. A related attack, AS-REP roasting (T1558.004), targets accounts with Kerberos pre-authentication disabled.
+
+**The fix:** group managed service accounts (gMSA) with long, automatically rotated passwords; long random passwords where gMSA is not possible; AES-only encryption for service tickets; service accounts removed from privileged groups.
+
+**The detection:** one user requesting service tickets for many accounts, especially with RC4 encryption; honeypot service accounts that nobody should ever request a ticket for.
+
+## Certificate services misconfigurations
+
+**The path:** Active Directory Certificate Services (AD CS) issues certificates that can be used to log in. SpecterOps’ 2021 research, Certified Pre-Owned, described a family of misconfigurations, labelled ESC1 onwards, where ordinary users can request a certificate in someone else’s name or abuse template and enrollment permissions (T1649). A certificate for a domain admin is as good as their password, and survives password resets.
+
+**The fix:** audit every certificate template and enrollment permission; remove the “supply subject in request” option from templates usable for authentication; require manager approval on sensitive templates; patch and harden web enrollment endpoints.
+
+**The detection:** certificate requests where the subject differs from the requester; authentication with certificates for privileged accounts that never use them.
+
+## Relay and coercion
+
+**The path:** legacy name resolution protocols (LLMNR and NBT-NS) let an attacker on the network answer lookups and capture authentication (T1557.001). Where SMB or LDAP signing is not enforced, that authentication can be relayed to another server instead of cracked. Coercion techniques can force a server, even a domain controller, to authenticate to the attacker, and relaying that to a vulnerable AD CS web enrollment endpoint has led straight to domain compromise in many environments.
+
+**The fix:** disable LLMNR and NBT-NS; enforce SMB signing and LDAP signing and channel binding; enable Extended Protection for Authentication on AD CS web endpoints, or remove them.
+
+## Delegation and ACL abuse
+
+**The path:** permissions inside the directory are themselves attack paths. A helpdesk group that can reset passwords for a group that contains an admin; a user with write access to a group policy linked to servers; a computer trusted for unconstrained delegation that caches tickets for anyone who connects. None of these is a bug. Each is a permission someone granted years ago.
+
+**The fix:** run graph analysis regularly, remove unnecessary rights and nested group memberships, avoid unconstrained delegation, and add privileged accounts to the Protected Users group.
+
+## The end state: DCSync
+
+With replication rights, an attacker can ask a domain controller to hand over password hashes for any account, including the krbtgt account that signs Kerberos tickets (T1003.006, DCSync). At that point recovery means rebuilding trust in the whole domain, not resetting one password. The illustrative [manufacturing case study](/case-studies/manufacturing-network-domain-admin) shows how quickly a flat network gets there.
+
+## Detection and hardening priorities
+
+<Callout tone="fix" title="If you can only do five things this quarter">
+
+1. Deploy Windows LAPS to every workstation and server.
+2. Move service accounts to gMSA, or give them long random passwords, and take them out of privileged groups.
+3. Audit AD CS templates and web enrollment.
+4. Disable LLMNR and NBT-NS; enforce SMB and LDAP signing.
+5. Introduce tiered administration: domain admins log in only to domain controllers and dedicated admin workstations.
+
+</Callout>
+
+Alongside the fixes, alert on the behaviours above: mass service ticket requests, unusual certificate requests, replication requests from non-domain-controllers and admin logons to workstations. A [red team engagement](/cybersecurity/red-teaming) is the honest way to find out whether those alerts fire, and an [internal network penetration test](/cybersecurity/penetration-testing/network/internal) is the fastest way to find which of these paths exist in your domain today.

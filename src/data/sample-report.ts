@@ -66,9 +66,9 @@ export const report = {
   overallBefore: 'High' as const,
   overallAfter: 'Low' as const,
   summary: [
-    'Northwind Pay asked Kunal Namdas to test its merchant web dashboard and public payments API before onboarding a large enterprise merchant. Over ten testing days we identified 10 findings: 2 critical, 3 high, 1 medium and 4 low.',
+    'Northwind Pay asked Kunal Namdas to test its merchant web dashboard and public payments API before onboarding a large enterprise merchant. Over ten testing days I identified 10 findings: 2 critical, 3 high, 1 medium and 4 low.',
     'The two critical issues allowed any merchant to read other merchants’ settlement reports, including bank account details, and allowed an unauthenticated attacker to take over accounts by guessing one-time passwords. Together with three high-risk issues, they put merchant funds, merchant data and Northwind Pay’s regulatory standing at direct risk.',
-    'Northwind Pay’s engineering team fixed every critical and high finding within 28 days. Our retest on 18 November 2026 verified 8 findings as fixed; one low finding is risk-accepted with a compensating control and one low finding is scheduled. The overall risk moved from High to Low.',
+    'Northwind Pay’s engineering team fixed every critical and high finding within 28 days. My retest on 18 November 2026 verified 8 findings as fixed; one low finding is risk-accepted with a compensating control and one low finding is scheduled. The overall risk moved from High to Low.',
   ],
   keyRecommendations: [
     'Enforce object ownership in one shared authorisation layer instead of per endpoint.',

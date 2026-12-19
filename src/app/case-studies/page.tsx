@@ -20,7 +20,7 @@ export const metadata: Metadata = pageMetadata({
 const faqs = [
   { question: 'Are these real client engagements?', answer: 'They are illustrative engagements: anonymised and representative of the findings this kind of test typically produces. Details are changed or combined, and no client is named. Real, approved case studies will be added only with a client’s written permission.' },
   { question: 'Why publish illustrative case studies at all?', answer: 'They show how I work: how an attack chain is built, how findings are rated, what a good fix looks like and what the retest proves. That is the same structure you get in a real report.' },
-  { question: 'Can I see a full report?', answer: 'Yes. My sample security report for a fictional fintech shows the complete format, from the executive summary to the retest letter. You can read it online or download the PDF.' },
+  { question: 'Can I see a full report?', answer: 'Yes. My sample security report for a fictional fintech shows the complete format, from the executive summary to the retest letter, and you can read all of it online.' },
   { question: 'Do you sign an NDA before testing?', answer: 'Yes. I sign an NDA before scoping, and every report stays confidential to you. I never publish client details without written approval.' },
 ]
 

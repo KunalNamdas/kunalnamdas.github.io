@@ -14,21 +14,42 @@ import { JsonLd } from '@/components/seo/JsonLd'
 import { ORG_ID } from '@/lib/schema'
 import { absoluteUrl } from '@/lib/utils'
 
-export const metadata: Metadata = withFeed(pageMetadata({
-  title: 'Cybersecurity Blog: VAPT, AI & Compliance Guides',
-  description: 'Offensive security blog by Kunal Namdas: AI and LLM security, prompt injection, red teaming and penetration testing guides, with sources you can check.',
-  path: '/blog',
-  ogImage: '/og/blog.png',
-}))
+export const metadata: Metadata = withFeed(
+  pageMetadata({
+    title: 'AI Security & Red Teaming Blog | Kunal Namdas',
+    description:
+      'Offensive security blog by Kunal Namdas: AI and LLM security, prompt injection, red teaming and penetration testing guides, with sources you can check.',
+    path: '/blog',
+    ogImage: '/og/blog.png',
+  }),
+)
 
 function withFeed(m: Metadata): Metadata {
-  return { ...m, alternates: { ...m.alternates, types: { 'application/rss+xml': [{ url: '/blog/rss.xml', title: 'Kunal Namdas security blog' }] } } }
+  return {
+    ...m,
+    alternates: {
+      ...m.alternates,
+      types: { 'application/rss+xml': [{ url: '/blog/rss.xml', title: 'Kunal Namdas security blog' }] },
+    },
+  }
 }
 
 const faqs = [
-  { question: 'Who writes the Kunal Namdas security blog?', answer: 'The people who run our penetration tests and compliance projects. Each post lists its sources, and we update posts when a standard or regulation changes.' },
-  { question: 'How often do you publish?', answer: 'Roughly every two weeks. The content calendar favours questions we hear from clients, such as testing scope, audit preparation and new rules in India.' },
-  { question: 'Can I suggest a topic?', answer: 'Yes. Send it through the contact page. If it is a question many teams share, we will write about it.' },
+  {
+    question: 'Who writes the Kunal Namdas security blog?',
+    answer:
+      'I do: Kunal Namdas, from my own AI security, red teaming and penetration testing work. Each post lists its sources, and I update posts when a standard changes.',
+  },
+  {
+    question: 'How often do you publish?',
+    answer:
+      'When there is something worth saying, with AI and LLM security first. Topics come from questions teams ask about testing, such as prompt injection, agents, RAG, Active Directory and API access control.',
+  },
+  {
+    question: 'Can I suggest a topic?',
+    answer:
+      'Yes. Send it through the contact page. If it is a question many teams share, I will write about it.',
+  },
 ]
 
 export default async function Page() {
@@ -40,8 +61,8 @@ export default async function Page() {
       <BlogHeader
         crumbs={[{ name: 'Blog', path: '/blog' }]}
         eyebrow="Blog"
-        title="Cybersecurity blog from people who test for a living"
-        highlight="test for a living"
+        title="AI security and red teaming notes from someone who tests for a living"
+        highlight="AI security and red teaming"
         intro="Notes from my offensive security work: AI and LLM security, red teaming and penetration testing, explained clearly, with sources you can check and no invented statistics."
       >
         <CategoryNav />
@@ -70,10 +91,13 @@ export default async function Page() {
             const n = posts.filter((p) => p.category === c.slug).length
             return (
               <li key={c.slug}>
-                <Link href={`/blog/category/${c.slug}`} className="group flex h-full flex-col rounded-2xl border border-line bg-bg-1 p-5 transition-colors hover:border-red-500/50">
+                <Link
+                  href={`/blog/category/${c.slug}`}
+                  className="group border-line bg-bg-1 flex h-full flex-col rounded-2xl border p-5 transition-colors hover:border-red-500/50"
+                >
                   <Icon name={c.icon} className="h-6 w-6 text-red-400" />
-                  <span className="mt-4 font-semibold text-text-0 group-hover:text-red-400">{c.name}</span>
-                  <span className="mt-1 font-mono text-[0.68rem] text-text-2">
+                  <span className="text-text-0 mt-4 font-semibold group-hover:text-red-400">{c.name}</span>
+                  <span className="text-text-2 mt-1 font-mono text-[0.68rem]">
                     {n} {n === 1 ? 'post' : 'posts'}
                   </span>
                 </Link>
@@ -82,11 +106,14 @@ export default async function Page() {
           })}
         </ul>
         <div className="mt-12">
-          <p className="font-mono text-[0.65rem] tracking-[0.2em] text-text-2 uppercase">Popular tags</p>
+          <p className="text-text-2 font-mono text-[0.65rem] tracking-[0.2em] uppercase">Popular tags</p>
           <ul className="mt-4 flex flex-wrap gap-2">
             {tags.map(([t, list]) => (
               <li key={t}>
-                <Link href={`/blog/tag/${tagSlug(t)}`} className="block rounded-full border border-line px-3 py-1.5 text-xs text-text-1 hover:border-line-strong hover:text-text-0">
+                <Link
+                  href={`/blog/tag/${tagSlug(t)}`}
+                  className="border-line text-text-1 hover:border-line-strong hover:text-text-0 block rounded-full border px-3 py-1.5 text-xs"
+                >
                   {t} <span className="text-text-2">({list.length})</span>
                 </Link>
               </li>
@@ -106,7 +133,13 @@ export default async function Page() {
           url: absoluteUrl('/blog'),
           publisher: { '@id': ORG_ID },
           inLanguage: 'en-IN',
-          blogPost: posts.map((p) => ({ '@type': 'BlogPosting', headline: p.title, url: absoluteUrl(`/blog/${p.slug}`), datePublished: p.published, dateModified: p.updated })),
+          blogPost: posts.map((p) => ({
+            '@type': 'BlogPosting',
+            headline: p.title,
+            url: absoluteUrl(`/blog/${p.slug}`),
+            datePublished: p.published,
+            dateModified: p.updated,
+          })),
         }}
       />
     </>

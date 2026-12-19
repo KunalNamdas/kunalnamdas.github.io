@@ -91,6 +91,7 @@ export const routes: RouteEntry[] = [
   // Blog (src/content/blog). Tag archives are noindex and stay out of the sitemap.
   ...[
     '/blog',
+    '/blog/category/red-teaming',
     '/blog/category/vapt-pentesting',
     '/blog/category/ai-security',
     '/blog/category/cloud-security',
@@ -101,6 +102,11 @@ export const routes: RouteEntry[] = [
     '/blog/internal-vs-external-network-penetration-testing',
     '/blog/cloud-penetration-testing-aws',
     '/blog/what-is-vapt',
+    '/blog/prompt-injection-examples',
+    '/blog/mcp-security-risks',
+    '/blog/rag-security-best-practices',
+    '/blog/active-directory-attack-paths',
+    '/blog/bola-vs-idor',
   ].map((path): RouteEntry => ({
     path,
     group: 'blog',

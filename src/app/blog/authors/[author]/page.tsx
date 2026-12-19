@@ -39,7 +39,15 @@ export default async function Page({ params }: Props) {
   const path = `/blog/authors/${a.slug}`
   return (
     <>
-      <BlogHeader crumbs={[{ name: 'Blog', path: '/blog' }, { name: a.name, path }]} eyebrow="Author" title={a.name} intro={a.role}>
+      <BlogHeader
+        crumbs={[
+          { name: 'Blog', path: '/blog' },
+          { name: a.name, path },
+        ]}
+        eyebrow="Author"
+        title={a.name}
+        intro={a.role}
+      >
         <div className="max-w-3xl">
           <AuthorBox author={a} label="About" />
         </div>
@@ -63,7 +71,20 @@ export default async function Page({ params }: Props) {
           url: absoluteUrl(path),
           mainEntity:
             a.kind === 'person'
-              ? { '@type': 'Person', name: a.name, jobTitle: a.role, description: a.bio, worksFor: { '@id': ORG_ID }, ...(a.linkedin && { sameAs: [a.linkedin] }), ...(a.certifications.length && { hasCredential: a.certifications.map((c) => ({ '@type': 'EducationalOccupationalCredential', name: c })) }) }
+              ? {
+                  '@type': 'Person',
+                  '@id': ORG_ID,
+                  name: a.name,
+                  jobTitle: a.role,
+                  description: a.bio,
+                  ...(a.linkedin && { sameAs: [a.linkedin] }),
+                  ...(a.certifications.length && {
+                    hasCredential: a.certifications.map((c) => ({
+                      '@type': 'EducationalOccupationalCredential',
+                      name: c,
+                    })),
+                  }),
+                }
               : { '@id': ORG_ID },
         }}
       />

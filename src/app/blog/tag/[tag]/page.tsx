@@ -12,7 +12,11 @@ import { Band, H2 } from '@/components/landing/blocks'
 export const dynamicParams = false
 
 async function tags() {
-  return [...tagIndex(await getPosts()).entries()].map(([name, posts]) => ({ name, slug: tagSlug(name), posts }))
+  return [...tagIndex(await getPosts()).entries()].map(([name, posts]) => ({
+    name,
+    slug: tagSlug(name),
+    posts,
+  }))
 }
 
 export async function generateStaticParams() {
@@ -27,7 +31,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!t) return {}
   return pageMetadata({
     title: `${t.name}: Posts Tagged on the Blog | Kunal Namdas`.slice(0, 60),
-    description: `Every blog post tagged “${t.name}”: practical security guides with cited sources on testing, AI security, cloud and compliance for Indian teams.`.slice(0, 160),
+    description:
+      `Every blog post tagged “${t.name}”: practical guides with cited sources on AI and LLM security, red teaming, pentesting and cloud.`.slice(
+        0,
+        160,
+      ),
     path: `/blog/tag/${t.slug}`,
     noindex: true,
     follow: true,

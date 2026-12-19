@@ -34,7 +34,15 @@ export default async function Page({ params }: Props) {
   const path = `/blog/category/${c.slug}`
   return (
     <>
-      <BlogHeader crumbs={[{ name: 'Blog', path: '/blog' }, { name: c.name, path }]} eyebrow={`Blog · ${c.name}`} title={c.h1} intro={c.intro}>
+      <BlogHeader
+        crumbs={[
+          { name: 'Blog', path: '/blog' },
+          { name: c.name, path },
+        ]}
+        eyebrow={`Blog · ${c.name}`}
+        title={c.h1}
+        intro={c.intro}
+      >
         <CategoryNav current={c.slug} />
       </BlogHeader>
       <Band id="posts" alt>
@@ -59,7 +67,11 @@ export default async function Page({ params }: Props) {
           description: c.description,
           url: absoluteUrl(path),
           isPartOf: { '@id': absoluteUrl('/blog#blog') },
-          hasPart: posts.map((p) => ({ '@type': 'BlogPosting', headline: p.title, url: absoluteUrl(`/blog/${p.slug}`) })),
+          hasPart: posts.map((p) => ({
+            '@type': 'BlogPosting',
+            headline: p.title,
+            url: absoluteUrl(`/blog/${p.slug}`),
+          })),
         }}
       />
     </>
