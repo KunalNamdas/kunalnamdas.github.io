@@ -45,7 +45,7 @@ export function ContactForm({
     setState('sending')
     const labels = serviceOptions.filter((o) => services.includes(o.id)).map((o) => o.label)
     const res = await sendLead(
-      `New enquiry: ${labels[0]}${labels.length > 1 ? ` +${labels.length - 1}` : ''} — ${name.trim()}`,
+      `🔔 NEW LEAD: ${name.trim()}${company.trim() ? ` (${company.trim()})` : ''} — ${labels.join(', ')}`,
       {
         Name: name.trim(),
         email: email.trim(),

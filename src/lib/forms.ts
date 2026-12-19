@@ -66,6 +66,7 @@ export async function sendLead(
         await fetch(APPS_SCRIPT_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          keepalive: true, // finishes even if the visitor leaves the page
           body: JSON.stringify({
             subject,
             email: fields.email,

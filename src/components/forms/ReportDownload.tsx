@@ -47,7 +47,7 @@ export function ReportDownload({
     a.remove()
   }
 
-  async function onSubmit(e: FormEvent) {
+  function onSubmit(e: FormEvent) {
     e.preventDefault()
     const next: typeof errors = {}
     if (name.trim().length < 2) next.name = 'Please enter your name.'
@@ -55,9 +55,11 @@ export function ReportDownload({
     if (!services.length) next.services = 'Pick at least one service.'
     setErrors(next)
     if (Object.keys(next).length) return
-    setState('sending')
-    await sendLead(
-      `Sample report download: ${title} — ${name.trim()}`,
+    // Download first, email in the background: the visitor never waits on the mail script.
+    download()
+    setState('done')
+    void sendLead(
+      `📄 REPORT DOWNLOAD: ${name.trim()}${company.trim() ? ` (${company.trim()})` : ''} — ${title}`,
       {
         Name: name.trim(),
         email: email.trim(),
@@ -71,8 +73,6 @@ export function ReportDownload({
       honey,
       { kind: 'download', name: name.trim(), report: slug },
     )
-    download()
-    setState('done')
   }
 
   return (
