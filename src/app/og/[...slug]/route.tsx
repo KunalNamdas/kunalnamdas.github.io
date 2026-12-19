@@ -3,6 +3,7 @@ import { blogCategories, getCategory } from '@/data/blog'
 import { getPosts } from '@/lib/blog'
 import { services } from '@/data/services'
 import { getCaseStudies, getFieldNotes } from '@/lib/content'
+import { sampleReports, reportPath } from '@/data/sample-reports'
 
 /**
  * Static OG images for content pages. Next.js does not allow opengraph-image
@@ -20,7 +21,7 @@ const hubs: Record<string, Entry> = {
   '/cybersecurity': { title: 'Offensive security: red teaming and penetration testing', category: 'Offensive security' },
   '/case-studies': { title: 'Security case studies from the attacker’s side', category: 'Case studies' },
   '/resources': { title: 'Free security research and resources', category: 'Research' },
-  '/resources/sample-security-report': { title: 'Sample pentest report: see exactly what you get', category: 'Research · Sample report' },
+  '/resources/sample-security-report': { title: 'Sample VAPT reports for AI, web, API, network, cloud, red team and mobile', category: 'Research · Sample reports' },
   '/resources/security-checklists': { title: 'Free LLM, web, API and cloud security checklists', category: 'Research · Checklists' },
   '/resources/field-notes': { title: 'Breach analysis field notes from real attacks', category: 'Research · Field notes' },
   '/blog': { title: 'AI security and offensive security writing', category: 'Blog' },
@@ -31,7 +32,7 @@ const hubs: Record<string, Entry> = {
   '/projects': { title: 'Open-source AI security research and offensive tools', category: 'Projects · GitHub' },
   '/research': { title: 'AI security research, attack chains and breach analysis', category: 'Research' },
   '/contact': { title: 'Let’s talk about securing your AI and infrastructure', category: 'Contact' },
-  '/privacy': { title: 'No cookies, no tracking, no forms', category: 'Privacy policy' },
+  '/privacy': { title: 'No cookies, no tracking, no data sold', category: 'Privacy policy' },
   '/disclaimer': { title: 'What this website’s content is, and is not', category: 'Disclaimer' },
   '/responsible-disclosure': { title: 'Found a vulnerability on this site? Tell me safely.', category: 'Responsible disclosure' },
   '/sitemap': { title: 'Every page on kunalnamdas.github.io, in one place', category: 'Sitemap' },
@@ -50,6 +51,7 @@ function entries() {
         return [`/blog/${p.slug}`, { title: p.title, category: c.name, cover: { icon: c.icon, accent: c.accent, meta: `${p.readingMinutes} min read · kunalnamdas.github.io/blog` } }] as const
       }),
       ...blogCategories.map((c) => [`/blog/category/${c.slug}`, { title: c.h1, category: `Blog · ${c.name}` }] as const),
+      ...sampleReports.map((r) => [reportPath(r.slug), { title: r.seoTitle, category: `Sample report · ${r.service}` }] as const),
       ...Object.entries(hubs),
     ])
   })()

@@ -22,7 +22,9 @@ export type Mockup =
   | { kind: 'http'; request: string; response: string }
   | { kind: 'table'; title: string; columns: string[]; rows: string[][]; highlightRow?: number }
   | { kind: 'browser'; url: string; heading: string; lines: string[]; alert?: string }
-  | { kind: 'chat'; messages: { from: 'user' | 'bot'; text: string }[] }
+  | { kind: 'chat'; title?: string; messages: { from: 'user' | 'bot'; text: string }[] }
+  /** Lines starting with "$ " render as typed commands, the rest as output */
+  | { kind: 'terminal'; title: string; lines: string[] }
 
 export type Finding = {
   id: string
@@ -43,7 +45,36 @@ export type Finding = {
   retest: { status: RetestStatus; note: string }
 }
 
-export const report = {
+export type RiskLevel = 'Critical' | 'High' | 'Medium' | 'Low'
+
+export type SampleReport = {
+  client: string
+  clientShort: string
+  title: string
+  reportId: string
+  classification: string
+  testWindow: string
+  reportDate: string
+  retestDate: string
+  versions: { version: string; date: string; change: string; by: string }[]
+  distribution: { role: string; copy: string }[]
+  overallBefore: RiskLevel
+  overallAfter: RiskLevel
+  summary: string[]
+  keyRecommendations: string[]
+  scope: {
+    inScope: { asset: string; type: string }[]
+    outOfScope: string[]
+    roles: string[]
+    rules: string[]
+  }
+  methodology: { name: string; use: string; href: string }[]
+  phases: { name: string; days: string; body: string }[]
+  rating: { intro: string; bands: { sev: Sev; cvss: string; meaning: string }[] }
+  roadmap: { when: string; title: string; items: string[] }[]
+}
+
+export const report: SampleReport = {
   client: 'Northwind Pay — FICTIONAL',
   clientShort: 'Northwind Pay',
   title: 'Web Application & API Penetration Test',
@@ -68,8 +99,8 @@ export const report = {
     { role: 'Compliance Officer, Northwind Pay', copy: 'Executive summary + retest letter' },
     { role: 'Engagement lead (Kunal Namdas)', copy: 'Full report (retained 3 years, encrypted)' },
   ],
-  overallBefore: 'High' as const,
-  overallAfter: 'Low' as const,
+  overallBefore: 'High',
+  overallAfter: 'Low',
   summary: [
     'Northwind Pay asked Kunal Namdas to test its merchant web dashboard and public payments API before onboarding a large enterprise merchant. Over ten testing days I identified 10 findings: 2 critical, 3 high, 1 medium and 4 low.',
     'The two critical issues allowed any merchant to read other merchants’ settlement reports, including bank account details, and allowed an unauthenticated attacker to take over accounts by guessing one-time passwords. Together with three high-risk issues, they put merchant funds, merchant data and Northwind Pay’s regulatory standing at direct risk.',

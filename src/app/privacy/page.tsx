@@ -6,7 +6,7 @@ import { LegalPage, type LegalSection } from '@/components/company/LegalPage'
 
 export const metadata: Metadata = pageMetadata({
   title: 'Privacy Policy | Kunal Namdas',
-  description: 'How this personal website by Kunal Namdas handles your data: no cookies, no tracking and no forms. Only what you choose to send by email or message is kept.',
+  description: 'How this personal website by Kunal Namdas handles your data: no cookies and no tracking. Forms and emails you send are used only to reply to you.',
   path: '/privacy',
   ogImage: '/og/privacy.png',
 })
@@ -26,11 +26,19 @@ const sections: LegalSection[] = [
     body: (
       <>
         <p>
-          <strong>Nothing automatically.</strong> This site sets no cookies, runs no analytics or advertising scripts, and has no forms. Pages are plain static files.
+          <strong>Nothing automatically.</strong> This site sets no cookies and runs no analytics or advertising scripts. Pages are plain static files.
         </p>
         <p>
           <strong>What you send me.</strong> If you email me or message me on LinkedIn, I receive the details you choose to share, such as your name, email address,
           company and what you would like tested. I use them only to reply and, if we work together, to scope and deliver the engagement.
+        </p>
+        <p>
+          <strong>Forms.</strong> The enquiry form and the sample-report download form send what you type (name, email, company, the services you pick and your
+          message) to my inbox through{' '}
+          <a href="https://formsubmit.co/" target="_blank" rel="noopener noreferrer">
+            FormSubmit
+          </a>
+          , an email-forwarding service. I use it only to reply to you, and follow up at most once after a download. Nothing is sold or shared.
         </p>
       </>
     ),
@@ -86,7 +94,7 @@ export default function Page() {
       path="/privacy"
       eyebrow="Privacy"
       title="Privacy policy"
-      intro={<p>Short version: no cookies, no tracking, no forms. Only what you choose to send me is kept, and only to reply to you.</p>}
+      intro={<p>Short version: no cookies and no tracking. Only what you choose to send me, by form or email, is kept, and only to reply to you.</p>}
       sections={sections}
       faqs={faqs}
       legalReview={false}

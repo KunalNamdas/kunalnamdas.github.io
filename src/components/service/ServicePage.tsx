@@ -21,8 +21,30 @@ import { AiArchitectureDiagram } from '@/components/ai/AiArchitectureDiagram'
 import { AiExpertise } from '@/components/sections/AiExpertise'
 import { NetworkCompare } from './NetworkCompare'
 import { ClientReviews } from '@/components/sections/ClientReviews'
+import { getReport, reportPath, reportPdf } from '@/data/sample-reports'
+import { ReportDownload } from '@/components/forms/ReportDownload'
 import type { ReviewArea } from '@/data/reviews'
 import { RedTeamToolkit } from '@/components/service/RedTeamToolkit'
+
+/** Which sample report a service page links to (none → the hub of all reports). */
+function reportFor(path: string) {
+  const slug = path.startsWith('/ai-security')
+    ? 'ai-llm'
+    : path.includes('web-application')
+      ? 'web-application'
+      : path.endsWith('/api')
+        ? 'api'
+        : path.includes('/network')
+          ? 'network'
+          : path.includes('cloud')
+            ? 'cloud'
+            : path.includes('red-teaming')
+              ? 'red-team'
+              : path.includes('mobile')
+                ? 'mobile'
+                : null
+  return slug ? getReport(slug) : undefined
+}
 
 /** Which client reviews a service page shows first. */
 function reviewAreas(path: string): ReviewArea[] {
@@ -493,9 +515,28 @@ export function ServicePage({ s }: { s: ServiceContent }) {
                 </li>
               ))}
             </ul>
-            <Button href="/resources/sample-security-report" variant="link" arrow className="mt-8">
-              Read the full sample report
-            </Button>
+            {(() => {
+              const r = reportFor(s.path)
+              return r ? (
+                <div className="mt-8 flex flex-wrap items-center gap-4">
+                  <Button href={reportPath(r.slug)} variant="link" arrow>
+                    Read a sample {r.service} report
+                  </Button>
+                  <ReportDownload
+                    slug={r.slug}
+                    title={`${r.report.title} (sample)`}
+                    pdf={reportPdf(r)}
+                    fileName={r.file}
+                    label="Download PDF"
+                    variant="ghost"
+                  />
+                </div>
+              ) : (
+                <Button href="/resources/sample-security-report" variant="link" arrow className="mt-8">
+                  See sample reports for every service
+                </Button>
+              )
+            })()}
           </div>
           <figure className="min-w-0 lg:sticky lg:top-40 lg:col-span-6">
             <ServiceMockup spec={s.deliverables.mockup} />

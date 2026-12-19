@@ -76,6 +76,7 @@ export const routes: RouteEntry[] = [
   ...[
     '/resources',
     '/resources/sample-security-report',
+    ...['ai-llm', 'web-application', 'api', 'network', 'cloud', 'red-team', 'mobile'].map((slug) => `/resources/sample-security-report/${slug}`),
     '/resources/security-checklists',
     '/resources/field-notes',
     '/resources/field-notes/bybit-hack-safe-wallet-supply-chain',
@@ -84,8 +85,8 @@ export const routes: RouteEntry[] = [
   ].map((path): RouteEntry => ({
     path,
     group: 'pages',
-    lastModified: UPDATED,
-    priority: path === '/resources/sample-security-report' ? 0.7 : 0.6,
+    lastModified: path.startsWith('/resources/sample-security-report') ? '2026-12-20' : UPDATED,
+    priority: path.startsWith('/resources/sample-security-report') ? 0.7 : 0.6,
     changeFrequency: 'monthly',
   })),
   // Blog (src/content/blog). Tag archives are noindex and stay out of the sitemap.

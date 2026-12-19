@@ -2,6 +2,20 @@
 
 Phase plan: [KUNAL-WEB-PLAN.md](KUNAL-WEB-PLAN.md) · Facts to confirm: [FACTS.md](FACTS.md)
 
+## Sample VAPT reports per service, lead forms, new email (2026-12-20)
+
+| What | Where (URL) | Files |
+| --- | --- | --- |
+| Hub: 7 sample reports, each "Read online" + "PDF" (form first), quote form | `/resources/sample-security-report` | `src/app/resources/sample-security-report/page.tsx` |
+| One full report page per service (AI/LLM, web, API, network, cloud, red team, mobile), fictional companies, CVSS v4.0 checked with a calculator | `/resources/sample-security-report/<slug>` | `src/data/sample-reports/*`, `src/components/report/ReportView.tsx` |
+| Branded PDF per report, generated before every build (`npm run build:pdfs`) | `/reports/kunal-namdas-sample-<slug>-report.pdf` | `src/pdf/*`, `scripts/build-pdfs.mjs` |
+| Enquiry form with service picker → Kunal's Gmail (FormSubmit) | `/contact#form`, report hub | `src/components/forms/*`, `src/lib/forms.ts` |
+| Download form (name, email, company, services) → Gmail, then PDF downloads | hub, report pages, service pages | `src/components/forms/ReportDownload.tsx` |
+| Each service page links to its own sample report + PDF | service pages | `src/components/service/ServicePage.tsx` |
+| Site email is now kunaalnamdas@gmail.com; privacy page mentions FormSubmit | everywhere, `/privacy` | `src/config/site.ts`, `src/app/privacy/page.tsx` |
+
+**One-time step for Kunal:** after this goes live, submit the contact form once yourself. FormSubmit sends an "Activate Form" email to kunaalnamdas@gmail.com; click the button in it. Until then submissions are held, not delivered.
+
 ## Photos, review screenshots and client video (2026-12-19)
 
 | What | Where (URL) | Files |

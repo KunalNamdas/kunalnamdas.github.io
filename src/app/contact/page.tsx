@@ -7,6 +7,7 @@ import { Breadcrumbs } from '@/components/seo/Breadcrumbs'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { GridBackground, RedGlow } from '@/components/backgrounds/Backgrounds'
 import { ContactChannels } from '@/components/sections/ContactChannels'
+import { ContactForm } from '@/components/forms/ContactForm'
 import { FaqSection } from '@/components/sections/FaqSection'
 
 export const metadata: Metadata = pageMetadata({
@@ -17,7 +18,7 @@ export const metadata: Metadata = pageMetadata({
 })
 
 const next = [
-  { title: 'You reach out', body: `Email or LinkedIn. I reply personally within ${site.promises.replyWithinBusinessHours} hours.` },
+  { title: 'You reach out', body: `The form, email or LinkedIn. I reply personally within ${site.promises.replyWithinBusinessHours} hours.` },
   { title: 'NDA and scoping', body: 'An NDA first if you need one, then a short call on your product, roles, environments and deadline.' },
   { title: 'Written scope', body: 'Targets, rules of engagement, test window and deliverables, agreed in writing before any testing.' },
   { title: 'Testing and report', body: 'Manual-first testing, critical issues flagged the same day, then a full report and one retest.' },
@@ -63,7 +64,11 @@ export default function Page() {
       <section aria-label="Contact options" className="pb-20">
         <div className="container-site grid grid-cols-1 gap-8 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <h2 className="mb-5 font-display text-xl font-semibold text-text-0">Reach me directly</h2>
+            <h2 id="form" className="mb-5 scroll-mt-28 font-display text-xl font-semibold text-text-0">
+              Tell me what you need tested
+            </h2>
+            <ContactForm />
+            <h2 className="mt-12 mb-5 font-display text-xl font-semibold text-text-0">Or reach me directly</h2>
             <ContactChannels />
             <p className="mt-6 text-sm leading-relaxed text-text-2">
               Reporting a vulnerability you found on this site? See the{' '}

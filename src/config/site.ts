@@ -133,7 +133,7 @@ export const site = {
 
   email: {
     /** [CONFIRM] public contact inbox (docs/FACTS.md) */
-    general: 'namdaskunaal@gmail.com',
+    general: 'kunaalnamdas@gmail.com',
     /** Used in /.well-known/security.txt and /responsible-disclosure */
     security: null as string | null,
   },

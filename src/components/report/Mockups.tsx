@@ -157,7 +157,7 @@ export function PocMockup({ mockup, caption }: { mockup: Mockup; caption: string
       break
     case 'chat':
       body = (
-        <Window title="Support assistant · dashboard widget">
+        <Window title={mockup.title ?? 'Support assistant · dashboard widget'}>
           <div className="space-y-3 p-4">
             {mockup.messages.map((msg, i) => (
               <p
@@ -174,6 +174,22 @@ export function PocMockup({ mockup, caption }: { mockup: Mockup; caption: string
               </p>
             ))}
           </div>
+        </Window>
+      )
+      break
+    case 'terminal':
+      body = (
+        <Window title={mockup.title}>
+          <pre
+            className="overflow-x-auto p-4 font-mono text-[0.72rem] leading-relaxed whitespace-pre"
+            tabIndex={0}
+          >
+            {mockup.lines.map((line, i) => (
+              <span key={i} className={cn('block', line.startsWith('$') ? 'text-red-300' : 'text-text-1')}>
+                <Redacted text={line || ' '} />
+              </span>
+            ))}
+          </pre>
         </Window>
       )
       break

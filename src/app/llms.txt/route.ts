@@ -4,6 +4,7 @@ import { projects } from '@/data/projects'
 import { getPosts } from '@/lib/blog'
 import { getCaseStudies } from '@/lib/content'
 import { absoluteUrl } from '@/lib/utils'
+import { sampleReports, reportPath } from '@/data/sample-reports'
 
 export const dynamic = 'force-static'
 
@@ -62,7 +63,8 @@ ${cases.map((c) => link(c.title, `/case-studies/${c.slug}`, c.description)).join
 
 ${link('Glossary', '/glossary', 'AI security, red team and pentest terms in plain English')}
 ${link('Security checklists', '/resources/security-checklists', 'LLM, web app, API and cloud checklists')}
-${link('Sample report', '/resources/sample-security-report', 'a full example pentest report, free to read online')}
+${link('Sample reports', '/resources/sample-security-report', 'one full example VAPT report per service, free to read online, PDF on request')}
+${sampleReports.map((r) => link(`Sample ${r.service} report`, reportPath(r.slug), r.tagline)).join('\n')}
 ${link('Blog RSS', '/blog/rss.xml', 'feed of every post')}
 ${link('Sitemap', '/sitemap.xml', 'every indexable URL')}
 `

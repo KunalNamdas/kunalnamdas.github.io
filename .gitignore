@@ -23,3 +23,6 @@ npm-debug.log*
 # Personal photo from the old static site: kept locally, never published
 docs/archive/static-v1/assets/img/kunal-namdas*
 docs/archive/static-v1/assets/img/og-home.jpg
+
+# Built by scripts/build-pdfs.mjs before next build
+/public/reports/
