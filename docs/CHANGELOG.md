@@ -2,6 +2,39 @@
 
 Phase plan: [KUNAL-WEB-PLAN.md](KUNAL-WEB-PLAN.md) · Facts to confirm: [FACTS.md](FACTS.md)
 
+## Phase 8: Launch (2026-12-19)
+
+The site is live at **https://kunalnamdas.github.io**.
+
+### What happened
+
+- New public repo `KunalNamdas/kunalnamdas.github.io`; `main` holds Phases 1–7.
+- `.github/workflows/deploy.yml`: every push to `main` runs `npm ci`, `tsc`,
+  `npm run build` and deploys `out/` to GitHub Pages. Pages is set to the
+  "GitHub Actions" source (GitHub had switched on the legacy Jekyll mode on its own;
+  that build was cancelled).
+- First deploy took 1m16s. All 61 sitemap URLs, `/llms.txt`, `/robots.txt`,
+  OG images and the Google verification file return 200; unknown paths return the 404 page.
+- Old repo `KunalNamdas/kunaalnamdas`:
+  - Its original site is backed up on the `legacy` branch (same commit as the old `main`).
+  - `main` now holds only a redirect page (`index.html` and `404.html`, with `noindex`
+    and a canonical pointing at the new site) plus a README.
+  - `profile.jpg`, `sitemap.xml` and `robots.txt` were removed from `main`.
+  - The photo is gone from the live site (404), but it is still in the
+    `legacy` branch and the old git history, because the repo stays public.
+  - Repo description and homepage now point to the new site.
+
+### Search Console (to do, needs your Google login)
+
+1. Open https://search.google.com/search-console, then Add property, then **URL prefix**, and enter
+   `https://kunalnamdas.github.io/`.
+2. Choose the **HTML file** method. `google4e7921fab3c248c2.html` is already live at the root,
+   so if Google shows that same file name, just click **Verify**. If it shows a different
+   name, send it over and it gets added to `public/`.
+3. Sitemaps: submit `sitemap.xml`.
+4. URL Inspection: request indexing for `/`, `/ai-security`, `/about` and `/blog`.
+5. Optional: Bing Webmaster Tools can import the property from Search Console.
+
 ## Phase 7: SEO final pass (2026-12-19)
 
 Branch `phase-7/seo-final`. An audit of every built page found the site
