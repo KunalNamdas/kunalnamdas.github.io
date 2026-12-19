@@ -483,7 +483,7 @@ export function RelatedRail({
 /** Sticky in-page nav. */
 export function OnThisPage({ items }: { items: [string, string][] }) {
   return (
-    <nav aria-label="On this page" className="sticky top-[var(--header-h)] z-30 border-y border-line bg-bg-0/85 backdrop-blur-md">
+    <nav aria-label="On this page" className="sticky top-[var(--header-h)] z-30 border-y border-line bg-bg-0/95 lg:bg-bg-0/85 lg:backdrop-blur-md">
       <ul className="container-site flex gap-1 overflow-x-auto py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {items.map(([id, label]) => (
           <li key={id} className="shrink-0">

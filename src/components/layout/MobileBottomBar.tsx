@@ -10,7 +10,7 @@ export function MobileBottomBar() {
   const pathname = usePathname()
   if (pathname === '/contact') return null
   return (
-    <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-bg-0/90 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl lg:hidden">
+    <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-bg-0/[0.97] pb-[env(safe-area-inset-bottom)] lg:hidden">
       <div className="flex h-14 items-stretch">
         <a href={mailtoLink('Security engagement enquiry')} className="flex flex-1 items-center justify-center gap-2 text-sm font-medium text-text-0">
           <Icon name="mail" className="h-4 w-4 text-red-400" /> Email

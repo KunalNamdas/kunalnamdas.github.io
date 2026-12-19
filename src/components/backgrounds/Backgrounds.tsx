@@ -24,7 +24,7 @@ export function RedGlow({ className, intensity = 0.35 }: { className?: string; i
   return (
     <div
       aria-hidden
-      className={cn('pointer-events-none absolute rounded-full blur-3xl', className)}
+      className={cn('pointer-events-none absolute rounded-full lg:blur-3xl', className)}
       style={{ background: `radial-gradient(closest-side, rgb(225 6 0 / ${intensity}), transparent)` }}
     />
   )

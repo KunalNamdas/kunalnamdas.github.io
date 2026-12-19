@@ -19,14 +19,39 @@ export function SmoothScroll() {
     let cancelled = false
     const idle = window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 1500))
     const cancelIdle = window.cancelIdleCallback ?? window.clearTimeout
+    // Sections with content-visibility: auto start at an estimated height, so an anchor
+    // target can move while Lenis scrolls past them. Remember the clicked hash and,
+    // once the scroll ends (real heights now known), settle on the target once more.
+    let lastHash = ''
+    let settling = false
+    const onClick = (e: MouseEvent) => {
+      const a = (e.target as Element | null)?.closest?.('a[href^="#"]')
+      if (a) lastHash = a.getAttribute('href') ?? ''
+    }
+    document.addEventListener('click', onClick, true)
     const handle = idle(() => {
       import('lenis').then(({ default: Lenis }) => {
         if (cancelled) return
-        setLenis(new Lenis({ duration: 1.1, easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), anchors: true, autoRaf: true }))
+        const settle = (lenis: InstanceType<typeof Lenis>) => {
+          if (settling || lastHash.length < 2) return
+          const el = document.getElementById(decodeURIComponent(lastHash.slice(1)))
+          if (!el) return
+          settling = true
+          lenis.scrollTo(el, { duration: 0.35, onComplete: () => (settling = false) })
+        }
+        setLenis(
+          new Lenis({
+            duration: 1.1,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            anchors: { onComplete: settle },
+            autoRaf: true,
+          }),
+        )
       })
     })
     return () => {
       cancelled = true
+      document.removeEventListener('click', onClick, true)
       cancelIdle(handle)
       getLenis()?.destroy()
       setLenis(null)

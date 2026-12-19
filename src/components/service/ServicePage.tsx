@@ -113,7 +113,7 @@ export function ServicePage({ s }: { s: ServiceContent }) {
       </section>
 
       {/* ───────── On this page ───────── */}
-      <nav aria-label="On this page" className="sticky top-[var(--header-h)] z-30 border-y border-line bg-bg-0/85 backdrop-blur-md">
+      <nav aria-label="On this page" className="sticky top-[var(--header-h)] z-30 border-y border-line bg-bg-0/95 lg:bg-bg-0/85 lg:backdrop-blur-md">
         <ul className="container-site flex gap-1 overflow-x-auto py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {tocFor(s).map(([id, label]) => (
             <li key={id} className="shrink-0">
@@ -204,7 +204,7 @@ export function ServicePage({ s }: { s: ServiceContent }) {
       {s.extras?.includes('ai-expertise') && <AiExpertise />}
 
       {/* ───────── Why it matters ───────── */}
-      <section aria-labelledby="risk" className="scroll-mt-32 border-t border-line py-20 md:py-24">
+      <section aria-labelledby="risk" className="cv-auto scroll-mt-32 border-t border-line py-20 md:py-24">
         <div className="container-site">
           <H2 id="risk" eyebrow="Why it matters" description={s.risks.intro}>
             {s.risks.title}
@@ -224,7 +224,7 @@ export function ServicePage({ s }: { s: ServiceContent }) {
       </section>
 
       {/* ───────── What I test ───────── */}
-      <section aria-labelledby="scope" className="scroll-mt-32 border-t border-line bg-bg-1 py-20 md:py-24">
+      <section aria-labelledby="scope" className="cv-auto scroll-mt-32 border-t border-line bg-bg-1 py-20 md:py-24">
         <div className="container-site">
           <H2 id="scope" eyebrow="What I test" description={s.checklist.intro}>
             {s.checklist.title}
@@ -249,7 +249,7 @@ export function ServicePage({ s }: { s: ServiceContent }) {
 
       {/* ───────── Attack scenarios ───────── */}
       {s.scenarios && (
-        <section aria-labelledby="scenarios" className="scroll-mt-32 border-t border-line py-20 md:py-24">
+        <section aria-labelledby="scenarios" className="cv-auto scroll-mt-32 border-t border-line py-20 md:py-24">
           <div className="container-site">
             <H2
               id="scenarios"
@@ -302,7 +302,7 @@ export function ServicePage({ s }: { s: ServiceContent }) {
 
       {s.extras?.includes('network-compare') && <NetworkCompare />}
       {s.extras?.includes('owasp-grid') && (
-        <section aria-labelledby="owasp-title" className="border-t border-line py-20 md:py-24">
+        <section aria-labelledby="owasp-title" className="cv-auto border-t border-line py-20 md:py-24">
           <div className="container-site">
             <H2
               id="owasp-title"
@@ -320,7 +320,7 @@ export function ServicePage({ s }: { s: ServiceContent }) {
       {s.extras?.includes('playground') && <PlaygroundSection />}
 
       {/* ───────── Methodology ───────── */}
-      <section aria-labelledby="method" className="scroll-mt-32 border-t border-line py-20 md:py-24">
+      <section aria-labelledby="method" className="cv-auto scroll-mt-32 border-t border-line py-20 md:py-24">
         <div className="container-site grid grid-cols-1 gap-12 lg:grid-cols-12">
           <div className="min-w-0 lg:col-span-5">
             <H2 id="method" eyebrow="Methodology" description={s.methodology.intro}>
@@ -357,7 +357,7 @@ export function ServicePage({ s }: { s: ServiceContent }) {
       </section>
 
       {/* ───────── Tools ───────── */}
-      <section aria-labelledby="tools-title" className="border-t border-line bg-bg-1 py-16 md:py-20">
+      <section aria-labelledby="tools-title" className="cv-auto border-t border-line bg-bg-1 py-16 md:py-20">
         <div className="container-site">
           <H2 id="tools-title" eyebrow="Tooling" description={s.tools.intro}>
             Tools are the start. I do the finding.
@@ -375,7 +375,7 @@ export function ServicePage({ s }: { s: ServiceContent }) {
       </section>
 
       {/* ───────── Deliverables ───────── */}
-      <section aria-labelledby="deliverables" className="scroll-mt-32 border-t border-line py-20 md:py-24">
+      <section aria-labelledby="deliverables" className="cv-auto scroll-mt-32 border-t border-line py-20 md:py-24">
         <div className="container-site grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
           <div className="min-w-0 lg:col-span-6">
             <H2 id="deliverables" eyebrow="Deliverables" description={s.deliverables.intro}>
@@ -404,7 +404,7 @@ export function ServicePage({ s }: { s: ServiceContent }) {
       </section>
 
       {/* ───────── Timeline ───────── */}
-      <section aria-labelledby="timeline" className="scroll-mt-32 border-t border-line bg-bg-1 py-20 md:py-24">
+      <section aria-labelledby="timeline" className="cv-auto scroll-mt-32 border-t border-line bg-bg-1 py-20 md:py-24">
         <div className="container-site">
           <H2 id="timeline" eyebrow="Timeline" description={s.timeline.intro}>
             {s.timeline.title}
@@ -422,7 +422,7 @@ export function ServicePage({ s }: { s: ServiceContent }) {
       </section>
 
       {/* ───────── Engagement models ───────── */}
-      <section aria-labelledby="engage" className="scroll-mt-32 border-t border-line py-20 md:py-24">
+      <section aria-labelledby="engage" className="cv-auto scroll-mt-32 border-t border-line py-20 md:py-24">
         <div className="container-site">
           <H2 id="engage" eyebrow="Engagement models" description={s.engagement.intro}>
             Buy it the way that fits your release cycle
@@ -445,7 +445,7 @@ export function ServicePage({ s }: { s: ServiceContent }) {
       </section>
 
       {/* ───────── Compliance ───────── */}
-      <section aria-labelledby="compliance-title" className="border-t border-line bg-bg-1 py-20 md:py-24">
+      <section aria-labelledby="compliance-title" className="cv-auto border-t border-line bg-bg-1 py-20 md:py-24">
         <div className="container-site">
           <H2 id="compliance-title" eyebrow={s.category === 'AI security' ? 'Frameworks' : 'Compliance'} description={s.compliance.intro}>
             {s.category === 'AI security' ? 'Frameworks this testing supports' : 'Evidence your auditor will accept'}
@@ -471,7 +471,7 @@ export function ServicePage({ s }: { s: ServiceContent }) {
       </section>
 
       {/* ───────── Case study + related ───────── */}
-      <section aria-labelledby="related-title" className="border-t border-line py-20 md:py-24">
+      <section aria-labelledby="related-title" className="cv-auto border-t border-line py-20 md:py-24">
         <div className="container-site grid grid-cols-1 gap-8 lg:grid-cols-12">
           {s.caseStudy && (
             <div className="min-w-0 lg:col-span-6">

@@ -79,7 +79,7 @@ export function Header() {
         className={cn(
           'fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-300',
           scrolled || openIdx !== null
-            ? 'border-b border-line/80 bg-bg-0/75 backdrop-blur-xl backdrop-saturate-150'
+            ? 'border-b border-line/80 bg-bg-0/95 lg:bg-bg-0/75 lg:backdrop-blur-xl lg:backdrop-saturate-150'
             : 'border-b border-transparent bg-transparent',
         )}
       >

@@ -41,6 +41,29 @@ motion under 4x CPU throttling); canvas effects already pause off-screen and
 under reduced motion. Cutting further means reducing motion, which is a design
 decision left open.
 
+#### Performance follow-up
+
+The first Lighthouse numbers above (74 and 66) were taken right after a build,
+while the machine was still busy; quiet re-runs gave 95–98 (home) and 89–95
+(`/ai-security`). Two changes then cut the remaining main-thread and GPU work
+without changing the motion:
+
+- Service pages (all 19, including `/ai-security`): sections below the fold use
+  `cv-auto` (`content-visibility: auto`), as the home page already did. Initial
+  layout drops from about 2,340 to 1,090 objects.
+- Below the `lg` breakpoint, the fixed header, mobile bottom bar and sticky
+  "On this page" bars use a 95–97% opaque background instead of
+  `backdrop-filter` blur, and `RedGlow` drops its extra 64px blur (its radial
+  gradient already fades). Desktop is unchanged.
+- `SmoothScroll`: after an in-page anchor scroll, Lenis settles on the target
+  again, because `cv-auto` sections only learn their real height as they pass
+  (the FAQ link had landed 307px past its heading).
+
+Result on `/ai-security`, 5 runs: 97, 95, 97, 97, 89 (median 97; TBT about
+190 ms). Main-thread work fell from about 1.36 s to 0.8 s and GPU work from
+4.5 s to 2.7 s. Home: 98 and 97 on a quiet machine. Runs taken while the
+machine was busy still drop to about 70.
+
 ## Phase 6: Blog and resources (2026-12-19)
 
 Branch `phase-6/blog-resources`. Five new long-form posts (three AI security,
