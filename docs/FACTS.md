@@ -11,7 +11,7 @@ Website pe sirf wahi jayega jo yahan **✅ confirmed** hai.
 - ✅ X: https://x.com/kunaalnamdas
 - ✅ Instagram: https://instagram.com/computer.comrades
 - ✅ Location: Maharashtra (GitHub profile); Pune (profile README) ⚠️ site pe kaunsa?
-- ✅ Email: kunaalnamdas@gmail.com (Kunal, 2026-12-20). Site contact + form submissions go here. ⏳ FormSubmit activation: Kunal submits the form once after launch and clicks "Activate Form" in the email.
+- ✅ Email: kunaalnamdas@gmail.com (Kunal, 2026-12-20). Site contact + form submissions go here. ✅ Forms send through Kunal's Google Apps Script (deployed by Kunal, 2026-12-20); mail goes from kunaalnamdas@gmail.com.
 - ✅ Photo: provided 2026-12-19
 
 ## Positioning (from user brief)

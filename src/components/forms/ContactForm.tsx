@@ -56,6 +56,7 @@ export function ContactForm({
         Message: message.trim(),
       },
       honey,
+      { kind: 'enquiry', name: name.trim() },
     )
     setState(res.ok ? 'sent' : 'failed')
   }

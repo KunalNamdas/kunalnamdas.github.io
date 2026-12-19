@@ -14,7 +14,7 @@ Phase plan: [KUNAL-WEB-PLAN.md](KUNAL-WEB-PLAN.md) · Facts to confirm: [FACTS.m
 | Each service page links to its own sample report + PDF | service pages | `src/components/service/ServicePage.tsx` |
 | Site email is now kunaalnamdas@gmail.com; privacy page mentions FormSubmit | everywhere, `/privacy` | `src/config/site.ts`, `src/app/privacy/page.tsx` |
 
-**One-time step for Kunal:** after this goes live, submit the contact form once yourself. FormSubmit sends an "Activate Form" email to kunaalnamdas@gmail.com; click the button in it. Until then submissions are held, not delivered.
+**Update (2026-12-20):** FormSubmit's activation page failed (500), so forms now post to a Google Apps Script in Kunal's own account (`scripts/gmail-form-mailer.gs`). It emails the lead to Kunal (reply goes to the visitor) and sends the visitor a thank-you from kunaalnamdas@gmail.com as "Kunal Namdas" (download forms include the PDF link). Limits: one thank-you per address per 6 hours, 40 thank-yous and 60 leads a day. To change the script: edit it at script.google.com, then Deploy → Manage deployments → Edit → New version (the URL stays the same).
 
 ## Photos, review screenshots and client video (2026-12-19)
 

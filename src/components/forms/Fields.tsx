@@ -58,7 +58,7 @@ export function Select(props: ComponentProps<'select'>) {
   )
 }
 
-/** Hidden from people, filled by bots: submissions with a value are dropped by FormSubmit. */
+/** Hidden from people, filled by bots: the mail script sends nothing when it has a value. */
 export function Honeypot({ value, onChange }: { value: string; onChange: (v: string) => void }) {
   return (
     <div aria-hidden className="absolute h-0 w-0 overflow-hidden opacity-0">

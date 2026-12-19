@@ -2,11 +2,18 @@ import { site } from '@/config/site'
 
 /**
  * Form delivery for a static site (GitHub Pages has no server).
- * Submissions go through FormSubmit (formsubmit.co), which emails them to
- * site.email.general. The first submission triggers a one-time "Activate
- * form" email to that inbox; after one click, every submission arrives.
+ *
+ * Primary: a Google Apps Script web app in Kunal's own Google account
+ * (scripts/gmail-form-mailer.gs). It emails the lead to Kunal and sends the
+ * visitor a thank-you FROM kunaalnamdas@gmail.com as "Kunal Namdas".
+ * Paste its Web app URL (…/exec) below.
+ *
+ * Fallback while the URL is empty: FormSubmit (formsubmit.co).
  */
-export const FORM_ENDPOINT = `https://formsubmit.co/ajax/${site.email.general}`
+export const APPS_SCRIPT_URL =
+  'https://script.google.com/macros/s/AKfycbw8lufXbq9pMxjbUpjK8Kkt9iI7YE55Fsh9xm0CY-9HcMlq-m9Xx_spOO4qTF-A_H8WcA/exec'
+
+const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${site.email.general}`
 
 /** Services a visitor can tick. Ids are stable; labels are what the email shows. */
 export const serviceOptions = [
@@ -40,28 +47,45 @@ export const reportService: Record<string, ServiceId> = {
 
 export type LeadResult = { ok: true } | { ok: false; reason: 'network' | 'rejected'; message?: string }
 
+export type LeadMeta = { kind: 'enquiry' | 'download'; name: string; report?: string }
+
 /**
  * Send a lead. `fields` become rows in the email (keys are shown as labels).
- * `email` becomes the reply-to, so replying to the email answers the visitor.
+ * `fields.email` becomes the reply-to, so replying to the email answers the visitor.
  */
 export async function sendLead(
   subject: string,
   fields: Record<string, string>,
-  honeypot = '',
+  honeypot: string,
+  meta: LeadMeta,
 ): Promise<LeadResult> {
+  const page = typeof window !== 'undefined' ? window.location.href : ''
   try {
-    const res = await fetch(FORM_ENDPOINT, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({
-        ...fields,
-        _subject: subject,
-        _template: 'table',
-        _captcha: 'false',
-        _honey: honeypot,
-        Page: typeof window !== 'undefined' ? window.location.href : '',
-      }),
-    })
+    const res = APPS_SCRIPT_URL
+      ? // text/plain keeps this a "simple" request (no CORS preflight, which Apps Script cannot answer)
+        await fetch(APPS_SCRIPT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            subject,
+            email: fields.email,
+            botcheck: honeypot,
+            ...meta,
+            fields: { ...fields, Page: page },
+          }),
+        })
+      : await fetch(FORMSUBMIT_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            ...fields,
+            _subject: subject,
+            _template: 'table',
+            _captcha: 'false',
+            _honey: honeypot,
+            Page: page,
+          }),
+        })
     const data = (await res.json().catch(() => ({}))) as { success?: string | boolean; message?: string }
     if (res.ok && String(data.success) === 'true') return { ok: true }
     return { ok: false, reason: 'rejected', message: data.message }

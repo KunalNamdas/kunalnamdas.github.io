@@ -69,6 +69,7 @@ export function ReportDownload({
           .join(', '),
       },
       honey,
+      { kind: 'download', name: name.trim(), report: slug },
     )
     download()
     setState('done')
