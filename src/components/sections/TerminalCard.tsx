@@ -2,7 +2,7 @@ import { Typewriter } from '@/components/motion/Typewriter'
 import { LiveBadge } from '@/components/ui/Badge'
 import { cn } from '@/lib/utils'
 
-/** Hero terminal card: types a fictional scan and streams findings by severity. */
+/** Hero terminal card: types a fictional LLM probe and streams findings by severity. */
 export function TerminalCard({ className }: { className?: string }) {
   return (
     <div
@@ -15,21 +15,21 @@ export function TerminalCard({ className }: { className?: string }) {
         <span className="h-2.5 w-2.5 rounded-full bg-red-500" />
         <span className="h-2.5 w-2.5 rounded-full bg-line-strong" />
         <span className="h-2.5 w-2.5 rounded-full bg-line-strong" />
-        <span className="ml-2 truncate font-mono text-[0.7rem] text-text-2">kunal · engagement KN-DEMO</span>
+        <span className="ml-2 truncate font-mono text-[0.7rem] text-text-2">kunal · llm-engagement KN-DEMO</span>
         <LiveBadge className="ml-auto px-2 text-[0.6rem]" label="Live" />
       </div>
       <Typewriter
-        className="min-h-[13.5rem] p-4 text-[0.72rem] leading-6 sm:text-[0.78rem]"
-        speed={34}
+        className="min-h-[14.5rem] p-4 text-[0.7rem] leading-6 sm:text-[0.76rem]"
+        speed={32}
         loop
         lines={[
-          { text: '$ kn-recon --target api.client.com', className: 'text-text-0' },
-          { text: '› mapping 52 endpoints · 4 user roles', className: 'text-text-2', instant: true, pause: 450 },
-          { text: '[CRITICAL] BOLA  GET /v2/loans/{id}', className: 'text-[#ff4d4d]', instant: true, pause: 380 },
-          { text: '[HIGH]     JWT signature not verified', className: 'text-sev-high', instant: true, pause: 380 },
-          { text: '[MEDIUM]   No rate limit on /otp/verify', className: 'text-sev-medium', instant: true, pause: 380 },
-          { text: '[LOW]      Verbose stack traces', className: 'text-[#6ea8ff]', instant: true, pause: 450 },
-          { text: '✓ 4 findings manually verified · report ready', className: 'text-success', instant: true, pause: 2600 },
+          { text: '$ kn-llm-probe --target chat.client.ai', className: 'text-text-0' },
+          { text: '› 3 tools · RAG over docs · 2 MCP servers', className: 'text-text-2', instant: true, pause: 450 },
+          { text: '[CRITICAL] Indirect prompt injection via PDF', className: 'text-[#ff4d4d]', instant: true, pause: 380 },
+          { text: '[HIGH]     Agent tool call exfiltrates tickets', className: 'text-sev-high', instant: true, pause: 380 },
+          { text: '[HIGH]     System prompt + API key disclosed', className: 'text-sev-high', instant: true, pause: 380 },
+          { text: '[MEDIUM]   No limit on /chat token spend', className: 'text-sev-medium', instant: true, pause: 450 },
+          { text: '✓ mapped: LLM01 · LLM02 · LLM06 · LLM07 · LLM10', className: 'text-success', instant: true, pause: 2600 },
         ]}
       />
       <p className="border-t border-line px-4 py-2 font-mono text-[0.6rem] text-text-2">Illustrative demo · fictional target</p>

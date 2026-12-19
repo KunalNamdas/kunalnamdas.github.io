@@ -56,7 +56,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* Preloader runs once per session, only on the first page load */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{var d=document.documentElement;if(sessionStorage.getItem('kn-pre'))d.classList.add('kn-pre-skip');else{sessionStorage.setItem('kn-pre','1');setTimeout(function(){d.classList.add('kn-pre-skip')},1400)}}catch(e){}`,
+            __html: `try{var d=document.documentElement;if(sessionStorage.getItem('kn-pre'))d.classList.add('kn-pre-skip');else{sessionStorage.setItem('kn-pre','1');setTimeout(function(){d.classList.add('kn-pre-skip')},1500)}}catch(e){}`,
           }}
         />
         <a

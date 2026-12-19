@@ -67,13 +67,13 @@ export function ProcessTimeline() {
     <section ref={root} id="process" aria-labelledby="process-title" className="relative border-y border-line bg-bg-1">
       <div ref={pin} className="relative overflow-hidden py-20 md:py-28 lg:flex lg:h-svh lg:flex-col lg:justify-center lg:py-0">
         <div className="container-site">
-          <Eyebrow>How we work</Eyebrow>
+          <Eyebrow>How I work</Eyebrow>
           <div className="mt-4 flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
             <h2 id="process-title" className="max-w-2xl text-3xl font-bold md:text-5xl">
               Seven steps. No black box.
             </h2>
             <p className="max-w-md text-text-1">
-              From the first call to the evidence your auditor needs. You always know what we are testing, what we found and what is fixed.
+              From the first call to verified fixes. You always know what I am testing, what I found and what is fixed.
             </p>
           </div>
         </div>

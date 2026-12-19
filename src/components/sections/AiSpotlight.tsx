@@ -6,7 +6,7 @@ import { PromptPlayground } from '@/components/mockups/PromptPlayground'
 import { Scramble } from '@/components/motion/Scramble'
 import { Reveal } from '@/components/motion/Reveal'
 
-/** Section 8.6: AI/LLM security spotlight with a mini Prompt Injection Playground. */
+/** AI/LLM security spotlight with a mini Prompt Injection Playground. */
 export function AiSpotlight() {
   return (
     <section aria-labelledby="ai-title" className="relative overflow-hidden border-y border-line bg-bg-1 py-20 md:py-28">
@@ -15,13 +15,13 @@ export function AiSpotlight() {
       <div className="container-site relative">
         <div className="grid gap-12 lg:grid-cols-12">
           <Reveal className="lg:col-span-4">
-            <Eyebrow>AI & LLM security</Eyebrow>
+            <Eyebrow>Try it: prompt injection</Eyebrow>
             <h2 id="ai-title" className="mt-4 text-3xl font-bold md:text-5xl">
               Your AI can be talked into a <Scramble text="breach" className="text-red-400" />.
             </h2>
             <p className="mt-5 text-lg leading-relaxed text-text-1">
               Chatbots, copilots and agents follow instructions, including ones hidden in a document, an email or a web page.
-              We test LLM features the way attackers do, against the OWASP Top 10 for LLM Applications.
+              I test LLM features the way attackers do, against the OWASP Top 10 for LLM Applications. Try the playground: attack the bot, then switch the fix on.
             </p>
             <ul className="mt-6 space-y-2 text-[0.95rem] text-text-1">
               {['Direct and indirect prompt injection', 'Data leakage through RAG and vector stores', 'Tool, agent and MCP permission abuse', 'System prompt and secret extraction'].map((t) => (

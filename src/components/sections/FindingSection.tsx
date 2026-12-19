@@ -12,7 +12,7 @@ export function FindingSection() {
           <SectionHeading
             eyebrow="What a finding looks like"
             title={<span id="finding-title">Proof. Fix. Retest. Every time.</span>}
-            description="No vague “consider improving access controls”. Every finding shows exactly how we got in, what it means for the business, the code-level fix, and our verification that the fix works."
+            description="No vague “consider improving access controls”. Every finding shows exactly how I got in, what it means for the business, the code-level fix, and my verification that the fix works."
           />
           <ul className="mt-8 space-y-3 text-text-1">
             {['Reproducible steps with request/response evidence', 'Business impact your leadership understands', 'Fix guidance your developers can ship today', 'Retest status your auditors can rely on'].map((t) => (

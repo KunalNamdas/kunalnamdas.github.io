@@ -42,7 +42,7 @@ export function CaseStudyCarousel() {
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
             <Eyebrow>Case studies</Eyebrow>
-            <h2 id="cases-title" className="mt-4 max-w-2xl text-3xl font-bold md:text-5xl">What we find, and how it gets fixed</h2>
+            <h2 id="cases-title" className="mt-4 max-w-2xl text-3xl font-bold md:text-5xl">What I find, and how it gets fixed</h2>
             <p className="mt-4 max-w-2xl text-sm text-text-2">
               Illustrative engagements, anonymised and representative of typical findings. Not attributable to any specific client.
             </p>

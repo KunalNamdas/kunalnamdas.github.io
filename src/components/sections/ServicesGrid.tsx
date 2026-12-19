@@ -9,16 +9,16 @@ import { MockupChat } from '@/components/mockups/MockupChat'
 import { ServiceIcon } from './ServiceIcon'
 import { cn } from '@/lib/utils'
 
-/** Section 8.5: services grid with spotlight cards, border beam and a wide AI/LLM card. */
+/** Services grid: AI & LLM security first, with spotlight cards and a wide LLM card. */
 export function ServicesGrid() {
   return (
     <section id="services" aria-labelledby="services-title" className="relative py-20 md:py-28">
       <div className="container-site">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <SectionHeading
-            eyebrow="What we test"
-            title={<span id="services-title">Penetration testing for everything you ship</span>}
-            description="Web, API, mobile, cloud, network and AI. Each engagement is led by a human tester who understands how your product makes money."
+            eyebrow="What I test"
+            title={<span id="services-title">From the prompt down to the domain controller</span>}
+            description="AI and LLM security first, then red teaming, then web, API, network and cloud. Every engagement is hands-on and led by the person you talk to."
           />
           <Link href="/cybersecurity" className="group inline-flex shrink-0 items-center gap-2 text-sm font-medium text-text-0 hover:text-red-400">
             All services <Icon name="arrow" className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -61,7 +61,7 @@ export function ServicesGrid() {
             <Link href="/cybersecurity" className="flex h-full min-h-40 flex-col justify-between rounded-2xl border border-dashed border-line-strong p-6 transition-colors hover:border-red-400/60">
               <span className="font-mono text-xs tracking-[0.2em] text-text-2 uppercase">More</span>
               <span className="flex items-center gap-2 font-display text-xl font-semibold text-text-0">
-                Red teaming, vCISO and more <Icon name="arrow" className="h-5 w-5" />
+                Mobile, code review and more <Icon name="arrow" className="h-5 w-5" />
               </span>
             </Link>
           </StaggerItem>

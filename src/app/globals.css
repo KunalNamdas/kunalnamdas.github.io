@@ -375,6 +375,24 @@ html.lenis body {
   }
 }
 
+/* AI attack-surface packet: falls down the layer stack */
+@keyframes packet-fall {
+  0% {
+    top: 0;
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    top: 100%;
+    opacity: 0;
+  }
+}
+
 @keyframes dash-flow {
   to {
     stroke-dashoffset: -12;

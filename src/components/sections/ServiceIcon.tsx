@@ -79,6 +79,37 @@ export function ServiceIcon({ name, className }: { name: ServiceCard['icon']; cl
           <path d="M36 7.5v3M36 12.5v.01" stroke="var(--red-400)" />
         </g>
       )}
+      {name === 'target' && (
+        <g {...common}>
+          <circle cx="24" cy="24" r="16" className="text-line-strong" stroke="currentColor" />
+          <circle cx="24" cy="24" r="9" />
+          <path d="M24 4v8M24 36v8M4 24h8M36 24h8" />
+          <circle cx="24" cy="24" r="2.5" fill="var(--red-400)" stroke="none" className="origin-center [transform-box:fill-box] group-hover:animate-[ping-soft_1.2s_ease-out_infinite]" />
+          <circle cx="24" cy="24" r="2.5" fill="var(--red-400)" stroke="none" />
+        </g>
+      )}
+      {name === 'agent' && (
+        <g {...common}>
+          <rect x="15" y="14" width="18" height="15" rx="4" />
+          <path d="M24 9v5M20 21h.01M28 21h.01" />
+          <circle cx="24" cy="8" r="1.6" fill="var(--red-400)" stroke="none" />
+          <path d="M15 22H9v14M33 22h6v14" className="text-line-strong" stroke="currentColor" />
+          <rect x="5" y="36" width="8" height="6" rx="1.5" />
+          <rect x="35" y="36" width="8" height="6" rx="1.5" stroke="var(--red-400)" className="transition-transform duration-500 [transform-box:fill-box] origin-center group-hover:scale-125" />
+          <path d="M20 34h8" stroke="var(--red-400)" strokeDasharray="2 2" className="group-hover:animate-[dash-flow_0.8s_linear_infinite]" />
+        </g>
+      )}
+      {name === 'database' && (
+        <g {...common}>
+          <ellipse cx="22" cy="11" rx="12" ry="4.5" />
+          <path d="M10 11v22c0 2.5 5.4 4.5 12 4.5M34 11v11" />
+          <path d="M10 22c0 2.5 5.4 4.5 12 4.5" className="text-line-strong" stroke="currentColor" />
+          <g className="transition-transform duration-500 group-hover:-translate-y-1">
+            <rect x="27" y="28" width="14" height="14" rx="2" stroke="var(--red-400)" />
+            <path d="M31 33h6M31 37h4" stroke="var(--red-400)" />
+          </g>
+        </g>
+      )}
     </svg>
   )
 }

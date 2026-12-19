@@ -4,8 +4,10 @@ import { faqs } from '@/data/home'
 import { Preloader } from '@/components/sections/Preloader'
 import { Hero } from '@/components/sections/Hero'
 import { ProofStrip } from '@/components/sections/ProofStrip'
-import { ServicesGrid } from '@/components/sections/ServicesGrid'
 import { AiSpotlight } from '@/components/sections/AiSpotlight'
+import { AiAttackSurface } from '@/components/sections/AiAttackSurface'
+import { AiExpertise } from '@/components/sections/AiExpertise'
+import { ServicesGrid } from '@/components/sections/ServicesGrid'
 import { ProcessTimeline } from '@/components/sections/ProcessTimeline'
 import { FindingSection } from '@/components/sections/FindingSection'
 import { AttackPath } from '@/components/sections/AttackPath'
@@ -24,20 +26,25 @@ export const metadata: Metadata = pageMetadata({
   ogImage: '/og/home.png',
 })
 
-/** Homepage. Full redesign lands in Phase 2 (docs/KUNAL-WEB-PLAN.md). */
+/**
+ * Homepage: AI & LLM security first (hero → playground → attack surface →
+ * expertise), then services and red teaming, then process and proof.
+ */
 export default function HomePage() {
   return (
     <>
       <Preloader />
       <Hero />
       <ProofStrip />
-      <ServicesGrid />
       <AiSpotlight />
+      <AiAttackSurface />
+      <AiExpertise />
+      <ServicesGrid />
+      {/* AttackPath and ProcessTimeline use ScrollTrigger: keep them outside cv-auto wrappers so skipped rendering cannot shift trigger positions */}
+      <AttackPath />
       <ProcessTimeline />
-      {/* Below ProcessTimeline (the only ScrollTrigger user), so skipped rendering cannot shift its trigger positions */}
       <div className="cv-auto">
         <FindingSection />
-        <AttackPath />
         <CaseStudyCarousel />
       </div>
       <div className="cv-auto">

@@ -20,7 +20,7 @@ function FaceBody({ face }: { face: Face }) {
     return (
       <div className="space-y-3">
         <p className="text-sm text-text-1">
-          Logged in as borrower A (owns loan <span className="font-mono text-text-0">48107</span>), we changed one number in the request:
+          Logged in as borrower A (owns loan <span className="font-mono text-text-0">48107</span>), I changed one number in the request:
         </p>
         <Code>
           <span className="text-text-0">GET /v2/loans/<span className="rounded bg-red-500/25 px-1 text-[#ff8a8a]">48213</span>/kyc HTTP/1.1</span>

@@ -2,6 +2,49 @@
 
 Phase plan: [KUNAL-WEB-PLAN.md](KUNAL-WEB-PLAN.md) · Facts to confirm: [FACTS.md](FACTS.md)
 
+## Phase 2: Home page redesign, AI-first (2026-12-19)
+
+Branch `phase-2/home-redesign`. The home page now leads with AI and LLM security
+(about two thirds of the page), then red teaming, then web, API, network and cloud
+pentesting. All copy is first person. Nothing is deployed.
+
+### Result
+
+- Home order: boot intro → hero → proof strip → prompt-injection playground →
+  AI attack surface → AI expertise → services → red team kill chain → process →
+  finding → case studies → why me → trust → resources → FAQ → final CTA.
+- `npm run build` passes, `tsc` is clean, lint has 0 errors. Desktop (1440) and
+  mobile (375) checked in the browser: no horizontal overflow, no 404s.
+
+### New files
+
+| File | What it does |
+| --- | --- |
+| `src/components/motion/RoleRotator.tsx` | Types and deletes roles after `whoami` in the hero (static under reduced motion) |
+| `src/components/sections/AiAttackSurface.tsx` | Interactive six-layer AI stack (inputs → guardrails → model → RAG → agents/MCP → data/cloud) with attacks, test approach and OWASP LLM IDs; auto-cycles, keyboard tabs |
+| `src/components/sections/AiExpertise.tsx` | Eight AI security specialities with framework tags, plus a self-declared focus split bar |
+
+### Changed files
+
+| File | Change |
+| --- | --- |
+| `src/data/home.ts` | Rewritten: AI-first services, attack layers, expertise, focus split, red team capabilities, first-person steps and FAQs; compliance frameworks and industries removed |
+| `src/app/page.tsx` | New section order, AI sections first |
+| `src/components/sections/Hero.tsx` | Availability pill, role rotator, new intro copy and trust list, "Explore AI Security" CTA |
+| `src/components/sections/TerminalCard.tsx` | Fictional LLM probe: prompt injection, tool-call exfiltration, prompt leak, token spend, mapped to OWASP LLM IDs |
+| `src/components/sections/Preloader.tsx` | Hacker boot intro: KN shield with cut mask, scan line and four boot lines (with the system-prompt joke), CSS only |
+| `src/app/layout.tsx` | Preloader removal timeout 1.4 s → 1.5 s |
+| `src/components/sections/AttackPath.tsx` | Now a red team kill chain (recon → initial access → Kerberoasting → lateral movement → Domain Admin) with fixes, capability chips and a red teaming link |
+| `src/components/sections/ServiceIcon.tsx` | New animated icons: target, agent, database |
+| `src/app/globals.css` | `packet-fall` keyframes for the attack-surface packet |
+| `ServicesGrid`, `AiSpotlight`, `ProcessTimeline`, `FindingSection`, `FindingShowcase`, `CaseStudyCarousel`, `FaqSection`, `WhyMe` | Copy moved to first person and AI-first wording |
+
+### Still placeholder or pending
+
+- The focus split (~65 / 20 / 15) is stated as how I spend engagement time; adjust it if you want other numbers.
+- Featured case studies are illustrative; their pages come back in Phase 5–6.
+- The `/ai-security/*` pages linked from the home page exist but get their full redesign in Phase 3.
+
 ## Phase 1: Foundation, rebrand and static export (2026-12-19)
 
 Branch `phase-1/rebrand-static-export`. The Zenforce company site becomes Kunal Namdas's

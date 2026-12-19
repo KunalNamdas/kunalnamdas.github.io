@@ -2,24 +2,26 @@
 
 import { useRef } from 'react'
 import { Eyebrow } from '@/components/ui/Section'
+import { Button } from '@/components/ui/Button'
+import { redTeamCapabilities } from '@/data/home'
 import { useLazyGsap } from '@/lib/gsap'
 
 const nodes = [
-  { label: 'Phishing email', sub: 'Entry point', body: 'A convincing invoice email lands in a finance inbox.', icon: 'M3 6h18v12H3zM3 6l9 7 9-7' },
-  { label: 'Laptop', sub: 'Foothold', body: 'One click runs a payload on a developer’s or employee’s machine.', icon: 'M5 6h14v9H5zM3 18h18' },
-  { label: 'Session', sub: 'Token theft', body: 'Browser session cookies are stolen. MFA is skipped entirely.', icon: 'M8 14a4 4 0 1 1 3-6.7L20 7v3h-2v2h-2v2h-3.3A4 4 0 0 1 8 14z' },
-  { label: 'Connected apps', sub: 'Lateral movement', body: 'Email, chat, code and cloud consoles trust that session.', icon: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z' },
-  { label: 'Business data', sub: 'Crown jewels', body: 'Customer PII, source code and payment records walk out.', icon: 'M5 6c0-1.7 3.1-3 7-3s7 1.3 7 3-3.1 3-7 3-7-1.3-7-3zM5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3' },
+  { label: 'Recon & OSINT', sub: 'Reconnaissance', body: 'Staff names, exposed services, leaked credentials and cloud footprint, mapped from the outside.', icon: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16 16l5 5' },
+  { label: 'Initial access', sub: 'Foothold', body: 'A phishing payload or an exposed VPN, RDP or app login gives a first foothold.', icon: 'M5 6h14v9H5zM3 18h18' },
+  { label: 'Kerberoasting', sub: 'Privilege escalation', body: 'Service tickets are cracked offline; a weak service account password unlocks admin rights.', icon: 'M8 14a4 4 0 1 1 3-6.7L20 7v3h-2v2h-2v2h-3.3A4 4 0 0 1 8 14z' },
+  { label: 'Lateral movement', sub: 'Spread', body: 'Reused credentials and flat networks carry the operator from host to host, unseen.', icon: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z' },
+  { label: 'Domain Admin', sub: 'Objective', body: 'Domain admin, then the crown jewels: source code, customer data, cloud consoles.', icon: 'M5 6c0-1.7 3.1-3 7-3s7 1.3 7 3-3.1 3-7 3-7-1.3-7-3zM5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3' },
 ]
 
-const fixes = ['Phishing simulation + reporting', 'EDR & hardening review', 'Session binding, short-lived tokens', 'Least-privilege SSO scopes', 'Segmentation, DLP & monitoring']
+const fixes = ['Attack-surface and credential-leak monitoring', 'MFA everywhere, EDR and phishing reporting', 'Strong service-account secrets, gMSA, AES-only Kerberos', 'Tiered admin model and segmentation', 'Detections for every technique, tested in a purple-team replay']
 
 function Graph({ vertical }: { vertical: boolean }) {
   const W = vertical ? 360 : 1000
   const H = vertical ? 860 : 300
   const pos = nodes.map((_, i) => (vertical ? { x: 90, y: 80 + i * 175 } : { x: 100 + i * 200, y: 120 }))
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full" role="img" aria-label="Attack path from a phishing email to business data, broken at each step by security controls">
+    <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full" role="img" aria-label="Red team kill chain from reconnaissance to domain admin, broken at each step by detections and fixes">
       {pos.slice(0, -1).map((p, i) => {
         const q = pos[i + 1]!
         const d = `M${p.x} ${p.y} L${q.x} ${q.y}`
@@ -61,7 +63,7 @@ function Graph({ vertical }: { vertical: boolean }) {
   )
 }
 
-/** Section 8.10: scroll-driven attack path; nodes light up, then testing breaks the chain. */
+/** Red team kill chain, scroll-driven: nodes light up, then detections and fixes break the chain. */
 export function AttackPath() {
   const root = useRef<HTMLElement>(null)
 
@@ -98,12 +100,12 @@ export function AttackPath() {
     <section ref={root} aria-labelledby="attack-title" className="relative overflow-hidden py-20 md:py-28">
       <div className="container-site">
         <div className="mx-auto max-w-3xl text-center">
-          <Eyebrow className="justify-center">Anatomy of a breach</Eyebrow>
+          <Eyebrow className="justify-center">Red teaming &amp; adversary simulation</Eyebrow>
           <h2 id="attack-title" className="mt-4 text-3xl font-bold md:text-5xl">
-            One click is all it takes. Unless the chain is broken.
+            I play the adversary, so your defenders get a real fight.
           </h2>
           <p className="mt-5 text-lg text-text-1">
-            Real breaches are chains, not single bugs. We test every link, then help you break the chain at more than one place.
+            Red team operations chain small weaknesses into a full compromise, mapped to MITRE ATT&amp;CK. Then we break the chain together, at more than one link.
           </p>
         </div>
 
@@ -113,14 +115,14 @@ export function AttackPath() {
 
           <div className="pointer-events-none absolute inset-x-0 -top-2 flex justify-center">
             <span data-breach className="rounded-full border border-red-500/50 bg-red-500/15 px-4 py-1.5 font-mono text-xs tracking-widest text-red-400 uppercase opacity-0">
-              ● Data exfiltrated
+              ● Domain compromised
             </span>
           </div>
         </div>
 
         <div data-safe-msg className="mx-auto mt-10 max-w-5xl translate-y-4 rounded-2xl border border-success/30 bg-success/[0.06] p-6 opacity-0 md:p-8">
           <p className="font-display text-xl font-semibold text-text-0 md:text-2xl">
-            Testing breaks the chain <span className="text-success">at every link</span>
+            Every technique gets <span className="text-success">a detection and a fix</span>
           </p>
           <ol className="mt-5 grid gap-3 text-sm text-text-1 sm:grid-cols-2 lg:grid-cols-5">
             {fixes.map((f, i) => (
@@ -137,6 +139,19 @@ export function AttackPath() {
             <li key={n.label}>{n.body}</li>
           ))}
         </ol>
+
+        <div className="mx-auto mt-12 flex max-w-5xl flex-col items-start justify-between gap-6 border-t border-line pt-8 md:flex-row md:items-center">
+          <ul className="flex flex-wrap gap-2" aria-label="Red team capabilities">
+            {redTeamCapabilities.map((c) => (
+              <li key={c} className="rounded-full border border-line bg-bg-1 px-3 py-1 font-mono text-[0.7rem] text-text-1">
+                {c}
+              </li>
+            ))}
+          </ul>
+          <Button href="/cybersecurity/red-teaming" variant="ghost" arrow className="shrink-0">
+            Red teaming
+          </Button>
+        </div>
       </div>
     </section>
   )
